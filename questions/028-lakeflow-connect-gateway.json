@@ -1,0 +1,16 @@
+{
+  "id": "028-lakeflow-connect-gateway",
+  "topic": "Раздел 2 · Data Ingestion & Acquisition",
+  "question": "Вы настраиваете CDC-приём из SQL Server через managed connector Lakeflow Connect. Какое утверждение о компонентах этого приёма верно?",
+  "options": [
+    "Ingestion gateway и ingestion pipeline оба работают на serverless compute; staging не используется",
+    "Ingestion gateway извлекает снапшоты и change logs на classic compute, данные лежат в staging (UC volume), а ingestion pipeline на serverless применяет их к streaming tables",
+    "Ingestion pipeline при каждом запуске читает SQL Server напрямую по JDBC; gateway нужен только для первичной полной загрузки",
+    "Gateway запускается на serverless раз в сутки, а destination-таблицы — materialized views"
+  ],
+  "correct": "B",
+  "explanation": "Gateway — это pipeline, который «extracts snapshots, change logs, and metadata from the source database». Он работает на classic compute и непрерывно забирает изменения, пока источник не усёк change logs. Staging — Unity Catalog volume (данные удаляются через 30 дней). Ingestion pipeline «runs on serverless compute» и пишет в streaming tables. Вариант A соблазнителен, потому что ingestion pipeline действительно serverless, но gateway работает на classic compute, и staging есть. Цель гайда: Configure CDC ingestion pipelines from relational database sources, including SQL Server, MySQL, and PostgreSQL, using Lakeflow Connect.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/cdc-overview"
+  ]
+}

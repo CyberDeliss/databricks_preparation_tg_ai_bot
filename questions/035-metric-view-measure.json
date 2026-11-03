@@ -1,0 +1,17 @@
+{
+  "id": "035-metric-view-measure",
+  "topic": "Раздел 9 · Data Modeling",
+  "question": "В Unity Catalog metric view orders_mv определены мера `Total Revenue` и измерение `Order Status`. Какой запрос к ней корректен?",
+  "options": [
+    "SELECT `Order Status`, MEASURE(`Total Revenue`) FROM orders_mv GROUP BY ALL",
+    "SELECT * FROM orders_mv",
+    "SELECT `Order Status`, SUM(`Total Revenue`) FROM orders_mv GROUP BY ALL",
+    "SELECT `Order Status`, `Total Revenue` FROM orders_mv"
+  ],
+  "correct": "A",
+  "explanation": "Metric views отделяют определения мер от измерений, поэтому метрику определяют один раз, а группировку выбирают при запросе. При этом «All measure evaluations in a metric view query must use the MEASURE aggregate function» (в DBR 18.1+ также поддерживается agg). Вариант C соблазнителен, но SUM к мере не применяют: мера уже содержит логику агрегации, и вызывать её нужно через MEASURE. SELECT * не поддерживается, колонки нужно перечислять явно. Цель гайда: Design dimensional models for analytical workloads, leveraging Materialized Views for pre-computed aggregation and Unity Catalog Metric Views for governed, reusable metric definitions, to ensure efficient querying and aggregation.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/metric-views",
+    "https://docs.databricks.com/aws/en/business-semantics/metric-views/query"
+  ]
+}

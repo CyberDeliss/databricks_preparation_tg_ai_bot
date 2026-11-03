@@ -1,0 +1,16 @@
+{
+  "id": "032-scd2-track-history-except",
+  "topic": "Раздел 1 · Developing Code (AUTO CDC)",
+  "question": "В Lakeflow Declarative Pipelines измерение customers ведётся через AUTO CDC с STORED AS SCD TYPE 2 и TRACK HISTORY ON * EXCEPT (city). У клиента 125 в источнике изменился только city. Что произойдёт в целевой таблице?",
+  "options": [
+    "Появится новая версия строки, а у предыдущей заполнится __END_AT",
+    "Изменение будет проигнорировано, city останется прежним",
+    "Текущая версия строки обновится на месте, новая версия не создаётся",
+    "Pipeline упадёт: в SCD Type 2 нельзя исключать колонки из истории"
+  ],
+  "correct": "C",
+  "explanation": "По умолчанию «SCD Type 2 creates a new version whenever any column value changes». Но city исключена из отслеживания, и документация прямо говорит: «city updates overwrite the current row instead of creating a new version». Вариант A — это поведение для отслеживаемых колонок (или без EXCEPT): старая версия закрывается через __END_AT, активные версии имеют __END_AT = NULL. Цель гайда: Implement CDC pipelines using AUTO CDC APIs (formerly APPLY CHANGES) in Lakeflow Declarative Pipelines, including SCD Type 1 and Type 2 via stored_as_scd_type.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/ldp/cdc"
+  ]
+}

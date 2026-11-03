@@ -1,0 +1,16 @@
+{
+  "id": "037-git-folder-prod-sync",
+  "topic": "Раздел 8 · Debugging & Deploying",
+  "question": "Команда деплоит notebooks через production Git folder (без bundles). Как, согласно рекомендациям Databricks, обновлять этот folder после merge PR в ветку деплоя?",
+  "options": [
+    "После merge любой разработчик вручную делает Pull в production Git folder через UI",
+    "Автоматизацией (например, GitHub Actions или scheduled job через Repos API) от имени service principal; большинству пользователей — только право запуска",
+    "Разработчики коммитят прямо из production Git folder, чтобы изменения сразу попадали в ветку",
+    "Копировать notebooks из личного Git folder в production через Workspace export/import"
+  ],
+  "correct": "B",
+  "explanation": "Production folders «should be updated only by automation when PRs are merged». Это делается внешним CI/CD (например, GitHub Actions) или scheduled job, который через SDK вызывает Repos API. Редактировать folder стоит разрешить только админам и service principals: «Allow only admins and Databricks service principals to edit them». Остальным — run-only доступ. Вариант A соблазнителен, но ручной Pull противоречит этой рекомендации. Для полноценного CI/CD Databricks рекомендует Declarative Automation Bundles. Цель гайда: Configure Git-based CI/CD workflows using Databricks Git folders (formerly Repos) to deploy notebooks and code.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/repos/ci-cd"
+  ]
+}

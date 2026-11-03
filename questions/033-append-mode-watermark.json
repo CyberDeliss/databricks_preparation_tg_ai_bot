@@ -1,0 +1,16 @@
+{
+  "id": "033-append-mode-watermark",
+  "topic": "Раздел 1 · Developing Code (Structured Streaming)",
+  "question": "Structured Streaming-запрос считает число событий по часовым окнам, задан withWatermark('event_time', '15 minutes'), запись в Delta идёт в output mode по умолчанию. Когда строка для окна 14:00–15:00 появится в целевой таблице?",
+  "options": [
+    "После первого micro-batch, а затем будет перезаписываться при каждом новом событии этого окна",
+    "Один раз, когда watermark пройдёт конец окна (15:00) и результат окна станет окончательным",
+    "Никогда: output mode по умолчанию не поддерживает агрегации",
+    "При каждом trigger будет выводиться вся таблица результатов целиком"
+  ],
+  "correct": "B",
+  "explanation": "«By default, streaming queries run in append mode». Append mode «forces stateful operators to emit results only after stateful results are finalized». Момент финализации определяется watermark: когда он проходит конец окна 14:00–15:00, окно уже не может измениться, и строка выводится. Вариант A описывает update mode, где выводятся все изменённые строки, даже если они ещё поменяются. D — это complete mode. Цель гайда: Apply Structured Streaming stateful-processing semantics, including watermarks, output modes, foreachBatch, and checkpoints for fault-tolerant exactly-once state recovery.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/structured-streaming/output-mode"
+  ]
+}

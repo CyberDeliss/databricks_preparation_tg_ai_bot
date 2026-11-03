@@ -1,0 +1,16 @@
+{
+  "id": "029-clean-room-notebook-approval",
+  "topic": "Раздел 2 · Data Ingestion & Acquisition",
+  "question": "Три компании работают в no-trust clean room в Databricks Clean Rooms. Создатель clean room загрузил notebook для совместного анализа. Что верно?",
+  "options": [
+    "Создатель clean room может запустить notebook сразу: у него расширенные права",
+    "Каждый коллаборатор видит строки таблиц других участников, но не может их скачать",
+    "Notebook запустится только после одобрения остальными коллабораторами; данные чужих таблиц не видны (видны только имена и типы колонок)",
+    "Clean room выполняется на classic-кластере того участника, который его создал"
+  ],
+  "correct": "C",
+  "explanation": "В no-trust clean room «All collaborators in a no-trust clean room have equal privileges», включая создателя, поэтому вариант A неверен. Notebook можно запустить только после одобрения: даже загруженный вами notebook «must be approved by the other collaborators before running». «Collaborators cannot see the data in other collaborators' tables» — видны только имена и типы колонок. Clean rooms «run on serverless compute», а не на кластере участника. Цель гайда: Implement OpenSharing (D2D and Databricks-to-Open) and Clean Rooms for privacy-preserving collaboration.",
+  "sources": [
+    "https://docs.databricks.com/aws/clean-rooms"
+  ]
+}

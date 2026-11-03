@@ -1,0 +1,16 @@
+{
+  "id": "031-ai-query-fail-on-error",
+  "topic": "Раздел 3 · Data Manipulation",
+  "question": "Pipeline классифицирует тональность миллионов отзывов через ai_query. Изредка отдельные вызовы endpoint завершаются ошибкой, и падает весь запрос. Нужно, чтобы такие строки не роняли обработку, а текст ошибки можно было сохранить. Что сделать?",
+  "options": [
+    "Обернуть вызов ai_query в try_cast",
+    "Выполнять запрос на Databricks SQL Classic warehouse",
+    "Передать returnType => 'STRING', тогда ошибки вернутся пустой строкой",
+    "Указать failOnError => false: функция вернёт STRUCT с полями response и errorMessage"
+  ],
+  "correct": "D",
+  "explanation": "Параметр failOnError — «A boolean literal that defaults to true», поэтому по умолчанию ошибка роняет запрос. При failOnError => false ai_query возвращает STRUCT из response и errorMessage. При успехе errorMessage равен NULL, при ошибке endpoint NULL будет в response. Вариант B неверен: «This function is not available on Databricks SQL Classic». returnType лишь задаёт ожидаемый тип ответа, а поведением при ошибках управляет failOnError. Цель гайда: Apply AI functions, including ai_query, to perform model inference within data pipelines for enrichment and classification tasks.",
+  "sources": [
+    "https://docs.databricks.com/en/sql/language-manual/functions/ai_query"
+  ]
+}

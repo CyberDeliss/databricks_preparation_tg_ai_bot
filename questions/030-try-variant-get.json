@@ -1,0 +1,17 @@
+{
+  "id": "030-try-variant-get",
+  "topic": "Раздел 3 · Data Manipulation",
+  "question": "Колонка raw имеет тип VARIANT (получена через parse_json). У части записей поля $.amount нет, у других там строка 'n/a'. Нужно извлечь amount как DECIMAL(10,2) так, чтобы такие записи давали NULL, а запрос не падал. Что использовать?",
+  "options": [
+    "try_variant_get(raw, '$.amount', 'decimal(10,2)')",
+    "variant_get(raw, '$.amount', 'decimal(10,2)')",
+    "parse_json(raw, '$.amount')",
+    "CAST(raw AS DECIMAL(10,2))"
+  ],
+  "correct": "A",
+  "explanation": "try_variant_get возвращает NULL и для отсутствующего пути, и при неудачном приведении типа: если значение «cannot be cast to type, NULL is returned». Вариант B соблазнителен, но variant_get при неудачном cast выдаёт ошибку: документация говорит «To raise an error when the cast fails use» variant_get. Значит, запись с 'n/a' уронит запрос. Цель гайда: Develop a model and query semi-structured data using the VARIANT data type and related functions (e.g., parse_json, variant_get).",
+  "sources": [
+    "https://docs.databricks.com/aws/en/sql/language-manual/functions/try_variant_get",
+    "https://docs.databricks.com/aws/semi-structured/variant"
+  ]
+}
