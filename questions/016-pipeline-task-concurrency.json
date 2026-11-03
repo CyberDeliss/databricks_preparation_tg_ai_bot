@@ -10,6 +10,15 @@
   ],
   "correct": "C",
   "explanation": "В доках pipeline task: «A pipeline can only run one update at a time», поэтому job с pipeline task фактически ограничен одним одновременным прогоном этого пайплайна, сколько бы ни стояло в max_concurrent_runs.",
+  "topic_en": "Section 1 · Lakeflow Jobs",
+  "question_en": "A job has a pipeline task, and the job has max_concurrent_runs = 5. How many updates of this pipeline will actually run in parallel?",
+  "options_en": [
+    "5",
+    "As many as there are workers in the cluster",
+    "1: a pipeline runs only one update at a time",
+    "0: a pipeline task cannot run with max_concurrent_runs > 1"
+  ],
+  "explanation_en": "The pipeline task docs say: «A pipeline can only run one update at a time», so a job with a pipeline task is effectively limited to one concurrent run of that pipeline, whatever max_concurrent_runs is set to.",
   "sources": [
     "https://docs.databricks.com/aws/en/jobs/tasks/pipeline"
   ]

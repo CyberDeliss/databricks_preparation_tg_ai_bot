@@ -10,6 +10,15 @@
   ],
   "correct": "D",
   "explanation": "Streaming table обрабатывает только новые данные. В stream-static join поздние изменения измерения не применяются к уже записанным строкам: «the resultant records are not recalculated unless a full refresh is performed». Поэтому вариант A неверен. Трансформации, где результат меняется задним числом, документация относит к MV: они «better suited for materialized views». MV вычисляется из входных данных и отражает их текущее состояние. Цель гайда: Choose between a streaming table and a materialized view for a given latency, cost, and refresh requirement.",
+  "topic_en": "Section 1 · Developing Code (ST vs MV)",
+  "question_en": "In a pipeline, an append-only stream of orders is joined with the customers dimension, whose attributes are updated regularly. The business requires the result to always reflect current dimension values, including for old orders. Which dataset type do you choose for the result?",
+  "options_en": [
+    "A streaming table with a stream-static join: old records are recalculated automatically",
+    "A streaming table with the skipChangeCommits option",
+    "A streaming table with pipelines.reset.allowed = false",
+    "A materialized view: it is computed from the current inputs and reflects dimension changes"
+  ],
+  "explanation_en": "A streaming table processes only new data. In a stream-static join, late dimension changes are not applied to rows already written: «the resultant records are not recalculated unless a full refresh is performed». So option A is wrong. The docs say transformations whose results change retroactively are «better suited for materialized views». An MV is computed from its inputs and reflects their current state. Guide objective: Choose between a streaming table and a materialized view for a given latency, cost, and refresh requirement.",
   "sources": [
     "https://docs.databricks.com/aws/dlt/transform"
   ]

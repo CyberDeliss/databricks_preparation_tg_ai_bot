@@ -10,6 +10,15 @@
   ],
   "correct": "B",
   "explanation": "Независимые расписания не гарантируют порядок — это race condition. Lakeflow Jobs: «You can control the execution order of tasks by specifying dependencies between them». Pipeline task «starts a single update and stops when the update completes», поэтому следующая задача стартует строго после окончания апдейта.",
+  "topic_en": "Section 1 · Lakeflow Jobs",
+  "question_en": "A pipeline, a metrics notebook and a SQL alert are set up as three separate jobs at :00, :05 and :10. What is wrong and what is the right way?",
+  "options_en": [
+    "Nothing is wrong if the pipeline usually finishes within 5 minutes",
+    "There is no before/after ordering: a slow run means the alert reads stale data. Use one job with dependencies pipeline → metrics → alert",
+    "Increase the intervals to 30 minutes",
+    "Run everything at once with max_concurrent_runs = 3"
+  ],
+  "explanation_en": "Independent schedules do not guarantee ordering; this is a race condition. Lakeflow Jobs: «You can control the execution order of tasks by specifying dependencies between them». A pipeline task «starts a single update and stops when the update completes», so the next task starts strictly after the update ends.",
   "sources": [
     "https://docs.databricks.com/aws/en/jobs/control-flow",
     "https://docs.databricks.com/aws/en/jobs/tasks/pipeline"

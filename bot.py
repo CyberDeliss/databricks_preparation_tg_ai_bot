@@ -10,9 +10,13 @@ Runs inside GitHub Actions and stores NOTHING about users:
 Behaviour
   /start              -> greeting + question 1
   /question           -> today's question
+  /en                 -> today's question in English
   "answer" button     -> correct option + explanation, then a "next question" button
   "next" button       -> the question after the one it was pressed under (the id travels
                          inside the button, so no per-user progress is needed)
+  language button     -> rewrites the same message in English / Russian. The language
+                         travels inside the button data too ("ans_en:<id>"), so the bot
+                         still stores nothing about anyone.
 
 Telegram itself remembers which updates the bot has already fetched (getUpdates with
 offset confirms them), so there is no local state at all.
@@ -46,8 +50,52 @@ TG_LIMIT = 4096
 TOKEN = os.environ.get("TG_BOT_SECRET", "").strip()
 API = f"https://api.telegram.org/bot{TOKEN}"
 
-BTN_ANSWER = "✅ Правильный ответ и почему"
-BTN_NEXT = "➡️ Ещё вопрос"
+UI = {
+    "ru": {
+        "question": "Вопрос",
+        "correct": "Правильный ответ",
+        "sources": "Источники",
+        "btn_answer": "✅ Правильный ответ и почему",
+        "btn_next": "➡️ Ещё вопрос",
+        "btn_lang": "🇬🇧 English",
+        "empty": "Вопросов пока нет — загляни позже.",
+        "not_found": "Этот вопрос больше не найден.",
+        "hint": "Нажми /question, чтобы получить вопрос дня (/en — на английском).",
+        "greeting": "Привет! Я задаю вопросы для подготовки к экзамену "
+                    "<b>Databricks Certified Data Engineer Professional</b>.\n\n"
+                    "Под каждым вопросом — кнопка с правильным ответом и объяснением, "
+                    "а после неё — «Ещё вопрос». Кнопка «🇬🇧 English» переводит сообщение "
+                    "на английский. /question — вопрос дня, /en — вопрос дня на английском."
+                    "\n\nНачнём 👇",
+    },
+    "en": {
+        "question": "Question",
+        "correct": "Correct answer",
+        "sources": "Sources",
+        "btn_answer": "✅ Correct answer and why",
+        "btn_next": "➡️ Next question",
+        "btn_lang": "🇷🇺 Русский",
+        "empty": "No questions yet — check back later.",
+        "not_found": "This question no longer exists.",
+        "hint": "Send /en to get today's question (/question — in Russian).",
+        "greeting": "Hi! I ask practice questions for the "
+                    "<b>Databricks Certified Data Engineer Professional</b> exam.\n\n"
+                    "Under each question there is a button with the correct answer and an "
+                    "explanation, then «Next question». The «🇷🇺 Русский» button switches the "
+                    "message to Russian. /en — today's question, /question — in Russian."
+                    "\n\nLet's go 👇",
+    },
+}
+LANGS = tuple(UI)
+
+
+def other(lang):
+    return "ru" if lang == "en" else "en"
+
+
+def cb_data(kind, lang, qid):
+    """Callback data carries everything the bot needs: action, language, question id."""
+    return f"{kind}{'_en' if lang == 'en' else ''}:{qid}"
 
 
 # ---------------------------------------------------------------- Telegram API
@@ -69,8 +117,18 @@ def tg(method, http_timeout=30, **params):
     return body["result"]
 
 
-def keyboard(text, data):
-    return {"inline_keyboard": [[{"text": text, "callback_data": data}]]}
+def keyboard(*buttons):
+    return {"inline_keyboard": [[{"text": text, "callback_data": data}] for text, data in buttons]}
+
+
+def question_keyboard(qid, lang):
+    return keyboard((UI[lang]["btn_answer"], cb_data("ans", lang, qid)),
+                    (UI[lang]["btn_lang"], cb_data("q", other(lang), qid)))
+
+
+def answer_keyboard(qid, lang):
+    return keyboard((UI[lang]["btn_next"], cb_data("next", lang, qid)),
+                    (UI[lang]["btn_lang"], cb_data("a", other(lang), qid)))
 
 
 def send(chat_id, text, **params):
@@ -79,6 +137,17 @@ def send(chat_id, text, **params):
            disable_web_page_preview=True, **params)
     except TelegramError as exc:
         print(f"a send failed: {exc}")
+
+
+def edit(chat_id, message_id, text, reply_markup):
+    """Rewrite a message in place (used by the language button); send anew if that fails."""
+    try:
+        tg("editMessageText", chat_id=chat_id, message_id=message_id, text=text,
+           parse_mode="HTML", disable_web_page_preview=True, reply_markup=reply_markup)
+    except TelegramError as exc:
+        if "not modified" not in str(exc):
+            print(f"an edit failed: {exc}")
+            send(chat_id, text, reply_markup=reply_markup)
 
 
 def drop_buttons(chat_id, message_id):
@@ -103,31 +172,40 @@ def esc(text):
     return html.escape(text, quote=False)
 
 
-def render_question(q, number, total):
-    lines = [f"<b>Вопрос {number}/{total}</b> · {esc(q.get('topic', ''))}", "", esc(q["question"]), ""]
-    for letter, option in zip("ABCDEFG", q["options"]):
+def field(q, name, lang):
+    """The English version of a field if asked for and present, else the Russian one."""
+    if lang == "en" and q.get(f"{name}_en"):
+        return q[f"{name}_en"]
+    return q.get(name, "")
+
+
+def render_question(q, number, total, lang="ru"):
+    lines = [f"<b>{UI[lang]['question']} {number}/{total}</b> · {esc(field(q, 'topic', lang))}",
+             "", esc(field(q, "question", lang)), ""]
+    for letter, option in zip("ABCDEFG", field(q, "options", lang)):
         lines.append(f"<b>{letter})</b> {esc(option)}")
     return "\n".join(lines)[:TG_LIMIT]
 
 
-def render_answer(q):
+def render_answer(q, lang="ru"):
     letter = q["correct"]
-    option = q["options"]["ABCDEFG".index(letter)]
-    lines = [f"<b>Правильный ответ: {letter})</b> {esc(option)}", "", esc(q["explanation"])]
+    option = field(q, "options", lang)["ABCDEFG".index(letter)]
+    lines = [f"<b>{UI[lang]['correct']}: {letter})</b> {esc(option)}", "",
+             esc(field(q, "explanation", lang))]
     if q.get("sources"):
-        lines += ["", "<b>Источники:</b>", *map(esc, q["sources"])]
+        lines += ["", f"<b>{UI[lang]['sources']}:</b>", *map(esc, q["sources"])]
     return "\n".join(lines)[:TG_LIMIT]
 
 
-def send_question(chat_id, index):
+def send_question(chat_id, index, lang="ru"):
     questions = load_questions()
     if not questions:
-        send(chat_id, "Вопросов пока нет — загляни позже.")
+        send(chat_id, UI[lang]["empty"])
         return
     index %= len(questions)
     q = questions[index]
-    send(chat_id, render_question(q, index + 1, len(questions)),
-         reply_markup=keyboard(BTN_ANSWER, f"ans:{q['id']}"))
+    send(chat_id, render_question(q, index + 1, len(questions), lang),
+         reply_markup=question_keyboard(q["id"], lang))
 
 
 def index_of(qid):
@@ -144,16 +222,14 @@ def handle_message(msg):
     chat_id = msg["chat"]["id"]
     text = (msg.get("text") or "").strip().lower()
     if text.startswith("/start"):
-        send(chat_id,
-             "Привет! Я задаю вопросы для подготовки к экзамену "
-             "<b>Databricks Certified Data Engineer Professional</b>.\n\n"
-             "Под каждым вопросом — кнопка с правильным ответом и объяснением, "
-             "а после неё — «Ещё вопрос». /question — вопрос дня.\n\nНачнём 👇")
+        send(chat_id, UI["ru"]["greeting"])
         send_question(chat_id, 0)
     elif text.startswith("/question"):
         send_question(chat_id, todays_index())
+    elif text.startswith("/en"):
+        send_question(chat_id, todays_index(), "en")
     else:
-        send(chat_id, "Нажми /question, чтобы получить вопрос дня.")
+        send(chat_id, UI["ru"]["hint"])
 
 
 def handle_callback(cb):
@@ -166,16 +242,27 @@ def handle_callback(cb):
     if chat_id is None:
         return
     kind, _, qid = (cb.get("data") or "").partition(":")
-    drop_buttons(chat_id, msg["message_id"])
+    lang = "en" if kind.endswith("_en") else "ru"  # old buttons without a suffix are Russian
+    kind = kind.removesuffix("_en")
     i = index_of(qid)
     if i is None:
-        send(chat_id, "Этот вопрос больше не найден.")
-        send_question(chat_id, todays_index())
+        drop_buttons(chat_id, msg["message_id"])
+        send(chat_id, UI[lang]["not_found"])
+        send_question(chat_id, todays_index(), lang)
+        return
+    questions = load_questions()
+    q = questions[i]
+    if kind == "q":  # language button under a question: rewrite it in place
+        edit(chat_id, msg["message_id"], render_question(q, i + 1, len(questions), lang),
+             question_keyboard(qid, lang))
+    elif kind == "a":  # language button under an answer: rewrite it in place
+        edit(chat_id, msg["message_id"], render_answer(q, lang), answer_keyboard(qid, lang))
     elif kind == "ans":
-        send(chat_id, render_answer(load_questions()[i]),
-             reply_markup=keyboard(BTN_NEXT, f"next:{qid}"))
+        drop_buttons(chat_id, msg["message_id"])
+        send(chat_id, render_answer(q, lang), reply_markup=answer_keyboard(qid, lang))
     elif kind == "next":
-        send_question(chat_id, i + 1)
+        drop_buttons(chat_id, msg["message_id"])
+        send_question(chat_id, i + 1, lang)
 
 
 def process(updates):
@@ -265,12 +352,17 @@ def check():
         problems = [f"missing {f}" for f in ("question", "options", "correct", "explanation") if not q.get(f)]
         if not problems and q["correct"] not in "ABCDEFG"[: len(q["options"])]:
             problems.append("correct letter out of range")
+        problems += [f"missing {f}_en" for f in ("topic", "question", "options", "explanation")
+                     if not q.get(f"{f}_en")]
+        if not problems and len(q["options_en"]) != len(q["options"]):
+            problems.append("options_en and options differ in length")
         if q["id"] in ids:
             problems.append("duplicate id")
-        if len(f"next:{q['id']}".encode()) > 64:
-            problems.append("id too long for a Telegram button (max ~59 chars)")
+        if len(cb_data("next", "en", q["id"]).encode()) > 64:
+            problems.append("id too long for a Telegram button (max ~56 chars)")
         ids.add(q["id"])
-        if not problems and (len(render_question(q, 1, 1)) >= TG_LIMIT or len(render_answer(q)) >= TG_LIMIT):
+        if not problems and any(len(render_question(q, 1, 1, lang)) >= TG_LIMIT
+                                or len(render_answer(q, lang)) >= TG_LIMIT for lang in LANGS):
             problems.append("too long for Telegram")
         if problems:
             ok = False

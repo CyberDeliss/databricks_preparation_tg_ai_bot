@@ -10,6 +10,15 @@
   ],
   "correct": "A",
   "explanation": "Metric views отделяют определения мер от измерений, поэтому метрику определяют один раз, а группировку выбирают при запросе. При этом «All measure evaluations in a metric view query must use the MEASURE aggregate function» (в DBR 18.1+ также поддерживается agg). Вариант C соблазнителен, но SUM к мере не применяют: мера уже содержит логику агрегации, и вызывать её нужно через MEASURE. SELECT * не поддерживается, колонки нужно перечислять явно. Цель гайда: Design dimensional models for analytical workloads, leveraging Materialized Views for pre-computed aggregation and Unity Catalog Metric Views for governed, reusable metric definitions, to ensure efficient querying and aggregation.",
+  "topic_en": "Section 9 · Data Modeling",
+  "question_en": "A Unity Catalog metric view orders_mv defines the measure `Total Revenue` and the dimension `Order Status`. Which query against it is correct?",
+  "options_en": [
+    "SELECT `Order Status`, MEASURE(`Total Revenue`) FROM orders_mv GROUP BY ALL",
+    "SELECT * FROM orders_mv",
+    "SELECT `Order Status`, SUM(`Total Revenue`) FROM orders_mv GROUP BY ALL",
+    "SELECT `Order Status`, `Total Revenue` FROM orders_mv"
+  ],
+  "explanation_en": "Metric views separate measure definitions from dimensions, so a metric is defined once and the grouping is chosen at query time. However, «All measure evaluations in a metric view query must use the MEASURE aggregate function» (agg is also supported in DBR 18.1+). Option C is tempting, but SUM is not applied to a measure: the measure already contains the aggregation logic and must be called via MEASURE. SELECT * is not supported; columns must be listed explicitly. Guide objective: Design dimensional models for analytical workloads, leveraging Materialized Views for pre-computed aggregation and Unity Catalog Metric Views for governed, reusable metric definitions, to ensure efficient querying and aggregation.",
   "sources": [
     "https://docs.databricks.com/aws/en/metric-views",
     "https://docs.databricks.com/aws/en/business-semantics/metric-views/query"

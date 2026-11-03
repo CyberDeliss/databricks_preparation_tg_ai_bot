@@ -10,6 +10,15 @@
   ],
   "correct": "B",
   "explanation": "FAIL UPDATE: «Invalid records prevent the update from succeeding», «the system atomically rolls back the transaction», «Manual intervention is required before reprocessing». И важно: «Because fail causes the update to fail… metrics are not recorded». Поэтому FAIL UPDATE ставят только на критические инварианты (например, null в бизнес-ключе), а не на всё подряд.",
+  "topic_en": "Section 3 · Expectations",
+  "question_en": "What happens when an expectation with ON VIOLATION FAIL UPDATE is violated?",
+  "options_en": [
+    "The invalid row is dropped, the rest are written",
+    "The transaction is rolled back atomically, manual intervention is required, and no metrics are recorded for the rule",
+    "The update continues, but the pipeline is marked as degraded",
+    "Invalid rows are moved to a quarantine table automatically"
+  ],
+  "explanation_en": "FAIL UPDATE: «Invalid records prevent the update from succeeding», «the system atomically rolls back the transaction», «Manual intervention is required before reprocessing». Also important: «Because fail causes the update to fail… metrics are not recorded». So FAIL UPDATE is meant only for critical invariants (for example, a null business key), not for every rule.",
   "sources": [
     "https://docs.databricks.com/aws/en/ldp/expectations"
   ]

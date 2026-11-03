@@ -10,6 +10,15 @@
   ],
   "correct": "C",
   "explanation": "Без ON VIOLATION действует поведение по умолчанию — retain: «Invalid records are written to the target», «Retaining invalid records is the default behavior for expectations». Запись остаётся, а счётчики pass/fail попадают в event log. Это удобно, чтобы сначала измерить качество, а уже потом решать, дропать или ронять.",
+  "topic_en": "Section 3 · Expectations",
+  "question_en": "In Lakeflow Declarative Pipelines you declared:\nCONSTRAINT plausible_email EXPECT (email RLIKE '...')\nwithout ON VIOLATION. What happens to a record that violates this rule?",
+  "options_en": [
+    "The record is dropped before it is written to the table",
+    "The update fails and is rolled back",
+    "The record is written to the target table, and the violation is counted in the metrics",
+    "The rule is ignored: an expectation does nothing without ON VIOLATION"
+  ],
+  "explanation_en": "Without ON VIOLATION the default behavior applies, which is retain: «Invalid records are written to the target», «Retaining invalid records is the default behavior for expectations». The record stays, and the pass/fail counts go to the event log. This is handy for measuring quality first and only then deciding whether to drop or fail.",
   "sources": [
     "https://docs.databricks.com/aws/en/ldp/expectations"
   ]

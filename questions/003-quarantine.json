@@ -10,6 +10,15 @@
   ],
   "correct": "C",
   "explanation": "DROP ROW удаляет строки до записи — осмотреть их потом нельзя. Документированный quarantine-паттерн: вычислить флаг (NOT(...) AS is_quarantined / .withColumn(\"is_quarantined\", expr(rules))), писать все строки в одну таблицу и маршрутизировать вьюхами filter(\"is_quarantined=false\") и filter(\"is_quarantined=true\"). Это даёт «separate processing paths for valid and invalid records».",
+  "topic_en": "Section 3 · Expectations",
+  "question_en": "The business wants rows with amount < 0 not to be lost but sent to a manual review queue, while only clean rows flow downstream. What should you choose?",
+  "options_en": [
+    "CONSTRAINT ... EXPECT (amount >= 0) ON VIOLATION DROP ROW",
+    "CONSTRAINT ... EXPECT (amount >= 0) ON VIOLATION FAIL UPDATE",
+    "Quarantine pattern: an is_quarantined flag plus two views filtering on the flag",
+    "WHERE amount >= 0 in the query"
+  ],
+  "explanation_en": "DROP ROW removes rows before they are written, so you cannot inspect them later. The documented quarantine pattern computes a flag (NOT(...) AS is_quarantined / .withColumn(\"is_quarantined\", expr(rules))), writes all rows to one table and routes them with views filter(\"is_quarantined=false\") and filter(\"is_quarantined=true\"). This gives «separate processing paths for valid and invalid records».",
   "sources": [
     "https://docs.databricks.com/aws/en/ldp/expectation-patterns",
     "https://docs.databricks.com/aws/en/ldp/expectations"

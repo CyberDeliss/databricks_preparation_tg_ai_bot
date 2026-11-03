@@ -10,6 +10,15 @@
   ],
   "correct": "A",
   "explanation": "Декораторы expect_all / expect_all_or_drop / expect_all_or_fail «require descriptions and constraints to be passed as a dict», и каждое правило «has its own description and reports granular metrics». При этом «only Python allows you to group multiple expectations and specify collective actions». Одно EXPECT с AND дало бы одну общую метрику — вы не узнаете, какое правило нарушено.",
+  "topic_en": "Section 3 · Expectations",
+  "question_en": "You need to attach five drop rules to one dataset in a single line, so that each rule reports its own metric. What is correct?",
+  "options_en": [
+    "Use @dp.expect_all_or_drop({...}) with a description → condition dict; grouping is available only in Python",
+    "In SQL, write one EXPECT with five conditions joined by AND",
+    "Use @dp.expect_or_drop with a list of conditions",
+    "Grouping works the same way in SQL and Python via EXPECT ALL"
+  ],
+  "explanation_en": "The expect_all / expect_all_or_drop / expect_all_or_fail decorators «require descriptions and constraints to be passed as a dict», and each rule «has its own description and reports granular metrics». At the same time, «only Python allows you to group multiple expectations and specify collective actions». A single EXPECT with AND would give one combined metric, so you would not know which rule was violated.",
   "sources": [
     "https://docs.databricks.com/aws/en/ldp/developer/ldp-python-ref-expectations",
     "https://docs.databricks.com/aws/en/ldp/expectations"

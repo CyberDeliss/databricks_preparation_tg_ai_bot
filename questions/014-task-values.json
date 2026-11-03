@@ -10,6 +10,15 @@
   ],
   "correct": "B",
   "explanation": "Task values: «Only values expressible as valid JSON are allowed», «The size of the JSON representation of the value cannot exceed 48 KiB», функции «work only in notebooks where Python is the language». Глобалки и /tmp не переживают границу задачи — задачи бывают на разном compute и в разных процессах. Downstream лучше ссылаться через {{tasks.<task>.values.<key>}}, а не get(taskKey=...).",
+  "topic_en": "Section 1 · Lakeflow Jobs",
+  "question_en": "The notebook task persist_metrics must pass max_failed_pct to the next task. What is true about task values?",
+  "options_en": [
+    "You can pass a whole DataFrame if it is smaller than 1 GB",
+    "The value must be valid JSON up to 48 KiB; set/get work only in Python notebooks",
+    "They work in SQL and Scala notebooks the same way as in Python",
+    "Better write the value to a Python global variable: it is visible across the whole job"
+  ],
+  "explanation_en": "Task values: «Only values expressible as valid JSON are allowed», «The size of the JSON representation of the value cannot exceed 48 KiB», and the functions «work only in notebooks where Python is the language». Globals and /tmp do not survive the task boundary: tasks may run on different compute and in different processes. Downstream, prefer referencing {{tasks.<task>.values.<key>}} over get(taskKey=...).",
   "sources": [
     "https://docs.databricks.com/aws/en/jobs/task-values"
   ]

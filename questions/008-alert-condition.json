@@ -10,6 +10,15 @@
   ],
   "correct": "B",
   "explanation": "Условие алерта проверяет одно значение: «the first value of a column in the query result» или «an aggregation across all rows of a single column, such as SUM or AVERAGE», против оператора и статического порога. Составную логику кладут в запрос, который «returns 1» когда условие выполнено, и триггерят на 1. Параметры не подходят: «Alerts do not support queries with parameters».",
+  "topic_en": "Section 4 · Monitoring & Alerting",
+  "question_en": "You need to alert when failed_pct > 5 AND (passed + failed) >= 1000. How do you configure a Databricks SQL alert correctly?",
+  "options_en": [
+    "Put both conditions with AND into the alert's Condition field",
+    "Compute a boolean in the query (CASE WHEN ... THEN 1 ELSE 0 END) and trigger when the first value = 1",
+    "Create two alerts and hope they fire at the same time",
+    "Pass the threshold as a query parameter"
+  ],
+  "explanation_en": "An alert condition checks a single value: «the first value of a column in the query result» or «an aggregation across all rows of a single column, such as SUM or AVERAGE», against an operator and a static threshold. Compound logic goes into the query, which «returns 1» when the condition holds, and the alert triggers on 1. Parameters do not work: «Alerts do not support queries with parameters».",
   "sources": [
     "https://docs.databricks.com/aws/en/sql/user/alerts/create",
     "https://docs.databricks.com/aws/en/sql/user/alerts/query-patterns"

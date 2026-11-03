@@ -10,6 +10,15 @@
   ],
   "correct": "A",
   "explanation": "Политика, привязанная к каталогу, «evaluates against all securables of that type within that catalog». MATCH COLUMNS выбирает колонки по тегам, EXCEPT исключает отдельных principals, а логику маски задаёт UDF. Для новых помеченных объектов «the policy applies automatically». Вариант B работает, но каждую таблицу пришлось бы настраивать отдельно. Вариант C неверен: «column tags do not inherit from the parent table», и без политики тег сам ничего не маскирует. Цель гайда: Apply attribute-based access control (ABAC) policies with governed tags to enforce row filters and column masks at scale.",
+  "topic_en": "Section 6 · Security & Compliance",
+  "question_en": "The prod catalog has hundreds of tables with PII columns, and new ones appear regularly. You must mask all such columns for everyone except the pii_readers group, and new tables must be covered without manual setup. What do you choose?",
+  "options_en": [
+    "Put a governed tag pii on the columns and create a catalog-level ABAC column mask policy with MATCH COLUMNS has_tag('pii'), a masking UDF and EXCEPT pii_readers",
+    "Run ALTER TABLE ... ALTER COLUMN ... SET MASK for every column of every table",
+    "Put the governed tag pii on the tables: the columns inherit the tag, and the mask applies without any policy",
+    "Create a dynamic view for each table and grant access only to the views"
+  ],
+  "explanation_en": "A policy attached to a catalog «evaluates against all securables of that type within that catalog». MATCH COLUMNS selects columns by tag, EXCEPT excludes specific principals, and the mask logic is a UDF. For newly tagged objects «the policy applies automatically». Option B works, but each table would have to be configured separately. Option C is wrong: «column tags do not inherit from the parent table», and a tag alone masks nothing without a policy. Guide objective: Apply attribute-based access control (ABAC) policies with governed tags to enforce row filters and column masks at scale.",
   "sources": [
     "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/core-concepts",
     "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/"

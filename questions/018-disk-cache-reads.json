@@ -10,6 +10,15 @@
   ],
   "correct": "C",
   "explanation": "Disk cache срабатывает «Automatically, on the first read (if cache is enabled)» и хранит «Local files on a worker node». Он «automatically detects when data files are created, deleted, modified, or overwritten», поэтому сбрасывать его вручную не нужно. Самый соблазнительный дистрактор A описывает Apache Spark cache: он запускается «Manually, requires code changes». Цель гайда: Understand how caching (Delta cache) improves query performance for repeated reads of the same data.",
+  "topic_en": "Section 5 · Cost & Performance",
+  "question_en": "A dashboard runs the same queries against a Delta table many times a day on a classic cluster with SSD workers (disk cache enabled). What is true about the disk cache (formerly Delta cache)?",
+  "options_en": [
+    "The cache works only if the code explicitly calls df.cache()",
+    "After an UPDATE of the table the cache must be cleared manually, otherwise queries return stale data",
+    "On the first read, copies of the files are saved automatically to the workers' local disk, and file changes are detected automatically",
+    "Data is cached in driver memory, and the cache applies to any DataFrame or RDD"
+  ],
+  "explanation_en": "The disk cache kicks in «Automatically, on the first read (if cache is enabled)» and stores «Local files on a worker node». It «automatically detects when data files are created, deleted, modified, or overwritten», so you do not need to clear it manually. The most tempting distractor A describes the Apache Spark cache, which is triggered «Manually, requires code changes». Guide objective: Understand how caching (Delta cache) improves query performance for repeated reads of the same data.",
   "sources": [
     "https://docs.databricks.com/aws/en/optimizations/disk-cache"
   ]

@@ -10,6 +10,15 @@
   ],
   "correct": "A",
   "explanation": "_change_type принимает значения «insert, update_preimage, update_postimage, delete». «preimage is the value before the update, postimage is the value after the update», поэтому новые значения содержатся в update_postimage. Дистрактор B выбирает старые значения, а значения 'update' в CDF нет вообще. CDF записывает изменения только после его включения: «only records changes that occur after change data feed was enabled». Цель гайда: Apply Change Data Feed (CDF) to expose row-level changes (updates/deletes) for efficient incremental downstream processing.",
+  "topic_en": "Section 5 · Cost & Performance",
+  "question_en": "Change Data Feed is enabled on silver_customers (delta.enableChangeDataFeed = true). A downstream task reads table_changes('silver_customers', <version>) and must get only new rows and the new values of updated rows. Which _change_type filter do you need?",
+  "options_en": [
+    "_change_type IN ('insert', 'update_postimage')",
+    "_change_type IN ('insert', 'update_preimage')",
+    "_change_type IN ('insert', 'update')",
+    "_change_type = 'insert': updates do not appear in CDF"
+  ],
+  "explanation_en": "_change_type takes the values «insert, update_preimage, update_postimage, delete». «preimage is the value before the update, postimage is the value after the update», so the new values are in update_postimage. Distractor B selects the old values, and there is no 'update' value in CDF at all. CDF records changes only after it is enabled: «only records changes that occur after change data feed was enabled». Guide objective: Apply Change Data Feed (CDF) to expose row-level changes (updates/deletes) for efficient incremental downstream processing.",
   "sources": [
     "https://docs.databricks.com/aws/en/tables/features/change-data-feed"
   ]

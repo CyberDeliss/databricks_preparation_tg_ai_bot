@@ -10,6 +10,15 @@
   ],
   "correct": "A",
   "explanation": "Для foreign catalog нужны CREATE CATALOG на metastore и либо владение connection, либо привилегия CREATE FOREIGN CATALOG на ней. Учётные данные берутся из connection: «Access credentials for the foreign catalog come from the named connection». Доступ к объектам каталога управляется привилегиями Unity Catalog, и «Queries are read-only» (исключение — федерация legacy Hive metastore). Вариант D не учитывает привилегию на connection. USE CONNECTION нужна для использования connection в Lakeflow pipelines. Цель гайда: Configure Lakehouse Federation with governance across supported source systems, applying UC permissions and connection-level credentials.",
+  "topic_en": "Section 2 · Data Ingestion & Acquisition",
+  "question_en": "An admin created a Lakehouse Federation connection pg_conn to PostgreSQL and owns it. A data engineer must create a foreign catalog pg_sales from it. Which privileges does the engineer need, and what can be done with the pg_sales tables?",
+  "options_en": [
+    "CREATE CATALOG on the metastore and CREATE FOREIGN CATALOG on the connection; queries against the foreign catalog are read-only",
+    "Only USE CONNECTION on the connection; tables can be written with INSERT",
+    "CREATE CONNECTION on the metastore; tables can be written with INSERT",
+    "Only CREATE CATALOG on the metastore; queries are read-only"
+  ],
+  "explanation_en": "A foreign catalog needs CREATE CATALOG on the metastore and either ownership of the connection or the CREATE FOREIGN CATALOG privilege on it. Credentials come from the connection: «Access credentials for the foreign catalog come from the named connection». Access to catalog objects is governed by Unity Catalog privileges, and «Queries are read-only» (except for legacy Hive metastore federation). Option D misses the privilege on the connection. USE CONNECTION is for using a connection in Lakeflow pipelines. Guide objective: Configure Lakehouse Federation with governance across supported source systems, applying UC permissions and connection-level credentials.",
   "sources": [
     "https://docs.databricks.com/aws/en/query-federation/database-federation",
     "https://docs.databricks.com/aws/en/query-federation/connections"

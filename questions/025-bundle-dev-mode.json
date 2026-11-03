@@ -10,6 +10,15 @@
   ],
   "correct": "B",
   "explanation": "В development mode bundle «Pauses all schedules and triggers on deployed resources», добавляет к именам ресурсов префикс конкретного разработчика и «Marks all related deployed Lakeflow pipelines as development: true». Проверка Git-ветки (C) относится к mode: production: «Validates that the current Git branch is equal to» ветке target. Цель гайда: Deploy Databricks resources using Declarative Automation Bundles (formerly Databricks Asset Bundles).",
+  "topic_en": "Section 8 · Debugging & Deploying",
+  "question_en": "In a bundle, target dev has mode: development, and a job in the config has a daily schedule. A developer runs databricks bundle deploy -t dev. What happens?",
+  "options_en": [
+    "The job is deployed with its original name and an active schedule",
+    "Resource names get the developer's prefix, schedules and triggers are paused, and pipelines get development: true",
+    "The deploy fails if the current Git branch differs from the branch set in the target",
+    "The deploy requires run_as to be a service principal"
+  ],
+  "explanation_en": "In development mode a bundle «Pauses all schedules and triggers on deployed resources», prefixes resource names with the specific developer, and «Marks all related deployed Lakeflow pipelines as development: true». The Git branch check (C) belongs to mode: production: it «Validates that the current Git branch is equal to» the target's branch. Guide objective: Deploy Databricks resources using Declarative Automation Bundles (formerly Databricks Asset Bundles).",
   "sources": [
     "https://docs.databricks.com/aws/en/dev-tools/bundles/deployment-modes"
   ]

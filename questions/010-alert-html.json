@@ -10,6 +10,15 @@
   ],
   "correct": "C",
   "explanation": "В доках: «Only email notification destinations can render HTML». Webhook получает JSON-payload; другие destination (например, Slack) заводит админ через Manage notification destinations. Шаблон настраивается в Advanced settings → Customize template, переменные вида {{ALERT_NAME}}, {{ALERT_STATUS}}.",
+  "topic_en": "Section 4 · Monitoring & Alerting",
+  "question_en": "Which notification destination type of a Databricks SQL alert can render HTML in a custom message template?",
+  "options_en": [
+    "Slack",
+    "Webhook",
+    "Email",
+    "All destinations equally"
+  ],
+  "explanation_en": "The docs say: «Only email notification destinations can render HTML». A webhook receives a JSON payload; other destinations (for example, Slack) are set up by an admin in Manage notification destinations. The template is configured in Advanced settings → Customize template, with variables like {{ALERT_NAME}}, {{ALERT_STATUS}}.",
   "sources": [
     "https://docs.databricks.com/aws/en/sql/user/alerts/create"
   ]

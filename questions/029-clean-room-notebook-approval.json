@@ -10,6 +10,15 @@
   ],
   "correct": "C",
   "explanation": "В no-trust clean room «All collaborators in a no-trust clean room have equal privileges», включая создателя, поэтому вариант A неверен. Notebook можно запустить только после одобрения: даже загруженный вами notebook «must be approved by the other collaborators before running». «Collaborators cannot see the data in other collaborators' tables» — видны только имена и типы колонок. Clean rooms «run on serverless compute», а не на кластере участника. Цель гайда: Implement OpenSharing (D2D and Databricks-to-Open) and Clean Rooms for privacy-preserving collaboration.",
+  "topic_en": "Section 2 · Data Ingestion & Acquisition",
+  "question_en": "Three companies work in a no-trust clean room in Databricks Clean Rooms. The clean room's creator uploaded a notebook for joint analysis. What is true?",
+  "options_en": [
+    "The clean room's creator can run the notebook right away: they have elevated rights",
+    "Each collaborator sees the rows of the other participants' tables but cannot download them",
+    "The notebook can run only after the other collaborators approve it; other parties' table data is not visible (only column names and types are)",
+    "The clean room runs on a classic cluster of the participant who created it"
+  ],
+  "explanation_en": "In a no-trust clean room «All collaborators in a no-trust clean room have equal privileges», including the creator, so option A is wrong. A notebook can run only after approval: even one you uploaded «must be approved by the other collaborators before running». «Collaborators cannot see the data in other collaborators' tables»: only column names and types are visible. Clean rooms «run on serverless compute», not on a participant's cluster. Guide objective: Implement OpenSharing (D2D and Databricks-to-Open) and Clean Rooms for privacy-preserving collaboration.",
   "sources": [
     "https://docs.databricks.com/aws/clean-rooms"
   ]

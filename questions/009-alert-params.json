@@ -10,6 +10,15 @@
   ],
   "correct": "A",
   "explanation": "«Alerts do not support queries with parameters». Плюс event_log() TVF может вызывать только владелец streaming table/materialized view. Правильный паттерн — один раз за прогон сохранять метрики в маленькую Delta-таблицу (dq_metrics) и направлять алерт на неё.",
+  "topic_en": "Section 4 · Monitoring & Alerting",
+  "question_en": "A colleague wants an alert query that receives pipeline_id as a parameter and parses event_log(pipeline_id) on every run. What is the main documented blocker for this idea on the alerts side?",
+  "options_en": [
+    "Alerts do not support queries with parameters",
+    "Alerts cannot work with JSON",
+    "Alerts can only be run manually",
+    "Alerts only work on classic SQL warehouses"
+  ],
+  "explanation_en": "«Alerts do not support queries with parameters». In addition, the event_log() TVF can only be called by the owner of the streaming table/materialized view. The right pattern is to save the metrics once per run into a small Delta table (dq_metrics) and point the alert at it.",
   "sources": [
     "https://docs.databricks.com/aws/en/sql/user/alerts/create"
   ]

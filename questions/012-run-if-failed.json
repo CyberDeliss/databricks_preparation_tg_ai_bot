@@ -10,6 +10,15 @@
   ],
   "correct": "B",
   "explanation": "«At least one failed — At least one dependency failed». Если условие из «failure»-семейства (At least one failed, All failed) не выполнено, задача получает статус Excluded, а не Upstream failed — поэтому на здоровом прогоне job не выглядит упавшим.",
+  "topic_en": "Section 1 · Lakeflow Jobs",
+  "question_en": "The page_oncall task must run only if the run_pipeline task failed. Which Run if condition do you choose, and what status will page_oncall have on a healthy run?",
+  "options_en": [
+    "All succeeded; status Upstream failed",
+    "At least one failed; status Excluded",
+    "All done; status Succeeded",
+    "None failed; status Skipped"
+  ],
+  "explanation_en": "«At least one failed — At least one dependency failed». If a condition from the failure family (At least one failed, All failed) is not met, the task gets the status Excluded, not Upstream failed, so a healthy run does not look failed.",
   "sources": [
     "https://docs.databricks.com/aws/en/jobs/run-if"
   ]

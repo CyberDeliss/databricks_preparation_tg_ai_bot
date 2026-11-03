@@ -10,6 +10,15 @@
   ],
   "correct": "B",
   "explanation": "Gateway — это pipeline, который «extracts snapshots, change logs, and metadata from the source database». Он работает на classic compute и непрерывно забирает изменения, пока источник не усёк change logs. Staging — Unity Catalog volume (данные удаляются через 30 дней). Ingestion pipeline «runs on serverless compute» и пишет в streaming tables. Вариант A соблазнителен, потому что ingestion pipeline действительно serverless, но gateway работает на classic compute, и staging есть. Цель гайда: Configure CDC ingestion pipelines from relational database sources, including SQL Server, MySQL, and PostgreSQL, using Lakeflow Connect.",
+  "topic_en": "Section 2 · Data Ingestion & Acquisition",
+  "question_en": "You are setting up CDC ingestion from SQL Server with a Lakeflow Connect managed connector. Which statement about the components of this ingestion is true?",
+  "options_en": [
+    "The ingestion gateway and the ingestion pipeline both run on serverless compute; no staging is used",
+    "The ingestion gateway extracts snapshots and change logs on classic compute, the data lands in staging (a UC volume), and the ingestion pipeline on serverless applies it to streaming tables",
+    "The ingestion pipeline reads SQL Server directly over JDBC on every run; the gateway is only for the initial full load",
+    "The gateway runs on serverless once a day, and the destination tables are materialized views"
+  ],
+  "explanation_en": "The gateway is a pipeline that «extracts snapshots, change logs, and metadata from the source database». It runs on classic compute and captures changes continuously, before the source truncates its change logs. Staging is a Unity Catalog volume (data is purged after 30 days). The ingestion pipeline «runs on serverless compute» and writes to streaming tables. Option A is tempting because the ingestion pipeline really is serverless, but the gateway runs on classic compute, and there is staging. Guide objective: Configure CDC ingestion pipelines from relational database sources, including SQL Server, MySQL, and PostgreSQL, using Lakeflow Connect.",
   "sources": [
     "https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/cdc-overview"
   ]

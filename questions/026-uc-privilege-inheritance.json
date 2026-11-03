@@ -10,6 +10,15 @@
   ],
   "correct": "D",
   "explanation": "Для чтения нужны USE CATALOG, USE SCHEMA и SELECT: «All three are required». Вариант A неверен: привилегия на контейнере «automatically applies to all current and future child objects». Пример из документации: GRANT USE CATALOG, USE SCHEMA, SELECT ON CATALOG sales TO finance_team. Цель гайда: Demonstrate understanding of the Unity Catalog permission inheritance model as a mechanism for managing access control across catalogs, schemas, and objects.",
+  "topic_en": "Section 7 · Data Governance",
+  "question_en": "An admin ran GRANT SELECT ON CATALOG sales TO analysts. The analysts still cannot read sales.crm.orders. Why?",
+  "options_en": [
+    "SELECT on a catalog is not inherited by tables; it must be granted on each table",
+    "Inheritance applies only to tables created after the GRANT",
+    "To read a table you must be its owner",
+    "Besides SELECT, they need USE CATALOG on the catalog and USE SCHEMA on the schema"
+  ],
+  "explanation_en": "Reading requires USE CATALOG, USE SCHEMA and SELECT: «All three are required». Option A is wrong: a privilege on a container «automatically applies to all current and future child objects». Example from the docs: GRANT USE CATALOG, USE SCHEMA, SELECT ON CATALOG sales TO finance_team. Guide objective: Demonstrate understanding of the Unity Catalog permission inheritance model as a mechanism for managing access control across catalogs, schemas, and objects.",
   "sources": [
     "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/permissions-concepts"
   ]

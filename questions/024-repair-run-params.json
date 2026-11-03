@@ -10,6 +10,15 @@
   ],
   "correct": "C",
   "explanation": "Repair запускает «only the subset of unsuccessful tasks and any dependent tasks». Параметры из диалога «override existing values». Вариант A неверен: «successful tasks and any tasks that depend on them are not re-run». Учтите, что задача перезапускается с начала, поэтому при частичной записи возможны дубли. Цель гайда: Analyze the errors and remediate the failed job runs with job repairs and parameter overrides.",
+  "topic_en": "Section 8 · Debugging & Deploying",
+  "question_en": "Job: ingest → transform → report. ingest succeeded, transform failed because of a wrong run_date parameter, and report did not run. You do a Repair run and enter a corrected run_date. What happens?",
+  "options_en": [
+    "The whole job reruns, including ingest",
+    "Only transform reruns; report must be started separately",
+    "transform and the dependent report rerun, and the parameters from the Repair dialog override the previous values",
+    "Parameters cannot be changed on Repair; you need a new Run now"
+  ],
+  "explanation_en": "Repair runs «only the subset of unsuccessful tasks and any dependent tasks». Parameters from the dialog «override existing values». Option A is wrong: «successful tasks and any tasks that depend on them are not re-run». Keep in mind that a task reruns from the start, so partial writes can cause duplicates. Guide objective: Analyze the errors and remediate the failed job runs with job repairs and parameter overrides.",
   "sources": [
     "https://docs.databricks.com/aws/en/jobs/repair-job-failures"
   ]

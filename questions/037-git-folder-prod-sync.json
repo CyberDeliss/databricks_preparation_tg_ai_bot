@@ -10,6 +10,15 @@
   ],
   "correct": "B",
   "explanation": "Production folders «should be updated only by automation when PRs are merged». Это делается внешним CI/CD (например, GitHub Actions) или scheduled job, который через SDK вызывает Repos API. Редактировать folder стоит разрешить только админам и service principals: «Allow only admins and Databricks service principals to edit them». Остальным — run-only доступ. Вариант A соблазнителен, но ручной Pull противоречит этой рекомендации. Для полноценного CI/CD Databricks рекомендует Declarative Automation Bundles. Цель гайда: Configure Git-based CI/CD workflows using Databricks Git folders (formerly Repos) to deploy notebooks and code.",
+  "topic_en": "Section 8 · Debugging & Deploying",
+  "question_en": "A team deploys notebooks through a production Git folder (without bundles). Following Databricks recommendations, how should this folder be updated after a PR is merged into the deployment branch?",
+  "options_en": [
+    "After the merge, any developer does a manual Pull in the production Git folder via the UI",
+    "By automation (for example, GitHub Actions or a scheduled job using the Repos API) running as a service principal; most users get run-only access",
+    "Developers commit directly from the production Git folder so changes go straight to the branch",
+    "Copy notebooks from a personal Git folder to production via Workspace export/import"
+  ],
+  "explanation_en": "Production folders «should be updated only by automation when PRs are merged». This is done by external CI/CD (for example, GitHub Actions) or a scheduled job that calls the Repos API via the SDK. Only admins and service principals should be allowed to edit the folder: «Allow only admins and Databricks service principals to edit them». Everyone else gets run-only access. Option A is tempting, but a manual Pull goes against this recommendation. For full CI/CD Databricks recommends Declarative Automation Bundles. Guide objective: Configure Git-based CI/CD workflows using Databricks Git folders (formerly Repos) to deploy notebooks and code.",
   "sources": [
     "https://docs.databricks.com/aws/en/repos/ci-cd"
   ]

@@ -10,6 +10,15 @@
   ],
   "correct": "B",
   "explanation": "В доках прямо: «Expectations are not supported with AUTO CDC FROM SNAPSHOT». Поэтому валидацию делают раньше — на источнике, который читает снапшот в пайплайн. (С обычным AUTO CDC по фиду такого ограничения в этой фразе нет — оно именно про FROM SNAPSHOT.)",
+  "topic_en": "Section 3 · Expectations + AUTO CDC",
+  "question_en": "You apply snapshots to a dimension with AUTO CDC FROM SNAPSHOT and want to add quality checks. Where do you put them?",
+  "options_en": [
+    "Directly on AUTO CDC FROM SNAPSHOT, like on any flow",
+    "Upstream, on the view/flow that reads the snapshot, because expectations are not supported on AUTO CDC FROM SNAPSHOT",
+    "Only as FAIL UPDATE on the target table",
+    "Expectations cannot be used together with AUTO CDC at all"
+  ],
+  "explanation_en": "The docs say it directly: «Expectations are not supported with AUTO CDC FROM SNAPSHOT». So validation is done earlier, on the source that reads the snapshot into the pipeline. (This sentence does not restrict regular AUTO CDC from a change feed; it is specifically about FROM SNAPSHOT.)",
   "sources": [
     "https://docs.databricks.com/aws/en/ldp/expectations"
   ]

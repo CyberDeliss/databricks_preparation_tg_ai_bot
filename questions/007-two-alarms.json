@@ -10,6 +10,15 @@
   ],
   "correct": "C",
   "explanation": "Pipeline notifications срабатывают на события жизненного цикла (успех, отказ, фатальный отказ, отказ одного flow). Retain-правило не валит прогон — он завершается COMPLETED, значит нотификаций не будет. Порог по числу в данных ловится SQL-алертом (запрос по расписанию + условие + получатель). Отказ прогона вызвал бы только FAIL UPDATE.",
+  "topic_en": "Section 4 · Monitoring & Alerting",
+  "question_en": "silver_orders has a retain expectation plausible_email. The share of bad emails grew to 12%, and the pipeline's email notifications are enabled for all events. What happens?",
+  "options_en": [
+    "You get the notification «A pipeline update fails»",
+    "You get the notification «A single data flow fails»",
+    "No notification: retain keeps the update COMPLETED; a data threshold needs a Databricks SQL alert",
+    "The pipeline automatically switches the rule to DROP ROW"
+  ],
+  "explanation_en": "Pipeline notifications fire on lifecycle events (success, failure, fatal failure, failure of a single flow). A retain rule does not fail the run: it finishes COMPLETED, so there are no notifications. A threshold on a number in the data is caught by a SQL alert (scheduled query + condition + recipient). Only FAIL UPDATE would cause a run failure.",
   "sources": [
     "https://docs.databricks.com/aws/en/ldp/observability",
     "https://docs.databricks.com/aws/en/sql/user/alerts/create"

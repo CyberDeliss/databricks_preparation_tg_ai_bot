@@ -10,6 +10,15 @@
   ],
   "correct": "B",
   "explanation": "«Clustering is not compatible with partitioning or ZORDER», поэтому вариант A невозможен. Ключи можно менять в любой момент через ALTER TABLE: новые ключи применяются к последующим OPTIMIZE и записям, а полную переразметку существующих данных делает OPTIMIZE <table> FULL. Databricks «recommends liquid clustering for all new tables», то есть независимо от размера. Цель гайда: Compare Liquid Clustering vs partitioning/ZORDER for a given table size and query pattern.",
+  "topic_en": "Section 5 · Cost & Performance",
+  "question_en": "A table is partitioned by event_date, and ZORDER BY user_id runs on it regularly. It is being moved to liquid clustering, and the keys may need to change later. What is true?",
+  "options_en": [
+    "You can keep the partitioning and add CLUSTER BY on top of it",
+    "Liquid clustering is not compatible with partitioning and ZORDER; keys can later be changed with ALTER TABLE without immediately rewriting all data",
+    "Changing the clustering keys immediately rewrites the whole table",
+    "Liquid clustering is recommended only for tables larger than 10 TB"
+  ],
+  "explanation_en": "«Clustering is not compatible with partitioning or ZORDER», so option A is impossible. Keys can be changed at any time with ALTER TABLE: new keys apply to subsequent OPTIMIZE runs and writes, and OPTIMIZE <table> FULL reclusters existing data. Databricks «recommends liquid clustering for all new tables», that is, regardless of size. Guide objective: Compare Liquid Clustering vs partitioning/ZORDER for a given table size and query pattern.",
   "sources": [
     "https://docs.databricks.com/aws/en/tables/clustering"
   ]

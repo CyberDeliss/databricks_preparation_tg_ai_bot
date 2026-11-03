@@ -10,6 +10,15 @@
   ],
   "correct": "A",
   "explanation": "try_variant_get возвращает NULL и для отсутствующего пути, и при неудачном приведении типа: если значение «cannot be cast to type, NULL is returned». Вариант B соблазнителен, но variant_get при неудачном cast выдаёт ошибку: документация говорит «To raise an error when the cast fails use» variant_get. Значит, запись с 'n/a' уронит запрос. Цель гайда: Develop a model and query semi-structured data using the VARIANT data type and related functions (e.g., parse_json, variant_get).",
+  "topic_en": "Section 3 · Data Manipulation",
+  "question_en": "The raw column is of type VARIANT (produced with parse_json). Some records have no $.amount field, others have the string 'n/a' there. You need to extract amount as DECIMAL(10,2) so that such records give NULL and the query does not fail. What do you use?",
+  "options_en": [
+    "try_variant_get(raw, '$.amount', 'decimal(10,2)')",
+    "variant_get(raw, '$.amount', 'decimal(10,2)')",
+    "parse_json(raw, '$.amount')",
+    "CAST(raw AS DECIMAL(10,2))"
+  ],
+  "explanation_en": "try_variant_get returns NULL both for a missing path and for a failed type cast: if the value «cannot be cast to type, NULL is returned». Option B is tempting, but variant_get raises an error on a failed cast: the docs say «To raise an error when the cast fails use» variant_get. So the 'n/a' record would fail the query. Guide objective: Develop a model and query semi-structured data using the VARIANT data type and related functions (e.g., parse_json, variant_get).",
   "sources": [
     "https://docs.databricks.com/aws/en/sql/language-manual/functions/try_variant_get",
     "https://docs.databricks.com/aws/semi-structured/variant"

@@ -10,6 +10,15 @@
   ],
   "correct": "D",
   "explanation": "При включённых deletion vectors «you must also run REORG TABLE ... APPLY (PURGE) to permanently delete underlying records». Затем нужен VACUUM, потому что Delta «retains table history, including deleted records», а VACUUM удаляет старые версии. Только VACUUM (B) недостаточно: DELETE с deletion vectors лишь помечает строки, и они остаются в файлах, пока те не будут переписаны. Также нужно удалить данные в upstream-источниках. Цель гайда: Implement a data purging strategy that satisfies data retention and deletion policies (e.g., GDPR right-to-erasure, GDPR right-to-be-forgotten deletion) using Delta Lake and Unity Catalog features.",
+  "topic_en": "Section 6 · Security & Compliance",
+  "question_en": "For a GDPR erasure request you ran DELETE for a user's rows in a Delta table with deletion vectors enabled. What must you do so the data is physically removed?",
+  "options_en": [
+    "Nothing: DELETE physically removes the rows from the files right away",
+    "Only VACUUM",
+    "Only OPTIMIZE",
+    "Run REORG TABLE ... APPLY (PURGE), then VACUUM to remove the old files"
+  ],
+  "explanation_en": "With deletion vectors enabled «you must also run REORG TABLE ... APPLY (PURGE) to permanently delete underlying records». Then VACUUM is needed, because Delta «retains table history, including deleted records», and VACUUM removes old versions. VACUUM alone (B) is not enough: DELETE with deletion vectors only marks rows, and they stay in the files until those are rewritten. You also need to delete the data in upstream sources. Guide objective: Implement a data purging strategy that satisfies data retention and deletion policies (e.g., GDPR right-to-erasure, GDPR right-to-be-forgotten deletion) using Delta Lake and Unity Catalog features.",
   "sources": [
     "https://docs.databricks.com/aws/en/security/privacy/gdpr-delta",
     "https://docs.databricks.com/aws/en/delta/deletion-vectors"

@@ -10,6 +10,15 @@
   ],
   "correct": "C",
   "explanation": "«All done — The task is run after all its dependencies have run, regardless of the status of the dependent runs». All succeeded — значение по умолчанию, при падении зависимости задача не запустится. None failed требует, чтобы ничего не упало.",
+  "topic_en": "Section 1 · Lakeflow Jobs",
+  "question_en": "You need a final task that writes the run outcome to a log regardless of how the previous tasks ended. Which Run if condition?",
+  "options_en": [
+    "All succeeded",
+    "None failed",
+    "All done",
+    "At least one succeeded"
+  ],
+  "explanation_en": "«All done — The task is run after all its dependencies have run, regardless of the status of the dependent runs». All succeeded is the default: if a dependency fails, the task will not run. None failed requires that nothing failed.",
   "sources": [
     "https://docs.databricks.com/aws/en/jobs/run-if"
   ]

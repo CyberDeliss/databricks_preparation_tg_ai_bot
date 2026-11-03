@@ -10,6 +10,15 @@
   ],
   "correct": "D",
   "explanation": "При CLUSTER BY AUTO «Databricks analyzes the table's historical query workload» и сам выбирает ключи. При этом «Automatic liquid clustering requires predictive optimization» для автоматического выбора ключей. Deletion vectors (B) ускоряют другое: «accelerate DELETE, UPDATE, and MERGE operations». Для фильтрации по меняющимся колонкам они не помогают. Цель гайда: Choose the appropriate Delta optimization technique (deletion vectors, Liquid Clustering, CLUSTER BY AUTO) for a given table access pattern.",
+  "topic_en": "Section 5 · Cost & Performance",
+  "question_en": "You have a large Unity Catalog managed Delta table. Analysts filter it by different columns, and the set of filters changes over time; DELETE/UPDATE are rare. The team does not want to pick clustering keys by hand. Which optimization do you choose?",
+  "options_en": [
+    "PARTITIONED BY (event_date) plus regular OPTIMIZE ... ZORDER BY",
+    "Only enable deletion vectors",
+    "CLUSTER BY with four columns and a manual key change every quarter",
+    "CLUSTER BY AUTO with predictive optimization enabled"
+  ],
+  "explanation_en": "With CLUSTER BY AUTO «Databricks analyzes the table's historical query workload» and picks the keys itself. Note that «Automatic liquid clustering requires predictive optimization» for automatic key selection. Deletion vectors (B) speed up something else: they «accelerate DELETE, UPDATE, and MERGE operations». They do not help with filtering on changing columns. Guide objective: Choose the appropriate Delta optimization technique (deletion vectors, Liquid Clustering, CLUSTER BY AUTO) for a given table access pattern.",
   "sources": [
     "https://docs.databricks.com/aws/en/tables/clustering",
     "https://docs.databricks.com/aws/en/delta/deletion-vectors"

@@ -10,6 +10,15 @@
   ],
   "correct": "B",
   "explanation": "«The SQL alert task evaluates the alert independently from any schedule configured on the alert itself» и «SQL alert tasks do not support parameters». Нужны существующий Databricks SQL alert (legacy не поддерживаются), право не ниже CAN RUN на алерт и доступ к serverless или pro SQL warehouse.",
+  "topic_en": "Section 1 · Lakeflow Jobs + alerts",
+  "question_en": "You added an existing Databricks SQL alert to a job as a SQL alert task. What is true?",
+  "options_en": [
+    "The task passes job parameters to the alert query",
+    "The task evaluates the alert independently of the alert's own schedule and does not support parameters",
+    "The task works only with legacy alerts",
+    "The task does not need a SQL warehouse"
+  ],
+  "explanation_en": "«The SQL alert task evaluates the alert independently from any schedule configured on the alert itself» and «SQL alert tasks do not support parameters». You need an existing Databricks SQL alert (legacy alerts are not supported), at least CAN RUN on the alert and access to a serverless or pro SQL warehouse.",
   "sources": [
     "https://docs.databricks.com/aws/en/jobs/tasks/alert"
   ]

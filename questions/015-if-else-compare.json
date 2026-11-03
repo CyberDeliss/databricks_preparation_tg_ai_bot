@@ -10,6 +10,15 @@
   ],
   "correct": "C",
   "explanation": "«The == and != operators perform string comparison», а «>, >=, <, <= perform numeric comparisons». Поэтому 12.0 == 12 → false (строки разные), а 12.0 >= 12 → true. Для операндов из task values разрешены только number, string и boolean.",
+  "topic_en": "Section 1 · Lakeflow Jobs",
+  "question_en": "In an If/else condition task the left operand is a task value 12.0 and the right one is 12. Which comparison returns true?",
+  "options_en": [
+    "12.0 == 12",
+    "12.0 < 12",
+    "12.0 >= 12",
+    "None: different types always give false"
+  ],
+  "explanation_en": "«The == and != operators perform string comparison», while «>, >=, <, <= perform numeric comparisons». So 12.0 == 12 → false (the strings differ), and 12.0 >= 12 → true. Operands from task values may only be number, string and boolean.",
   "sources": [
     "https://docs.databricks.com/aws/en/jobs/tasks/if-else"
   ]

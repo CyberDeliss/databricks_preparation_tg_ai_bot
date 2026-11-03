@@ -10,6 +10,15 @@
   ],
   "correct": "D",
   "explanation": "Параметр failOnError — «A boolean literal that defaults to true», поэтому по умолчанию ошибка роняет запрос. При failOnError => false ai_query возвращает STRUCT из response и errorMessage. При успехе errorMessage равен NULL, при ошибке endpoint NULL будет в response. Вариант B неверен: «This function is not available on Databricks SQL Classic». returnType лишь задаёт ожидаемый тип ответа, а поведением при ошибках управляет failOnError. Цель гайда: Apply AI functions, including ai_query, to perform model inference within data pipelines for enrichment and classification tasks.",
+  "topic_en": "Section 3 · Data Manipulation",
+  "question_en": "A pipeline classifies the sentiment of millions of reviews with ai_query. Occasionally individual endpoint calls fail, and the whole query fails. Such rows must not break processing, and the error text should be kept. What do you do?",
+  "options_en": [
+    "Wrap the ai_query call in try_cast",
+    "Run the query on a Databricks SQL Classic warehouse",
+    "Pass returnType => 'STRING', so errors come back as an empty string",
+    "Set failOnError => false: the function returns a STRUCT with the fields response and errorMessage"
+  ],
+  "explanation_en": "failOnError is «A boolean literal that defaults to true», so by default an error fails the query. With failOnError => false, ai_query returns a STRUCT of response and errorMessage. On success errorMessage is NULL; on an endpoint error response is NULL. Option B is wrong: «This function is not available on Databricks SQL Classic». returnType only sets the expected response type; error behavior is controlled by failOnError. Guide objective: Apply AI functions, including ai_query, to perform model inference within data pipelines for enrichment and classification tasks.",
   "sources": [
     "https://docs.databricks.com/en/sql/language-manual/functions/ai_query"
   ]

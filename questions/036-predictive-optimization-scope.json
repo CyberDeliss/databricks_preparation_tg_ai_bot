@@ -10,6 +10,15 @@
   ],
   "correct": "C",
   "explanation": "Документация: predictive optimization выполняет OPTIMIZE, VACUUM, ANALYZE и REFRESH INDEX, и «Only Unity Catalog managed tables are supported». External-таблицы она не обслуживает, поэтому вариант A неверен. Вариант D тоже неверен: каталог, схема или таблица могут переопределить настройку через ENABLE, DISABLE или INHERIT. Историю операций можно посмотреть в system.storage.predictive_optimization_operations_history. Цель гайда: Explain how Unity Catalog managed tables, Predictive Optimization, and Liquid Clustering reduce operational and maintenance overhead for a given workload.",
+  "topic_en": "Section 5 · Cost & Performance",
+  "question_en": "Predictive optimization is enabled on the account (all objects inherit it by default). The catalog has UC managed Delta tables and external tables. The team wants to stop running OPTIMIZE and VACUUM manually. What is true?",
+  "options_en": [
+    "Predictive optimization maintains both managed and external tables if they are registered in Unity Catalog",
+    "Predictive optimization runs only OPTIMIZE; VACUUM still has to be scheduled in a job",
+    "It runs OPTIMIZE, VACUUM, ANALYZE and REFRESH INDEX only on UC managed tables; external tables are not supported",
+    "It can be disabled only for the whole account, not for an individual schema"
+  ],
+  "explanation_en": "The docs: predictive optimization runs OPTIMIZE, VACUUM, ANALYZE and REFRESH INDEX, and «Only Unity Catalog managed tables are supported». It does not maintain external tables, so option A is wrong. Option D is wrong too: a catalog, schema or table can override the setting with ENABLE, DISABLE or INHERIT. Operation history is in system.storage.predictive_optimization_operations_history. Guide objective: Explain how Unity Catalog managed tables, Predictive Optimization, and Liquid Clustering reduce operational and maintenance overhead for a given workload.",
   "sources": [
     "https://docs.databricks.com/aws/optimizations/predictive-optimization"
   ]
