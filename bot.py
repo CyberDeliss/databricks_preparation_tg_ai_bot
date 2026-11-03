@@ -11,6 +11,7 @@ Behaviour
   /start              -> greeting + question 1
   /question           -> today's question
   /en                 -> today's question in English
+  /help               -> what the commands and buttons do
   "answer" button     -> correct option + explanation, then a "next question" button
   "next" button       -> the question after the one it was pressed under (the id travels
                          inside the button, so no per-user progress is needed)
@@ -60,12 +61,29 @@ UI = {
         "btn_lang": "🇬🇧 English",
         "empty": "Вопросов пока нет — загляни позже.",
         "not_found": "Этот вопрос больше не найден.",
-        "hint": "Нажми /question, чтобы получить вопрос дня (/en — на английском).",
+        "hint": "Нажми /question, чтобы получить вопрос дня, или /help — что умеет бот.",
+        "help": "<b>Как пользоваться ботом</b>\n\n"
+                "<b>Команды</b> (они же в меню слева от поля ввода):\n"
+                "/question — вопрос дня\n"
+                "/en — вопрос дня на английском\n"
+                "/start — начать с первого вопроса\n"
+                "/help — эта справка\n\n"
+                "<b>Кнопки под сообщениями</b>:\n"
+                "✅ <b>Правильный ответ и почему</b> — ответ, объяснение со ссылками на "
+                "docs.databricks.com и цель из экзаменационного гайда\n"
+                "➡️ <b>Ещё вопрос</b> — следующий вопрос по порядку\n"
+                "🇬🇧 <b>English</b> / 🇷🇺 <b>Русский</b> — переписать это же сообщение на "
+                "другом языке; следующие вопросы придут на выбранном языке\n\n"
+                "Каждый день в 10:00 по Белграду приходит вопрос дня. "
+                "Бот не хранит никаких данных о пользователях.",
+        "commands": [("question", "Вопрос дня"), ("en", "Вопрос дня на английском"),
+                     ("start", "Начать с первого вопроса"), ("help", "Команды и кнопки")],
         "greeting": "Привет! Я задаю вопросы для подготовки к экзамену "
                     "<b>Databricks Certified Data Engineer Professional</b>.\n\n"
                     "Под каждым вопросом — кнопка с правильным ответом и объяснением, "
                     "а после неё — «Ещё вопрос». Кнопка «🇬🇧 English» переводит сообщение "
-                    "на английский. /question — вопрос дня, /en — вопрос дня на английском."
+                    "на английский. /question — вопрос дня, /en — вопрос дня на английском, "
+                    "/help — все команды и кнопки."
                     "\n\nНачнём 👇",
     },
     "en": {
@@ -77,12 +95,29 @@ UI = {
         "btn_lang": "🇷🇺 Русский",
         "empty": "No questions yet — check back later.",
         "not_found": "This question no longer exists.",
-        "hint": "Send /en to get today's question (/question — in Russian).",
+        "hint": "Send /en to get today's question, or /help to see what the bot can do.",
+        "help": "<b>How to use the bot</b>\n\n"
+                "<b>Commands</b> (also in the menu next to the input field):\n"
+                "/en — today's question in English\n"
+                "/question — today's question in Russian\n"
+                "/start — start from the first question\n"
+                "/help — this help\n\n"
+                "<b>Buttons under messages</b>:\n"
+                "✅ <b>Correct answer and why</b> — the answer, an explanation with links to "
+                "docs.databricks.com and the exam guide objective\n"
+                "➡️ <b>Next question</b> — the next question in order\n"
+                "🇷🇺 <b>Русский</b> / 🇬🇧 <b>English</b> — rewrite this message in the other "
+                "language; next questions come in the chosen language\n\n"
+                "A question of the day arrives daily at 10:00 Belgrade time. "
+                "The bot stores no data about users.",
+        "commands": [("en", "Today's question in English"), ("question", "Today's question in Russian"),
+                     ("start", "Start from the first question"), ("help", "Commands and buttons")],
         "greeting": "Hi! I ask practice questions for the "
                     "<b>Databricks Certified Data Engineer Professional</b> exam.\n\n"
                     "Under each question there is a button with the correct answer and an "
                     "explanation, then «Next question». The «🇷🇺 Русский» button switches the "
-                    "message to Russian. /en — today's question, /question — in Russian."
+                    "message to Russian. /en — today's question, /question — in Russian, "
+                    "/help — all commands and buttons."
                     "\n\nLet's go 👇",
     },
 }
@@ -148,6 +183,22 @@ def edit(chat_id, message_id, text, reply_markup):
         if "not modified" not in str(exc):
             print(f"an edit failed: {exc}")
             send(chat_id, text, reply_markup=reply_markup)
+
+
+def help_keyboard(lang):
+    return keyboard((UI[lang]["btn_lang"], cb_data("h", other(lang), "")))
+
+
+def register_commands():
+    """Show the commands in Telegram's menu: Russian by default, English for English clients."""
+    try:
+        for lang, language_code in (("ru", None), ("en", "en")):
+            commands = [{"command": c, "description": d} for c, d in UI[lang]["commands"]]
+            extra = {"language_code": language_code} if language_code else {}
+            tg("setMyCommands", commands=commands, **extra)
+        tg("setChatMenuButton", menu_button={"type": "commands"})
+    except TelegramError as exc:
+        print(f"registering commands failed: {exc}")
 
 
 def drop_buttons(chat_id, message_id):
@@ -228,6 +279,9 @@ def handle_message(msg):
         send_question(chat_id, todays_index())
     elif text.startswith("/en"):
         send_question(chat_id, todays_index(), "en")
+    elif text.startswith("/help"):
+        lang = "en" if (msg.get("from") or {}).get("language_code", "").startswith("en") else "ru"
+        send(chat_id, UI[lang]["help"], reply_markup=help_keyboard(lang))
     else:
         send(chat_id, UI["ru"]["hint"])
 
@@ -244,6 +298,9 @@ def handle_callback(cb):
     kind, _, qid = (cb.get("data") or "").partition(":")
     lang = "en" if kind.endswith("_en") else "ru"  # old buttons without a suffix are Russian
     kind = kind.removesuffix("_en")
+    if kind == "h":  # language button under /help
+        edit(chat_id, msg["message_id"], UI[lang]["help"], help_keyboard(lang))
+        return
     i = index_of(qid)
     if i is None:
         drop_buttons(chat_id, msg["message_id"])
@@ -292,11 +349,11 @@ def poll():
 def run(minutes):
     """Long-lived worker: long-poll Telegram so replies arrive within seconds.
 
-    Used in the public repo (unlimited Actions minutes). The workflow starts a new worker
-    every hour; concurrency keeps exactly one running and one queued, so when a worker
-    reaches its time limit the queued one takes over almost immediately.
+    Used in the public repo (free, unlimited Actions minutes). After a normal finish the
+    workflow starts the next worker itself; the hourly cron is a fallback.
     """
     tg("deleteWebhook")
+    register_commands()
     deadline = time.monotonic() + minutes * 60
     offset = None
     while time.monotonic() < deadline:

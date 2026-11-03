@@ -1,9 +1,10 @@
 name: Telegram bot
 
-# Public repo: Actions minutes are unlimited, so a long-lived worker long-polls Telegram
-# and replies within seconds. A new worker is scheduled every hour; the `telegram-worker`
-# concurrency group keeps exactly one running and one queued, so when a worker hits its
-# ~5h40m limit the queued one takes over almost immediately.
+# Public repo: Actions minutes are free and unlimited, so a long-lived worker long-polls
+# Telegram and replies within seconds. When a worker finishes its ~5h40m shift it starts the
+# next one itself (workflow_dispatch with the built-in GITHUB_TOKEN, no extra secrets).
+# The hourly cron is only a fallback, because GitHub often delays or skips scheduled runs.
+# The `telegram-worker` concurrency group keeps exactly one running and one queued.
 # The daily question has its own short runs (GitHub cron is UTC-only: 08:00 and 09:00 UTC,
 # the bot sends only on the one that is 10:00 in Belgrade).
 
@@ -42,6 +43,9 @@ jobs:
     concurrency:
       group: telegram-worker
       cancel-in-progress: false
+    permissions:
+      contents: read
+      actions: write   # lets the worker start the next worker
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -51,6 +55,13 @@ jobs:
         env:
           TG_BOT_SECRET: ${{ secrets.TG_BOT_SECRET }}
         run: python bot.py run 340
+      # Only after a normal finish: if the bot crashes, the chain stops instead of looping,
+      # and the hourly cron picks it up later.
+      - name: Start the next worker
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run bot.yml --repo "${{ github.repository }}" --ref main -f mode=run
 
   daily:
     if: >-
