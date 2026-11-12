@@ -1,0 +1,25 @@
+{
+  "id": "042-lakeflow-jobs-scd2",
+  "topic": "Раздел 4 · Monitoring & Alerting (system tables)",
+  "question": "Вы строите отчёт «текущие джобы и их имена» по system.lakeflow.jobs. SELECT count(*) возвращает намного больше строк, чем джобов в workspace, а часть имён устарела. Как правильно получить текущее состояние?",
+  "options": [
+    "Таблица содержит только удалённые джобы; нужно читать system.lakeflow.job_run_timeline",
+    "Сделать SELECT DISTINCT job_id — дубликаты появляются из-за репликации между регионами",
+    "Таблица — SCD2: взять последнюю по change_time строку на (workspace_id, job_id), например ROW_NUMBER() … QUALIFY rn = 1, и исключить строки с заполненным delete_time",
+    "Отфильтровать по change_time за последние 24 часа — старые строки удаляются автоматически"
+  ],
+  "correct": "C",
+  "explanation": "Документация: «The jobs table is a slowly changing dimension table (SCD2)». «When a row changes, a new row is emitted with the updated values», поэтому для текущего состояния берут строку с самым поздним change_time. Удаление тоже пишется новой строкой с заполненным delete_time, а не удалением строк. Официальный запрос использует ROW_NUMBER() OVER (PARTITION BY workspace_id, job_id ORDER BY change_time DESC) и QUALIFY rn = 1. Вариант B соблазнителен, но DISTINCT job_id не выбирает актуальную версию имени, не убирает удалённые джобы, а job_id уникален только внутри workspace. Цель гайда: Use Databricks system tables (billing, compute, access, lakeflow) for cost analysis, auditing, and workload monitoring.",
+  "topic_en": "Section 4 · Monitoring & Alerting (system tables)",
+  "question_en": "You are building a \"current jobs and their names\" report from system.lakeflow.jobs. SELECT count(*) returns far more rows than there are jobs in the workspace, and some names are outdated. How do you correctly get the current state?",
+  "options_en": [
+    "The table contains only deleted jobs; you must read system.lakeflow.job_run_timeline",
+    "Use SELECT DISTINCT job_id: the duplicates come from cross-region replication",
+    "The table is SCD2: take the latest row by change_time per (workspace_id, job_id), e.g. ROW_NUMBER() … QUALIFY rn = 1, and exclude rows where delete_time is set",
+    "Filter on change_time within the last 24 hours: old rows are removed automatically"
+  ],
+  "explanation_en": "The docs: «The jobs table is a slowly changing dimension table (SCD2)». «When a row changes, a new row is emitted with the updated values», so for the current state you take the row with the latest change_time. A deletion is also written as a new row with delete_time set, not by removing rows. The official query uses ROW_NUMBER() OVER (PARTITION BY workspace_id, job_id ORDER BY change_time DESC) and QUALIFY rn = 1. Option B is tempting, but DISTINCT job_id does not pick the current version of the name, does not exclude deleted jobs, and job_id is unique only within a workspace. Guide objective: Use Databricks system tables (billing, compute, access, lakeflow) for cost analysis, auditing, and workload monitoring.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/admin/system-tables/jobs"
+  ]
+}

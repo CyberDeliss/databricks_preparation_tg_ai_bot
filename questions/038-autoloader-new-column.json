@@ -1,0 +1,25 @@
+{
+  "id": "038-autoloader-new-column",
+  "topic": "Раздел 1 · Developing Code (Auto Loader)",
+  "question": "Auto Loader читает JSON без явно заданной схемы (схема выводится, cloudFiles.schemaLocation задан, schemaEvolutionMode не указан). В новых файлах появилось поле discount_code. Что произойдёт по умолчанию?",
+  "options": [
+    "Новое поле молча игнорируется, стрим продолжает работу со старой схемой",
+    "Стрим продолжает работу, значение попадает в _rescued_data, а схема никогда не эволюционирует",
+    "Стрим падает с UnknownFieldException, предварительно добавив колонку в схему; после перезапуска обработка идёт с обновлённой схемой",
+    "Стрим падает и не перезапустится, пока вы вручную не обновите схему или не удалите проблемный файл"
+  ],
+  "correct": "C",
+  "explanation": "Без заданной схемы режим по умолчанию — addNewColumns: «addNewColumns mode is the default when a schema is not provided». В этом режиме стрим падает с UnknownFieldException уже после того, как Auto Loader добавил новые колонки в схему, а «Restarting the stream resumes processing with the updated schema». Вариант B соблазнителен, но так ведёт себя режим rescue: «Auto Loader never evolves the schema and the stream does not fail». D — это failOnNewColumns. Заметьте: если схему задать явно, по умолчанию будет none. Цель гайда: Create production-ready data pipelines for streaming data using Lakeflow Declarative Pipelines and Auto Loader.",
+  "topic_en": "Section 1 · Developing Code (Auto Loader)",
+  "question_en": "Auto Loader reads JSON without an explicit schema (schema is inferred, cloudFiles.schemaLocation is set, schemaEvolutionMode is not specified). New files contain a field discount_code. What happens by default?",
+  "options_en": [
+    "The new field is silently ignored and the stream keeps the old schema",
+    "The stream keeps running, the value goes to _rescued_data, and the schema never evolves",
+    "The stream fails with UnknownFieldException after adding the column to the schema; after a restart processing continues with the updated schema",
+    "The stream fails and will not restart until you manually update the schema or remove the offending file"
+  ],
+  "explanation_en": "Without a provided schema the default mode is addNewColumns: «addNewColumns mode is the default when a schema is not provided». In this mode the stream fails with UnknownFieldException after Auto Loader has added the new columns to the schema, and «Restarting the stream resumes processing with the updated schema». Option B is tempting, but that is the rescue mode: «Auto Loader never evolves the schema and the stream does not fail». D is failOnNewColumns. Note: if you provide a schema explicitly, the default becomes none. Guide objective: Create production-ready data pipelines for streaming data using Lakeflow Declarative Pipelines and Auto Loader.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "046-uc-tags-apply-tag",
+  "topic": "Раздел 7 · Data Governance",
+  "question": "Data steward хочет пометить колонки таблицы main.crm.customers тегами (например, domain = 'sales'), чтобы их было легче находить в поиске. У него есть USE CATALOG, USE SCHEMA и SELECT, но ALTER TABLE … ALTER COLUMN … SET TAGS падает с ошибкой прав. Что нужно (если он не владелец таблицы)?",
+  "options": [
+    "Привилегия APPLY TAG на таблицу (вместе с уже имеющимися USE CATALOG и USE SCHEMA)",
+    "Привилегия MODIFY на таблицу",
+    "Ничего: теги на колонки можно ставить только в Catalog Explorer, а не через SQL",
+    "Роль metastore admin: обычные пользователи не могут ставить теги"
+  ],
+  "correct": "A",
+  "explanation": "Чтобы поставить тег, пользователь «must own the object or have all of the following privileges»: APPLY TAG на объект плюс USE SCHEMA и USE CATALOG на родителях. Для governed tag дополнительно нужно право ASSIGN на сам тег. Вариант B соблазнителен, потому что MODIFY нужен для изменения данных и комментариев, но для тегов требуется именно APPLY TAG. Синтаксис ALTER COLUMN … SET TAGS документирован, так что C неверен. Помните: «Tag data is stored as plain text» — не кладите в теги чувствительные данные. Цель гайда (начало формулировки): Demonstrate understanding of Unity Catalog tags and comments as mechanisms for adding metadata to securable objects to i…",
+  "topic_en": "Section 7 · Data Governance",
+  "question_en": "A data steward wants to tag columns of main.crm.customers (for example, domain = 'sales') to make them easier to find in search. They have USE CATALOG, USE SCHEMA and SELECT, but ALTER TABLE … ALTER COLUMN … SET TAGS fails with a permission error. What is needed (if they don't own the table)?",
+  "options_en": [
+    "The APPLY TAG privilege on the table (together with the USE CATALOG and USE SCHEMA they already have)",
+    "The MODIFY privilege on the table",
+    "Nothing: column tags can be set only in Catalog Explorer, not via SQL",
+    "The metastore admin role: regular users cannot set tags"
+  ],
+  "explanation_en": "To set a tag, a user «must own the object or have all of the following privileges»: APPLY TAG on the object plus USE SCHEMA and USE CATALOG on its parents. A governed tag additionally requires the ASSIGN permission on the tag itself. Option B is tempting because MODIFY is needed to change data and comments, but tags require APPLY TAG specifically. The ALTER COLUMN … SET TAGS syntax is documented, so C is wrong. Remember: «Tag data is stored as plain text», so don't put sensitive data in tags. Guide objective (start of the wording): Demonstrate understanding of Unity Catalog tags and comments as mechanisms for adding metadata to securable objects to i…",
+  "sources": [
+    "https://docs.databricks.com/aws/en/database-objects/tags"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "040-uc-python-udf-execute",
+  "topic": "Раздел 1 · Developing Code (UDF)",
+  "question": "Инженер зарегистрировал Python UDF в Unity Catalog: CREATE FUNCTION main.utils.normalize_phone(...) LANGUAGE PYTHON. У группы analysts есть USE CATALOG на main и USE SCHEMA на main.utils, но вызов функции падает с ошибкой прав. Какой минимальный grant нужен?",
+  "options": [
+    "GRANT SELECT ON FUNCTION main.utils.normalize_phone TO analysts",
+    "GRANT MODIFY ON SCHEMA main.utils TO analysts",
+    "Ничего: каждый аналитик должен зарегистрировать функцию у себя через spark.udf.register",
+    "GRANT EXECUTE ON FUNCTION main.utils.normalize_phone TO analysts"
+  ],
+  "correct": "D",
+  "explanation": "UDF в Unity Catalog — это управляемый securable: «The access controls applied to the catalog, schema, or database where you register the UDF manage its permissions». Для вызова нужна привилегия EXECUTE, которая «Allows a user to invoke a function». Дополнительно нужны USE CATALOG и USE SCHEMA (они уже есть). Рекомендация: «Databricks recommends granting EXECUTE on individual functions». Вариант A соблазнителен, но SELECT относится к таблицам и представлениям, а не к функциям. Вариант C уходит от governance: UDF, привязанные к SparkSession, по области действия отличаются от UC-функций. Цель гайда (начало формулировки): Develop User-Defined Functions (UDFs) using Pandas, Python, and SQL, including Unity Catalog functions for the given con…",
+  "topic_en": "Section 1 · Developing Code (UDFs)",
+  "question_en": "An engineer registered a Python UDF in Unity Catalog: CREATE FUNCTION main.utils.normalize_phone(...) LANGUAGE PYTHON. The analysts group has USE CATALOG on main and USE SCHEMA on main.utils, but calling the function fails with a permission error. What is the minimal grant needed?",
+  "options_en": [
+    "GRANT SELECT ON FUNCTION main.utils.normalize_phone TO analysts",
+    "GRANT MODIFY ON SCHEMA main.utils TO analysts",
+    "Nothing: each analyst should register the function themselves with spark.udf.register",
+    "GRANT EXECUTE ON FUNCTION main.utils.normalize_phone TO analysts"
+  ],
+  "explanation_en": "A UDF in Unity Catalog is a governed securable: «The access controls applied to the catalog, schema, or database where you register the UDF manage its permissions». Calling it requires the EXECUTE privilege, which «Allows a user to invoke a function». USE CATALOG and USE SCHEMA are also required (already granted here). Recommendation: «Databricks recommends granting EXECUTE on individual functions». Option A is tempting, but SELECT applies to tables and views, not functions. Option C bypasses governance: UDFs bound to a SparkSession differ in scope from UC functions. Guide objective (start of the wording): Develop User-Defined Functions (UDFs) using Pandas, Python, and SQL, including Unity Catalog functions for the given con…",
+  "sources": [
+    "https://docs.databricks.com/aws/en/udf/unity-catalog",
+    "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference"
+  ]
+}

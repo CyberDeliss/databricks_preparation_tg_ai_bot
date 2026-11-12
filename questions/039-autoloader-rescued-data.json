@@ -1,0 +1,25 @@
+{
+  "id": "039-autoloader-rescued-data",
+  "topic": "Раздел 1 · Developing Code (Auto Loader)",
+  "question": "Auto Loader выводит схему JSON-файлов, через cloudFiles.schemaHints задано amount DECIMAL(10,2). В части записей amount = \"n/a\". Как Auto Loader по умолчанию поступит с этим значением?",
+  "options": [
+    "Запись загружается, а неразобранное значение сохраняется в колонке _rescued_data",
+    "Запись отбрасывается без следа, как при expectation с DROP ROW",
+    "Стрим падает с ошибкой несоответствия типа",
+    "Запись автоматически пишется в отдельную quarantine-таблицу рядом с целевой"
+  ],
+  "correct": "A",
+  "explanation": "При выводе схемы Auto Loader «automatically adds a rescued data column to your schema as _rescued_data». Эта колонка «contains any data that isn't parsed», в том числе при «Type mismatches», несовпадении регистра и отсутствии колонки в схеме. Schema hints работают поверх выведенной схемы: «Auto Loader uses schema hints only if you do not provide a schema». Вариант C соблазнителен, но несоответствие типа не валит стрим — данные «спасаются», и их можно разобрать позже. Отдельной quarantine-таблицы Auto Loader сам не создаёт. Цель гайда: Create production-ready data pipelines for streaming data using Lakeflow Declarative Pipelines and Auto Loader.",
+  "topic_en": "Section 1 · Developing Code (Auto Loader)",
+  "question_en": "Auto Loader infers the schema of JSON files, and cloudFiles.schemaHints sets amount DECIMAL(10,2). In some records amount = \"n/a\". By default, how does Auto Loader handle this value?",
+  "options_en": [
+    "The record is loaded, and the unparsed value is kept in the _rescued_data column",
+    "The record is dropped without a trace, like an expectation with DROP ROW",
+    "The stream fails with a type mismatch error",
+    "The record is automatically written to a separate quarantine table next to the target"
+  ],
+  "explanation_en": "When inferring the schema, Auto Loader «automatically adds a rescued data column to your schema as _rescued_data». This column «contains any data that isn't parsed», including «Type mismatches», case mismatches and columns missing from the schema. Schema hints apply on top of the inferred schema: «Auto Loader uses schema hints only if you do not provide a schema». Option C is tempting, but a type mismatch does not fail the stream: the data is \"rescued\" and can be processed later. Auto Loader does not create a separate quarantine table by itself. Guide objective: Create production-ready data pipelines for streaming data using Lakeflow Declarative Pipelines and Auto Loader.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "044-job-can-manage-run",
+  "topic": "Раздел 6 · Security & Compliance",
+  "question": "Дежурная группа on-call должна запускать production-джоб (в том числе с другими параметрами), отменять запуски и смотреть Spark UI и логи, но не должна менять настройки джоба. Какой уровень прав на джоб выдать по принципу наименьших привилегий?",
+  "options": [
+    "CAN VIEW",
+    "CAN MANAGE",
+    "IS OWNER",
+    "CAN MANAGE RUN"
+  ],
+  "correct": "D",
+  "explanation": "По таблице прав на джобы CAN MANAGE RUN разрешает Run now, Run now with different parameters, Cancel run, а также просмотр Spark UI и логов запусков. Edit job settings, удаление и изменение прав доступны только IS OWNER и CAN MANAGE. Вариант A соблазнителен как «самый минимальный», но CAN VIEW позволяет только смотреть детали и результаты: ни запуска, ни Spark UI и логов. IS OWNER к тому же не может быть выдан группе. Цель гайда: Apply least-privilege access control lists (ACLs) to secure Unity Catalog securable objects and workspace resources.",
+  "topic_en": "Section 6 · Security & Compliance",
+  "question_en": "An on-call group must run a production job (including with different parameters), cancel runs and view the Spark UI and logs, but must not change the job settings. Which job permission level should you grant under least privilege?",
+  "options_en": [
+    "CAN VIEW",
+    "CAN MANAGE",
+    "IS OWNER",
+    "CAN MANAGE RUN"
+  ],
+  "explanation_en": "Per the job permissions table, CAN MANAGE RUN allows Run now, Run now with different parameters, Cancel run, and viewing the Spark UI and run logs. Edit job settings, deleting the job and modifying permissions are available only to IS OWNER and CAN MANAGE. Option A is tempting as \"the most minimal\", but CAN VIEW only lets you see details and results: no runs, no Spark UI or logs. Also, IS OWNER cannot be assigned to a group. Guide objective: Apply least-privilege access control lists (ACLs) to secure Unity Catalog securable objects and workspace resources.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/security/auth/access-control/"
+  ]
+}

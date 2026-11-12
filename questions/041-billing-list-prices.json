@@ -1,0 +1,25 @@
+{
+  "id": "041-billing-list-prices",
+  "topic": "Раздел 4 · Monitoring & Alerting (system tables)",
+  "question": "FinOps просит посчитать стоимость (по list price) потребления за прошлый месяц по SKU с помощью системных таблиц. Какой запрос правильный?",
+  "options": [
+    "SUM(usage_quantity) из system.billing.usage — это уже сумма в долларах",
+    "JOIN system.billing.usage с system.billing.list_prices по sku_name с условием, что usage_end_time попадает в интервал действия цены (price_start_time … price_end_time или price_end_time IS NULL), и умножить usage_quantity на pricing.effective_list.default",
+    "Взять стоимость из system.compute.clusters, где хранится цена каждого кластера",
+    "JOIN usage и list_prices только по sku_name, без условия по времени: list price для SKU не меняется"
+  ],
+  "correct": "B",
+  "explanation": "usage_quantity в system.billing.usage — это количество потреблённых единиц (DBU), а не деньги. Цены лежат отдельно: «The list_prices table includes list prices over time for each available SKU». Официальный пример считает SUM(usage.usage_quantity * list_prices.pricing.effective_list.default) с JOIN по sku_name и условием usage_end_time >= price_start_time AND (price_end_time IS NULL OR usage_end_time < price_end_time). Вариант D соблазнителен, но цены меняются со временем — без условия по интервалу одна строка usage сматчится с несколькими ценами. Цель гайда: Use Databricks system tables (billing, compute, access, lakeflow) for cost analysis, auditing, and workload monitoring.",
+  "topic_en": "Section 4 · Monitoring & Alerting (system tables)",
+  "question_en": "FinOps asks you to calculate last month's cost (at list price) per SKU using system tables. Which query is correct?",
+  "options_en": [
+    "SUM(usage_quantity) from system.billing.usage: it is already an amount in dollars",
+    "JOIN system.billing.usage with system.billing.list_prices on sku_name, with usage_end_time falling within the price's validity window (price_start_time … price_end_time, or price_end_time IS NULL), and multiply usage_quantity by pricing.effective_list.default",
+    "Take the cost from system.compute.clusters, which stores the price of each cluster",
+    "JOIN usage and list_prices on sku_name only, with no time condition: a SKU's list price never changes"
+  ],
+  "explanation_en": "usage_quantity in system.billing.usage is the quantity of consumed units (DBUs), not money. Prices live separately: «The list_prices table includes list prices over time for each available SKU». The official example computes SUM(usage.usage_quantity * list_prices.pricing.effective_list.default) with a JOIN on sku_name and the condition usage_end_time >= price_start_time AND (price_end_time IS NULL OR usage_end_time < price_end_time). Option D is tempting, but prices change over time: without the window condition one usage row matches several prices. Guide objective: Use Databricks system tables (billing, compute, access, lakeflow) for cost analysis, auditing, and workload monitoring.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/admin/usage/system-tables"
+  ]
+}

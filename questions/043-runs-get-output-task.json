@@ -1,0 +1,26 @@
+{
+  "id": "043-runs-get-output-task",
+  "topic": "Раздел 4 · Monitoring & Alerting (Jobs API)",
+  "question": "Скрипт мониторинга вызывает GET /api/2.2/jobs/runs/get-output с run_id запуска multi-task джоба, чтобы прочитать значение из dbutils.notebook.exit(), и получает ошибку. Как исправить?",
+  "options": [
+    "Вызвать runs/get для запуска джоба, взять run_id каждой задачи из поля tasks и вызывать runs/get-output для каждой задачи",
+    "Перейти на Jobs API 2.0 — там get-output работает с run_id всего джоба",
+    "Увеличить лимит размера результата: ошибка возникает, когда значение больше 5 MB",
+    "Выдать сервисному принципалу скрипта CAN MANAGE на джоб — без него output недоступен"
+  ],
+  "correct": "A",
+  "explanation": "Для multi-task джобов «calling Runs get output on a parent run results in an error», потому что output доступен только для отдельных задач. В ответе runs/get у каждой задачи есть свой run_id, «which you can use to call JobsGetOutput». Вариант C соблазнителен, но лимит 5 MB не вызывает ошибку: API возвращает первые 5 MB значения и выставляет флаг truncated. Для больших результатов документация советует сохранять их в облачное хранилище. Цель гайда: Use Databricks REST APIs / CLI and SDK for monitoring and analyzing jobs and pipelines.",
+  "topic_en": "Section 4 · Monitoring & Alerting (Jobs API)",
+  "question_en": "A monitoring script calls GET /api/2.2/jobs/runs/get-output with the run_id of a multi-task job run to read the value from dbutils.notebook.exit(), and gets an error. How do you fix it?",
+  "options_en": [
+    "Call runs/get for the job run, take each task's run_id from the tasks field, and call runs/get-output for each task",
+    "Switch to Jobs API 2.0: there get-output works with the whole job's run_id",
+    "Raise the result size limit: the error happens when the value exceeds 5 MB",
+    "Grant the script's service principal CAN MANAGE on the job: without it the output is unavailable"
+  ],
+  "explanation_en": "For multi-task jobs «calling Runs get output on a parent run results in an error», because output is available only for individual tasks. In the runs/get response each task has its own run_id, «which you can use to call JobsGetOutput». Option C is tempting, but the 5 MB limit does not cause an error: the API returns the first 5 MB of the value and sets the truncated flag. For large results the docs recommend storing them in cloud storage. Guide objective: Use Databricks REST APIs / CLI and SDK for monitoring and analyzing jobs and pipelines.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/reference/jobs-api-2-1-updates",
+    "https://docs.databricks.com/api/workspace/jobs/getrunoutput"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "045-window-dense-rank-top3",
+  "topic": "Раздел 3 · Data Manipulation",
+  "question": "Нужно вернуть по каждому region все строки, у которых amount входит в три наибольших различных значения (amount по региону: 100, 100, 90, 80, 70 → нужны 100, 100, 90, 80). Какой фильтр даёт ровно это?",
+  "options": [
+    "QUALIFY row_number() OVER (PARTITION BY region ORDER BY amount DESC) <= 3",
+    "QUALIFY dense_rank() OVER (PARTITION BY region ORDER BY amount DESC) <= 3",
+    "QUALIFY rank() OVER (PARTITION BY region ORDER BY amount DESC) <= 3",
+    "QUALIFY amount = max(amount) OVER (PARTITION BY region)"
+  ],
+  "correct": "B",
+  "explanation": "«dense_rank will not produce gaps in the ranking sequence» и «dense_rank does not break ties»: ранги будут 1, 1, 2, 3, 4, и фильтр <= 3 вернёт 100, 100, 90, 80. Вариант C соблазнителен, но «rank will produce gaps in the ranking sequence»: ранги 1, 1, 3, 4, и 80 отсекается. row_number «breaks ties» и вернёт только 3 строки. Вариант D оставит только максимум. QUALIFY «Filters the results of window functions». Цель гайда (начало формулировки): Apply advanced data transformations, including window functions, joins, and aggregations, using Spark SQL and PySpark to…",
+  "topic_en": "Section 3 · Data Manipulation",
+  "question_en": "For each region you need all rows whose amount is among the three highest distinct values (amounts in a region: 100, 100, 90, 80, 70 → you need 100, 100, 90, 80). Which filter returns exactly that?",
+  "options_en": [
+    "QUALIFY row_number() OVER (PARTITION BY region ORDER BY amount DESC) <= 3",
+    "QUALIFY dense_rank() OVER (PARTITION BY region ORDER BY amount DESC) <= 3",
+    "QUALIFY rank() OVER (PARTITION BY region ORDER BY amount DESC) <= 3",
+    "QUALIFY amount = max(amount) OVER (PARTITION BY region)"
+  ],
+  "explanation_en": "«dense_rank will not produce gaps in the ranking sequence» and «dense_rank does not break ties»: the ranks are 1, 1, 2, 3, 4, so the <= 3 filter returns 100, 100, 90, 80. Option C is tempting, but «rank will produce gaps in the ranking sequence»: the ranks are 1, 1, 3, 4, so 80 is cut off. row_number «breaks ties» and returns only 3 rows. Option D keeps only the maximum. QUALIFY «Filters the results of window functions». Guide objective (start of the wording): Apply advanced data transformations, including window functions, joins, and aggregations, using Spark SQL and PySpark to…",
+  "sources": [
+    "https://docs.databricks.com/aws/en/sql/language-manual/functions/dense_rank",
+    "https://docs.databricks.com/aws/en/sql/language-manual/functions/rank",
+    "https://docs.databricks.com/aws/en/sql/language-manual/functions/row_number",
+    "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-qualify"
+  ]
+}

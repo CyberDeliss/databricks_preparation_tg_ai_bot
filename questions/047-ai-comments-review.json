@@ -1,0 +1,26 @@
+{
+  "id": "047-ai-comments-review",
+  "topic": "Раздел 7 · Data Governance",
+  "question": "Команда хочет быстро заполнить описания сотен таблиц в Unity Catalog с помощью AI-generated comments, чтобы улучшить discoverability. Какое утверждение верно?",
+  "options": [
+    "AI-комментарии автоматически сохраняются для всех таблиц каталога без участия человека",
+    "AI-комментарии можно сгенерировать только SQL-командой COMMENT ON с функцией ai_query",
+    "Предложенные комментарии смотрят и редактируют в Catalog Explorer, и перед сохранением их должен проверить человек (нужны права владельца или MODIFY)",
+    "Комментарии хранятся только в workspace и не участвуют в поиске по данным"
+  ],
+  "correct": "C",
+  "explanation": "Документация: «You must use Catalog Explorer to view suggested comments, edit them», и «comments must be reviewed prior to saving». Для таблиц нужны права владельца или MODIFY (для views и MV — владелец). Цель AI-комментариев — «help users discover data managed by Unity Catalog». Вариант A соблазнителен из-за «автоматизации», но автосохранения без проверки нет. Вариант D неверен: комментарии улучшают поиск, «This improves data discoverability across your catalog». Цель гайда (начало формулировки): Demonstrate understanding of Unity Catalog tags and comments as mechanisms for adding metadata to securable objects to i…",
+  "topic_en": "Section 7 · Data Governance",
+  "question_en": "A team wants to quickly fill in descriptions for hundreds of Unity Catalog tables using AI-generated comments to improve discoverability. Which statement is true?",
+  "options_en": [
+    "AI comments are saved automatically for every table in the catalog without human involvement",
+    "AI comments can be generated only with a COMMENT ON SQL command using the ai_query function",
+    "Suggested comments are viewed and edited in Catalog Explorer, and a human must review them before saving (requires ownership or MODIFY)",
+    "Comments are stored only in the workspace and are not used in data search"
+  ],
+  "explanation_en": "The docs: «You must use Catalog Explorer to view suggested comments, edit them», and «comments must be reviewed prior to saving». For tables you need ownership or MODIFY (for views and MVs, ownership). The purpose of AI comments is to «help users discover data managed by Unity Catalog». Option A is tempting because of the \"automation\", but there is no auto-save without review. Option D is wrong: comments improve search, «This improves data discoverability across your catalog». Guide objective (start of the wording): Demonstrate understanding of Unity Catalog tags and comments as mechanisms for adding metadata to securable objects to i…",
+  "sources": [
+    "https://docs.databricks.com/aws/en/comments/ai-comments",
+    "https://docs.databricks.com/aws/en/comments"
+  ]
+}
