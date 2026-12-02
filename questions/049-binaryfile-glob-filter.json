@@ -1,0 +1,25 @@
+{
+  "id": "049-binaryfile-glob-filter",
+  "topic": "Раздел 2 · Data Ingestion & Acquisition (Binary)",
+  "question": "В volume лежат PDF-договоры в каталогах вида /contracts/year=2026/..., рядом встречаются файлы других типов. Нужно прочитать только *.pdf форматом binaryFile и сохранить колонку year из partition discovery. Какой вариант верен?",
+  "options": [
+    "option(\"recursiveFileLookup\", \"true\") — он читает только PDF и добавляет колонку year",
+    "format(\"binaryFile\") возвращает только колонку content, путь файла получить нельзя",
+    "format(\"text\") с option(\"wholetext\", \"true\") — binaryFile не поддерживает фильтрацию файлов",
+    "format(\"binaryFile\").option(\"pathGlobFilter\", \"*.pdf\"): фильтр сохраняет partition discovery, а результат содержит path, modificationTime, length, content (+ колонки партиций)"
+  ],
+  "correct": "D",
+  "explanation": "Документация binary file: источник выдаёт колонки path, modificationTime, length, content «plus any partition columns». Чтобы загрузить файлы по glob-шаблону, используют pathGlobFilter — это работает «while keeping the behavior of partition discovery». Вариант A соблазнителен, но recursiveFileLookup не фильтрует по расширению, а пример с ним «ignores partition discovery» — колонка year пропадёт. Вариант B неверен: path, modificationTime и length тоже возвращаются.\nЦель гайда: Develop data ingestion pipelines to ingest a variety of data formats, including Delta Lake, Parquet, JSON, Iceberg, CSV, and Binary from diverse sources such as message buses (Kafka, Kinesis, Pub/Sub) and cloud storage.",
+  "topic_en": "Section 2 · Data Ingestion & Acquisition (Binary)",
+  "question_en": "A volume holds PDF contracts in directories like /contracts/year=2026/..., mixed with files of other types. You must read only *.pdf with the binaryFile format and keep the year column from partition discovery. Which option is correct?",
+  "options_en": [
+    "option(\"recursiveFileLookup\", \"true\") — it reads only PDFs and adds the year column",
+    "format(\"binaryFile\") returns only the content column; the file path cannot be obtained",
+    "format(\"text\") with option(\"wholetext\", \"true\") — binaryFile does not support file filtering",
+    "format(\"binaryFile\").option(\"pathGlobFilter\", \"*.pdf\"): the filter keeps partition discovery, and the result has path, modificationTime, length, content (+ partition columns)"
+  ],
+  "explanation_en": "The binary file docs: the source produces the columns path, modificationTime, length, content «plus any partition columns». To load files matching a glob pattern you use pathGlobFilter, which works «while keeping the behavior of partition discovery». Option A is tempting, but recursiveFileLookup does not filter by extension, and the example with it «ignores partition discovery» — the year column would be lost. Option B is wrong: path, modificationTime and length are returned as well.\nGuide objective: Develop data ingestion pipelines to ingest a variety of data formats, including Delta Lake, Parquet, JSON, Iceberg, CSV, and Binary from diverse sources such as message buses (Kafka, Kinesis, Pub/Sub) and cloud storage.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/query/formats/binary"
+  ]
+}

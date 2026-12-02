@@ -1,0 +1,25 @@
+{
+  "id": "054-spark-ui-skew-max-p75",
+  "topic": "Раздел 8 · Debugging & Deploying (Spark UI)",
+  "question": "Один stage джоба идёт 12 минут. На странице stage в Spark UI в Summary Metrics: Duration 75th percentile = 40 s, Max = 11 min; статистик spill в деталях stage нет. Какой вывод верен?",
+  "options": [
+    "Вероятен skew: Max превышает 75-й перцентиль более чем на 50%; дальше проверить, справляется ли AQE skew join, иначе salting или pre-aggregation",
+    "Это spill: нужно увеличить память executors",
+    "Это нормально, skew определяют только по сравнению Min и Median",
+    "Stage медленный из-за слишком маленького числа задач; нужно просто увеличить spark.sql.shuffle.partitions"
+  ],
+  "correct": "A",
+  "explanation": "Гайд Databricks по Spark UI: «Compare the Max duration to the 75th percentile duration.» — если Max превышает 75-й перцентиль на 50% и более, у stage может быть skew. Средства: проверить AQE skew join (broadcast joins skew-оптимизацию не получают), salting ключей или pre-aggregation. Вариант B соблазнителен, но детали stage «show spill statistics when the stage has spill» — раз их нет, spill нет. Вариант C неверен: сравнивают Max и 75-й перцентиль.\nЦель гайда: Identify pertinent diagnostic information using Spark UI, cluster logs, system tables, and query profiles to troubleshoot errors.",
+  "topic_en": "Section 8 · Debugging & Deploying (Spark UI)",
+  "question_en": "One stage of a job takes 12 minutes. On the stage page in the Spark UI, Summary Metrics show: Duration 75th percentile = 40 s, Max = 11 min; there are no spill statistics in the stage details. Which conclusion is correct?",
+  "options_en": [
+    "Skew is likely: Max exceeds the 75th percentile by more than 50%; next, check whether AQE skew join handles it, otherwise use salting or pre-aggregation",
+    "This is spill: increase executor memory",
+    "This is normal; skew is detected only by comparing Min and Median",
+    "The stage is slow because there are too few tasks; just increase spark.sql.shuffle.partitions"
+  ],
+  "explanation_en": "Databricks' Spark UI guide: «Compare the Max duration to the 75th percentile duration.» — if Max exceeds the 75th percentile by 50% or more, the stage might have skew. Remedies: check AQE skew join (broadcast joins are never skew-optimized), key salting or pre-aggregation. Option B is tempting, but the stage details «show spill statistics when the stage has spill» — since there are none, there is no spill. Option C is wrong: you compare Max with the 75th percentile.\nGuide objective: Identify pertinent diagnostic information using Spark UI, cluster logs, system tables, and query profiles to troubleshoot errors.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage-page"
+  ]
+}

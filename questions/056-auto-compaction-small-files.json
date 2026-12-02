@@ -1,0 +1,25 @@
+{
+  "id": "056-auto-compaction-small-files",
+  "topic": "Раздел 9 · Data Modeling (file sizes)",
+  "question": "Потоковый джоб на classic compute часто дописывает данные во внешнюю (external) партиционированную Delta-таблицу, и в партициях копятся мелкие файлы. Нужно, чтобы мелкие файлы уплотнялись сразу после записи на том же кластере, без отдельного OPTIMIZE-джоба. Что выбрать?",
+  "options": [
+    "Только задать delta.targetFileSize — это само запускает уплотнение",
+    "Регулярный VACUUM — он объединяет мелкие файлы",
+    "Optimized writes — они запускают OPTIMIZE асинхронно в фоне после каждого коммита",
+    "Auto compaction (autoOptimize.autoCompact): уплотняет мелкие файлы синхронно на кластере, который выполнил запись, после её успеха"
+  ],
+  "correct": "D",
+  "explanation": "Документация «Control data file size»: auto compaction «runs synchronously on the cluster that performs the write, after the write succeeds» и объединяет мелкие файлы внутри партиций; порог задаёт spark.databricks.delta.autoCompact.minNumFiles. Вариант C соблазнителен, но optimized writes работают иначе: данные перемешиваются (shuffle) перед записью, чтобы сразу писать более крупные файлы, — это не фоновый OPTIMIZE. Вариант A неверен: targetFileSize лишь задаёт целевой размер для операций layout.\nЦель гайда: Design scalable Delta/Iceberg table layouts for large data assets by mapping partitioning to data grain, aligning clustering to relationship access patterns, and maintaining balanced file sizes through compaction.",
+  "topic_en": "Section 9 · Data Modeling (file sizes)",
+  "question_en": "A streaming job on classic compute frequently appends to an external partitioned Delta table, and small files pile up in the partitions. Small files must be compacted right after the write on the same cluster, without a separate OPTIMIZE job. What do you choose?",
+  "options_en": [
+    "Only set delta.targetFileSize — that triggers compaction by itself",
+    "A regular VACUUM — it merges small files",
+    "Optimized writes — they run OPTIMIZE asynchronously in the background after each commit",
+    "Auto compaction (autoOptimize.autoCompact): compacts small files synchronously on the cluster that performed the write, after it succeeds"
+  ],
+  "explanation_en": "The \"Control data file size\" docs: auto compaction «runs synchronously on the cluster that performs the write, after the write succeeds» and combines small files within partitions; the threshold is spark.databricks.delta.autoCompact.minNumFiles. Option C is tempting, but optimized writes work differently: data is shuffled before writing so larger files are written in the first place — it is not a background OPTIMIZE. Option A is wrong: targetFileSize only sets the target size for layout operations.\nGuide objective: Design scalable Delta/Iceberg table layouts for large data assets by mapping partitioning to data grain, aligning clustering to relationship access patterns, and maintaining balanced file sizes through compaction.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/tables/tune-file-size"
+  ]
+}

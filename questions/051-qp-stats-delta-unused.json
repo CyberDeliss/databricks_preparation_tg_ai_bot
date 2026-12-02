@@ -1,0 +1,25 @@
+{
+  "id": "051-qp-stats-delta-unused",
+  "topic": "Раздел 5 · Cost & Performance (query profile)",
+  "question": "Запрос с фильтром по колонке Delta-таблицы читает почти все файлы. В query profile видно performance insight COVERAGE_STATS_DELTA со статусом Unused. Что он означает?",
+  "options": [
+    "Ключи liquid clustering таблицы не используются в фильтрах сканирования",
+    "Скан читает слишком много мелких файлов, нужен OPTIMIZE",
+    "Статистики data skipping есть, но не могут быть использованы, потому что фильтр преобразует тип данных, поэтому фильтрация идёт внутри файлов",
+    "Photon не смог ускорить операцию, и она выполнилась на стандартном движке"
+  ],
+  "correct": "C",
+  "explanation": "Документация query performance insights: «Insights appear in your query history and in the query profile.» COVERAGE_STATS_DELTA значит, что статистик data skipping нет или они неполные, «so the query uses in-file filtering». Статус Unused: «Statistics can't be used because the filter converts the data type.» Вариант A соблазнителен (тоже про фильтры), но это отдельный insight COVERAGE_FILTER_KEYS_CLUSTERING. Вариант B — это DATA_FILE_SIZE, вариант D — COVERAGE_PHOTON.\nЦель гайда: Use the query profile to identify performance bottlenecks, such as data-skipping inefficiencies, join strategies, and shuffle operations.",
+  "topic_en": "Section 5 · Cost & Performance (query profile)",
+  "question_en": "A query filtering on a Delta table column reads almost all files. The query profile shows the performance insight COVERAGE_STATS_DELTA with status Unused. What does it mean?",
+  "options_en": [
+    "The table's liquid clustering keys are not used in the scan filters",
+    "The scan reads too many small files; OPTIMIZE is needed",
+    "Data skipping statistics exist but cannot be used because the filter converts the data type, so filtering happens inside the files",
+    "Photon could not accelerate the operation, so it ran on the standard engine"
+  ],
+  "explanation_en": "The query performance insights docs: «Insights appear in your query history and in the query profile.» COVERAGE_STATS_DELTA means data skipping statistics are missing or incomplete, «so the query uses in-file filtering». Status Unused: «Statistics can't be used because the filter converts the data type.» Option A is tempting (also about filters), but that is a separate insight, COVERAGE_FILTER_KEYS_CLUSTERING. Option B is DATA_FILE_SIZE, option D is COVERAGE_PHOTON.\nGuide objective: Use the query profile to identify performance bottlenecks, such as data-skipping inefficiencies, join strategies, and shuffle operations.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/sql/user/queries/performance-insights"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "050-d2d-sharing-identifier",
+  "topic": "Раздел 2 · Data Ingestion & Acquisition (OpenSharing)",
+  "question": "Провайдер хочет поделиться share с партнёром, у которого есть workspace с Unity Catalog. Нужно, чтобы не было токенов и credential-файлов, которыми провайдер должен управлять. Как создать получателя?",
+  "options": [
+    "CREATE RECIPIENT partner USING ID '<cloud>:<region>:<uuid>' — Databricks-to-Databricks по sharing identifier метасторa партнёра (authentication_type = DATABRICKS)",
+    "Создать recipient с bearer token и отправить партнёру activation link для скачивания credential-файла",
+    "Создать Lakehouse Federation connection к метастору партнёра и выдать ему SELECT",
+    "Выдать партнёру USE CATALOG на свой каталог — OpenSharing не нужен, если у обоих есть Unity Catalog"
+  ],
+  "correct": "A",
+  "explanation": "Документация OpenSharing: D2D-получатель идентифицируется «a sharing identifier string consisting of the metastore's cloud, region, and UUID»; SQL — CREATE RECIPIENT <recipient-name> USING ID '<sharing-identifier>', получатель создаётся с authentication_type DATABRICKS. D2D использует «a secure connection managed by Databricks». Нужна привилегия CREATE RECIPIENT на метасторе (или права metastore admin). Вариант B соблазнителен, но это Databricks-to-Open: «token-based authentication (either bearer tokens or OAuth federation)», которой провайдер управляет сам; он нужен получателям без Unity Catalog.\nЦель гайда: Implement OpenSharing (D2D and Databricks-to-Open) and Clean Rooms for privacy-preserving collaboration.",
+  "topic_en": "Section 2 · Data Ingestion & Acquisition (OpenSharing)",
+  "question_en": "A provider wants to share a share with a partner who has a Unity Catalog-enabled workspace. There must be no tokens or credential files that the provider has to manage. How do you create the recipient?",
+  "options_en": [
+    "CREATE RECIPIENT partner USING ID '<cloud>:<region>:<uuid>' — Databricks-to-Databricks using the partner metastore's sharing identifier (authentication_type = DATABRICKS)",
+    "Create a recipient with a bearer token and send the partner an activation link to download a credential file",
+    "Create a Lakehouse Federation connection to the partner's metastore and grant them SELECT",
+    "Grant the partner USE CATALOG on your catalog — OpenSharing is not needed if both use Unity Catalog"
+  ],
+  "explanation_en": "The OpenSharing docs: a D2D recipient is identified by «a sharing identifier string consisting of the metastore's cloud, region, and UUID»; the SQL is CREATE RECIPIENT <recipient-name> USING ID '<sharing-identifier>', and the recipient gets authentication_type DATABRICKS. D2D uses «a secure connection managed by Databricks». You need the CREATE RECIPIENT privilege on the metastore (or metastore admin). Option B is tempting, but that is Databricks-to-Open: «token-based authentication (either bearer tokens or OAuth federation)» that the provider manages; it is for recipients without Unity Catalog.\nGuide objective: Implement OpenSharing (D2D and Databricks-to-Open) and Clean Rooms for privacy-preserving collaboration.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/opensharing/create-recipient"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "048-kafka-value-binary-cast",
+  "topic": "Раздел 2 · Data Ingestion & Acquisition (Kafka)",
+  "question": "Structured Streaming-запрос читает топик Kafka через spark.readStream.format(\"kafka\"). В сообщениях лежит JSON. Вызов from_json(col(\"value\"), schema) не работает так, как ожидалось. Что верно?",
+  "options": [
+    "Нужно задать опцию kafka.value.deserializer = StringDeserializer, и value придёт строкой",
+    "key и value всегда приходят как binary (byte arrays); value нужно явно привести, например col(\"value\").cast(\"string\"), и затем применить from_json",
+    "Kafka-источник сам разбирает JSON по схеме из Schema Registry, from_json не нужен",
+    "value приходит как STRING, проблема только в том, что нужно указать subscribePattern вместо subscribe"
+  ],
+  "correct": "B",
+  "explanation": "Документация Kafka-коннектора: key и value «always deserialized as byte arrays with the ByteArrayDeserializer», а для явной десериализации — «Use DataFrame operations (such as cast(\"string\") or from_avro)»; в JSON-примере используется from_json(col(\"key\").cast(\"string\"), key_schema). В схеме строк Kafka-ридера key и value имеют тип binary. Вариант A соблазнителен, но десериализатор фиксирован: key/value всегда байтовые массивы, поэтому приводить нужно операциями DataFrame. Вариант D неверен: subscribe/subscribePattern/assign лишь задают подписку на топики и не влияют на тип value.\nЦель гайда: Develop data ingestion pipelines to ingest a variety of data formats, including Delta Lake, Parquet, JSON, Iceberg, CSV, and Binary from diverse sources such as message buses (Kafka, Kinesis, Pub/Sub) and cloud storage.",
+  "topic_en": "Section 2 · Data Ingestion & Acquisition (Kafka)",
+  "question_en": "A Structured Streaming query reads a Kafka topic via spark.readStream.format(\"kafka\"). The messages contain JSON. Calling from_json(col(\"value\"), schema) does not work as expected. What is true?",
+  "options_en": [
+    "Set the option kafka.value.deserializer = StringDeserializer and value will arrive as a string",
+    "key and value always arrive as binary (byte arrays); cast value explicitly, e.g. col(\"value\").cast(\"string\"), and then apply from_json",
+    "The Kafka source parses JSON itself using the Schema Registry schema, so from_json is not needed",
+    "value arrives as STRING; the only problem is that you must use subscribePattern instead of subscribe"
+  ],
+  "explanation_en": "The Kafka connector docs: key and value are «always deserialized as byte arrays with the ByteArrayDeserializer», and for explicit deserialization «Use DataFrame operations (such as cast(\"string\") or from_avro)»; the JSON example uses from_json(col(\"key\").cast(\"string\"), key_schema). In the Kafka reader's row schema, key and value are binary. Option A is tempting, but the deserializer is fixed: key/value are always byte arrays, so you convert them with DataFrame operations. Option D is wrong: subscribe/subscribePattern/assign only set the topic subscription and do not affect the type of value.\nGuide objective: Develop data ingestion pipelines to ingest a variety of data formats, including Delta Lake, Parquet, JSON, Iceberg, CSV, and Binary from diverse sources such as message buses (Kafka, Kinesis, Pub/Sub) and cloud storage.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/connect/streaming/kafka/"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "057-dataframe-transform-test",
+  "topic": "Раздел 1 · Developing Code (testing)",
+  "question": "Для unit-тестов логику вынесли в функцию add_tax и вызывают её как df.transform(add_tax, 0.2), а результат сравнивают с ожидаемым через assertDataFrameEqual из pyspark.testing. Каким должно быть add_tax?",
+  "options": [
+    "Функцией над одной строкой Row, которую transform применяет к каждой строке",
+    "Функцией, которая принимает DataFrame (первым аргументом) и возвращает DataFrame; 0.2 передаётся ей как дополнительный позиционный аргумент",
+    "Функцией над колонкой-массивом, как в pyspark.sql.functions.transform",
+    "Зарегистрированной Unity Catalog UDF — иначе DataFrame.transform её не вызовет"
+  ],
+  "correct": "B",
+  "explanation": "Справочник PySpark на docs.databricks.com: DataFrame.transform — «Concise syntax for chaining custom transformations.»; параметр func — «a function that takes and returns a DataFrame.», а *args/**kwargs передаются в func (пример df.transform(add_n, 1).transform(add_n, n=10)). Такие функции удобно тестировать: assertDataFrameEqual(result, expected) импортируется из pyspark.testing. Вариант C соблазнителен из-за одинакового имени, но functions.transform работает с элементами массива, а не с DataFrame. Вариант A неверен: transform получает весь DataFrame, а не отдельные строки.\nЦель гайда: Develop unit and integration tests using assertDataFrameEqual, assertSchemaEqual, DataFrame.transform, and testing frameworks to ensure code correctness.",
+  "topic_en": "Section 1 · Developing Code (testing)",
+  "question_en": "For unit tests, logic was moved into a function add_tax, called as df.transform(add_tax, 0.2), and the result is compared with the expected one using assertDataFrameEqual from pyspark.testing. What must add_tax be?",
+  "options_en": [
+    "A function over a single Row that transform applies to every row",
+    "A function that takes a DataFrame (as the first argument) and returns a DataFrame; 0.2 is passed to it as an extra positional argument",
+    "A function over an array column, as in pyspark.sql.functions.transform",
+    "A registered Unity Catalog UDF — otherwise DataFrame.transform will not call it"
+  ],
+  "explanation_en": "The PySpark reference on docs.databricks.com: DataFrame.transform is «Concise syntax for chaining custom transformations.»; the func parameter is «a function that takes and returns a DataFrame.», and *args/**kwargs are passed to func (example df.transform(add_n, 1).transform(add_n, n=10)). Such functions are easy to test: assertDataFrameEqual(result, expected) is imported from pyspark.testing. Option C is tempting because of the same name, but functions.transform works on array elements, not on a DataFrame. Option A is wrong: transform receives the whole DataFrame, not individual rows.\nGuide objective: Develop unit and integration tests using assertDataFrameEqual, assertSchemaEqual, DataFrame.transform, and testing frameworks to ensure code correctness.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframe/transform",
+    "https://docs.databricks.com/aws/en/ldp/unit-testing"
+  ]
+}

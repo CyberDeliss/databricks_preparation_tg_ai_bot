@@ -1,0 +1,25 @@
+{
+  "id": "053-mask-sha2-pseudonymize",
+  "topic": "Раздел 6 · Security & Compliance",
+  "question": "Аналитики должны соединять (JOIN) таблицы orders и support_tickets по email клиента, не видя самих email. Значение должно совпадать во всех таблицах, а ключ хеширования нужно уметь ротировать. Какую функцию для column mask (ABAC-политики) выбрать?",
+  "options": [
+    "RETURN 'REDACTED' для всех, кроме группы pii_readers",
+    "RETURN NULL (suppression) для всех, кроме группы pii_readers",
+    "RETURN uuid() — каждому значению случайный токен при каждом чтении",
+    "DETERMINISTIC-функция RETURN SHA2(CONCAT(val, CAST(version AS STRING)), 256), где version передаётся через USING COLUMNS"
+  ],
+  "correct": "D",
+  "explanation": "Документация ABAC common patterns: consistent hashing (deterministic pseudonymization) «replaces sensitive data with a hashed value», одинаковым во всех таблицах; пример — pseudonymize(val, version) с SHA2(CONCAT(val, CAST(version AS STRING)), 256), и «the same input with the same version always produces the same hash». Увеличение version в USING COLUMNS ротирует ключ. Варианты A и B соблазнительны как стандартное маскирование, но константа или NULL одинаковы для всех клиентов — соединять по ним нельзя. Вариант C даёт разные значения, так что совпадения между таблицами не будет.\nЦель гайда: Apply anonymization and pseudonymization methods — such as hashing, tokenization, suppression, and generalization — to confidential data (e.g., using column masks and related Unity Catalog features).",
+  "topic_en": "Section 6 · Security & Compliance",
+  "question_en": "Analysts must JOIN the orders and support_tickets tables on customer email without seeing the emails. The value must match across all tables, and the hashing key must be rotatable. Which column mask (ABAC policy) function do you choose?",
+  "options_en": [
+    "RETURN 'REDACTED' for everyone except the pii_readers group",
+    "RETURN NULL (suppression) for everyone except the pii_readers group",
+    "RETURN uuid() — a random token for each value on every read",
+    "A DETERMINISTIC function RETURN SHA2(CONCAT(val, CAST(version AS STRING)), 256), with version passed via USING COLUMNS"
+  ],
+  "explanation_en": "The ABAC common patterns docs: consistent hashing (deterministic pseudonymization) «replaces sensitive data with a hashed value» that is the same across tables; the example is pseudonymize(val, version) with SHA2(CONCAT(val, CAST(version AS STRING)), 256), and «the same input with the same version always produces the same hash». Incrementing version in USING COLUMNS rotates the key. Options A and B are tempting as standard masking, but a constant or NULL is identical for every customer — you cannot join on it. Option C produces different values, so nothing would match across tables.\nGuide objective: Apply anonymization and pseudonymization methods — such as hashing, tokenization, suppression, and generalization — to confidential data (e.g., using column masks and related Unity Catalog features).",
+  "sources": [
+    "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/common-patterns"
+  ]
+}

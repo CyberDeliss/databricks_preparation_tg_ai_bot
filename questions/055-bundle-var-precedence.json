@@ -1,0 +1,25 @@
+{
+  "id": "055-bundle-var-precedence",
+  "topic": "Раздел 8 · Debugging & Deploying (Bundles)",
+  "question": "В bundle переменная catalog имеет default: main, а в targets.prod.variables задано catalog: prod. В CI выставлен BUNDLE_VAR_catalog=prod_ci, и запускается databricks bundle deploy -t prod --var=\"catalog=prod_hotfix\". Какое значение получит ${var.catalog}?",
+  "options": [
+    "prod — значение из target всегда имеет приоритет",
+    "prod_ci — переменные окружения BUNDLE_VAR_ важнее опций командной строки",
+    "prod_hotfix — опция --var проверяется первой",
+    "main — default переопределяется только через variable-overrides.json"
+  ],
+  "correct": "C",
+  "explanation": "Документация по variables: CLI ищет значения «in the following order, stopping when it finds a value»: сначала «--var options specified as part of the bundle command», затем переменные окружения BUNDLE_VAR_, затем variable-overrides.json, затем variables в targets, и только потом default. Значит, ${var.catalog} = prod_hotfix. Вариант B соблазнителен, но BUNDLE_VAR_ стоит вторым, после --var. Вариант A неверен: значения из targets идут лишь четвёртыми.\nЦель гайда: Deploy Databricks resources using Declarative Automation Bundles (formerly Databricks Asset Bundles).",
+  "topic_en": "Section 8 · Debugging & Deploying (Bundles)",
+  "question_en": "In a bundle, the variable catalog has default: main, and targets.prod.variables sets catalog: prod. CI sets BUNDLE_VAR_catalog=prod_ci and runs databricks bundle deploy -t prod --var=\"catalog=prod_hotfix\". What value will ${var.catalog} get?",
+  "options_en": [
+    "prod — the target value always takes precedence",
+    "prod_ci — BUNDLE_VAR_ environment variables beat command-line options",
+    "prod_hotfix — the --var option is checked first",
+    "main — the default can only be overridden via variable-overrides.json"
+  ],
+  "explanation_en": "The variables docs: the CLI looks for values «in the following order, stopping when it finds a value»: first «--var options specified as part of the bundle command», then BUNDLE_VAR_ environment variables, then variable-overrides.json, then variables in targets, and only then default. So ${var.catalog} = prod_hotfix. Option B is tempting, but BUNDLE_VAR_ comes second, after --var. Option A is wrong: target values come only fourth.\nGuide objective: Deploy Databricks resources using Declarative Automation Bundles (formerly Databricks Asset Bundles).",
+  "sources": [
+    "https://docs.databricks.com/aws/en/dev-tools/bundles/variables"
+  ]
+}

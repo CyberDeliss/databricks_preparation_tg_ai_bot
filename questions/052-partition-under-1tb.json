@@ -1,0 +1,25 @@
+{
+  "id": "052-partition-under-1tb",
+  "topic": "Раздел 5 · Cost & Performance (layout)",
+  "question": "Новая managed Delta-таблица событий займёт около 600 GB. Запросы фильтруют по event_date и по customer_id (высокая кардинальность). Коллега предлагает PARTITIONED BY (event_date) плюс регулярный ZORDER BY customer_id. Что рекомендует Databricks?",
+  "options": [
+    "Партиционировать по customer_id, так как это самый частый фильтр",
+    "Не партиционировать таблицу меньше 1 TB; использовать liquid clustering (например, по event_date и customer_id)",
+    "Партиционировать по event_date и ZORDER — это рекомендуемый вариант для любых таблиц больше 100 GB",
+    "Партиционировать по timestamp события, чтобы каждая партиция была маленькой"
+  ],
+  "correct": "B",
+  "explanation": "Документация «When to partition tables»: «With less than 1 TB of data, don't partition.» и «Databricks recommends liquid clustering for all managed tables.» Партиционирование подходит только для полей с низкой/известной кардинальностью и «not for fields with high cardinality such as timestamps»; каждая партиция должна содержать минимум 1 GB. Вариант C соблазнителен (классический подход), но для таблиц до 1 TB партиционировать не рекомендуется. Варианты A и D нарушают правило о кардинальности.\nЦель гайда: Compare Liquid Clustering vs partitioning/ZORDER for a given table size and query pattern.",
+  "topic_en": "Section 5 · Cost & Performance (layout)",
+  "question_en": "A new managed Delta events table will hold about 600 GB. Queries filter on event_date and customer_id (high cardinality). A colleague suggests PARTITIONED BY (event_date) plus a regular ZORDER BY customer_id. What does Databricks recommend?",
+  "options_en": [
+    "Partition by customer_id, since it is the most frequent filter",
+    "Do not partition a table under 1 TB; use liquid clustering (e.g. on event_date and customer_id)",
+    "Partition by event_date and ZORDER — this is the recommended choice for any table over 100 GB",
+    "Partition by the event timestamp so that each partition is small"
+  ],
+  "explanation_en": "The \"When to partition tables\" docs: «With less than 1 TB of data, don't partition.» and «Databricks recommends liquid clustering for all managed tables.» Partitioning suits only low/known-cardinality fields and is «not for fields with high cardinality such as timestamps»; each partition should hold at least 1 GB. Option C is tempting (the classic approach), but partitioning is not recommended for tables under 1 TB. Options A and D break the cardinality rule.\nGuide objective: Compare Liquid Clustering vs partitioning/ZORDER for a given table size and query pattern.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/tables/partitions"
+  ]
+}
