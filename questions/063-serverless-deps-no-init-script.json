@@ -1,0 +1,26 @@
+{
+  "id": "063-serverless-deps-no-init-script",
+  "topic": "Раздел 1 · Developing Code (dependencies)",
+  "question": "На classic-кластере внутренний пакет acme_utils (wheel) ставился compute-scoped init script'ом. Notebook переносят на serverless compute, и импорт acme_utils падает. Как правильно подключить пакет на serverless?",
+  "options": [
+    "Положить wheel в Unity Catalog volume и добавить путь /Volumes/<catalog>/<schema>/<volume>/acme_utils.whl как dependency в панели Environment (Apply)",
+    "Указать тот же init script в настройках serverless compute",
+    "Установить пакет как compute-scoped library через Maven coordinates",
+    "Один раз выполнить %pip install в первой ячейке — пакет сохранится для всех будущих сессий"
+  ],
+  "correct": "A",
+  "explanation": "В ограничениях serverless среди неподдерживаемого: «Compute-scoped init scripts.» — вместо них «use a base environment or notebook dependencies». Также «Maven coordinates are not supported.» Зависимость добавляется в панели Environment (+Add dependency → Apply); wheel из volume указывают путём /Volumes/<catalog>/<schema>/<volume>/<path>.whl. Вариант D соблазнителен, но библиотеки из %pip в notebook-сессии «must be reinstalled in a new session» При сбоях установки смотрите вкладку Installed и pip logs.\nЦель гайда: Apply troubleshooting techniques to dependency conflicts and installation failures for external libraries (PyPI, local wheels, source archives) across serverless, pipeline, and bundle-deployed environments.",
+  "topic_en": "Section 1 · Developing Code (dependencies)",
+  "question_en": "On a classic cluster an internal package acme_utils (wheel) was installed by a compute-scoped init script. The notebook is moved to serverless compute, and importing acme_utils fails. How do you correctly provide the package on serverless?",
+  "options_en": [
+    "Put the wheel in a Unity Catalog volume and add the path /Volumes/<catalog>/<schema>/<volume>/acme_utils.whl as a dependency in the Environment pane (Apply)",
+    "Specify the same init script in the serverless compute settings",
+    "Install the package as a compute-scoped library via Maven coordinates",
+    "Run %pip install once in the first cell — the package will persist for all future sessions"
+  ],
+  "explanation_en": "The serverless limitations list as unsupported: «Compute-scoped init scripts.» — instead «use a base environment or notebook dependencies». Also «Maven coordinates are not supported.» A dependency is added in the Environment pane (+Add dependency → Apply); a wheel from a volume is referenced as /Volumes/<catalog>/<schema>/<volume>/<path>.whl. Option D is tempting, but libraries installed with %pip in a notebook session «must be reinstalled in a new session» For installation failures check the Installed tab and the pip logs.\nGuide objective: Apply troubleshooting techniques to dependency conflicts and installation failures for external libraries (PyPI, local wheels, source archives) across serverless, pipeline, and bundle-deployed environments.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/compute/serverless/limitations",
+    "https://docs.databricks.com/aws/en/compute/serverless/dependencies.md"
+  ]
+}

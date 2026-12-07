@@ -1,0 +1,26 @@
+{
+  "id": "058-for-each-concurrency-input",
+  "topic": "Раздел 1 · Developing Code (Lakeflow Jobs For each)",
+  "question": "Задача get_regions записывает task value regions = [{\"region\": \"EU\", \"catalog\": \"eu\"}, ...] (8 регионов). Нужно запустить notebook load_region для каждого региона, не более 4 итераций одновременно; notebook ждёт параметр region со строкой вроде \"EU\". Как настроить For each task?",
+  "options": [
+    "Inputs = {{tasks.get_regions.values.regions}}, Concurrency не трогать: все 8 итераций по умолчанию пойдут параллельно",
+    "Inputs = {{tasks.get_regions.values.regions}}, Concurrency = 4, параметр region = {{input}}",
+    "Inputs = {{tasks.get_regions.values.regions}}, Concurrency = 4, параметр region = {{input.region}}",
+    "Внешний For each по регионам, внутри него вложенный For each с Concurrency = 4, который запускает notebook"
+  ],
+  "correct": "C",
+  "explanation": "Inputs — JSON-массив, его можно взять из task value: {{tasks.<task_name>.values.<task_value_name>}}. Каждый элемент уходит в одну итерацию, а при списке объектов поле берётся через {{input.<key>}}, поэтому region = {{input.region}} даёт строку \"EU\". Параллелизм задаётся Concurrency, а по докам «The default value is 1.» — значит, вариант A неверен: без настройки итерации пойдут по одной. Вариант B соблазнителен, но {{input}} возвращает весь элемент массива (весь объект), а не поле region. Вариант D невозможен: «You cannot add another For each task as the nested task.»\nЦель гайда: Create Lakeflow Jobs that use control-flow operators such as If/Else conditions and For Each loops.",
+  "topic_en": "Section 1 · Developing Code (Lakeflow Jobs For each)",
+  "question_en": "Task get_regions sets a task value regions = [{\"region\": \"EU\", \"catalog\": \"eu\"}, ...] (8 regions). You need to run notebook load_region for each region, at most 4 iterations at a time; the notebook expects a parameter region holding a string such as \"EU\". How do you configure the For each task?",
+  "options_en": [
+    "Inputs = {{tasks.get_regions.values.regions}}, leave Concurrency alone: all 8 iterations run in parallel by default",
+    "Inputs = {{tasks.get_regions.values.regions}}, Concurrency = 4, parameter region = {{input}}",
+    "Inputs = {{tasks.get_regions.values.regions}}, Concurrency = 4, parameter region = {{input.region}}",
+    "An outer For each over regions containing a nested For each with Concurrency = 4 that runs the notebook"
+  ],
+  "explanation_en": "Inputs is a JSON array and can come from a task value: {{tasks.<task_name>.values.<task_value_name>}}. Each element goes to one iteration, and for a list of objects a field is read with {{input.<key>}}, so region = {{input.region}} yields the string \"EU\". Parallelism is set with Concurrency, and the docs say «The default value is 1.» — so option A is wrong: without the setting, iterations run one at a time. Option B is tempting, but {{input}} returns the whole array element (the whole object), not the region field. Option D is impossible: «You cannot add another For each task as the nested task.»\nGuide objective: Create Lakeflow Jobs that use control-flow operators such as If/Else conditions and For Each loops.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/jobs/tasks/for-each",
+    "https://docs.databricks.com/aws/en/jobs/control-flow.html"
+  ]
+}

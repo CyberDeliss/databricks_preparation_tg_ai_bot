@@ -1,0 +1,26 @@
+{
+  "id": "066-event-log-flow-failed-error",
+  "topic": "Раздел 8 · Debugging & Deploying (event log)",
+  "question": "Update пайплайна завершился ошибкой. Вы — владелец пайплайна и хотите SQL-запросом к event log через event_log(...) узнать, какой именно flow упал и с каким исключением. Какой фильтр и какую колонку использовать?",
+  "options": [
+    "event_type = 'flow_progress' со статусом FAILED (или level = 'ERROR') и читать колонку error",
+    "event_type = 'planning_information' и читать колонку details",
+    "level = 'METRICS' и читать колонку message",
+    "event_type = 'cluster_resources' и читать колонку origin"
+  ],
+  "correct": "A",
+  "explanation": "Схема event log: flow_progress описывает жизненный цикл flow, среди статусов есть FAILED; уровень ERROR — «Event failure that might need user attention», а колонка error содержит «details describing the error». event_log() принимает TABLE(<имя>) или pipeline_id. Вариант B соблазнителен, но planning_information объясняет выбор способа refresh (например, почему был full refresh), а не исключения. METRICS — высокообъёмные события, cluster_resources — ресурсы classic compute.\nЦель гайда: Use event logs and the Spark UI to debug pipelines and Spark workloads.",
+  "topic_en": "Section 8 · Debugging & Deploying (event log)",
+  "question_en": "A pipeline update failed. You own the pipeline and want to find out with a SQL query over the event log via event_log(...) exactly which flow failed and with what exception. Which filter and which column do you use?",
+  "options_en": [
+    "event_type = 'flow_progress' with status FAILED (or level = 'ERROR') and read the error column",
+    "event_type = 'planning_information' and read the details column",
+    "level = 'METRICS' and read the message column",
+    "event_type = 'cluster_resources' and read the origin column"
+  ],
+  "explanation_en": "Event log schema: flow_progress describes a flow's lifecycle, and FAILED is one of its statuses; level ERROR is «Event failure that might need user attention», and the error column holds «details describing the error». event_log() takes TABLE(<name>) or a pipeline_id. Option B is tempting, but planning_information explains the refresh method choice (for example, why a full refresh happened), not exceptions. METRICS are high-volume events, cluster_resources is classic compute resource info.\nGuide objective: Use event logs and the Spark UI to debug pipelines and Spark workloads.",
+  "sources": [
+    "https://docs.databricks.com/gcp/en/ldp/monitor-event-log-schema",
+    "https://docs.databricks.com/aws/en/sql/language-manual/functions/event_log.md"
+  ]
+}

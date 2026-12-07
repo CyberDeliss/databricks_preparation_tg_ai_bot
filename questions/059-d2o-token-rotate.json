@@ -1,0 +1,25 @@
+{
+  "id": "059-d2o-token-rotate",
+  "topic": "Раздел 2 · Data Ingestion & Acquisition (OpenSharing)",
+  "question": "Провайдер делится share с партнёром, который не пользуется Databricks и читает данные из pandas. Создан recipient с bearer token (Databricks-to-Open sharing). Партнёр скачал credential file, а потом потерял его и просит «прислать ссылку ещё раз». Что должен сделать провайдер?",
+  "options": [
+    "Выполнить rotate токена recipient: старый токен истекает, выдаются новый токен и новый activation URL, который нужно передать партнёру по защищённому каналу",
+    "Получить тот же activation link через DESCRIBE RECIPIENT и отправить его повторно — файл можно скачивать сколько угодно раз, пока токен не истёк",
+    "Пересоздать recipient как Databricks-to-Databricks по sharing identifier партнёра — так токены вообще не нужны",
+    "Ничего: партнёр может снова открыть ту же activation link и скачать файл заново"
+  ],
+  "correct": "A",
+  "explanation": "Для bearer-токенов доки однозначны: «Recipients can download the credential file only one time.» Более того, если файл уже скачан, activation link «is not returned or displayed», поэтому B и D неверны. Решение — ротация: она означает «replacing it with a new token and activation URL», и рекомендуется, если credential «is corrupted, lost, or compromised». Вариант C соблазнителен (D2D не использует токены), но партнёр не работает в Databricks, а bearer-токены как раз для «non-Databricks users».\nЦель гайда: Implement OpenSharing (D2D and Databricks-to-Open) and Clean Rooms for privacy-preserving collaboration.",
+  "topic_en": "Section 2 · Data Ingestion & Acquisition (OpenSharing)",
+  "question_en": "A provider shares a share with a partner who does not use Databricks and reads the data from pandas. A recipient with a bearer token (Databricks-to-Open sharing) was created. The partner downloaded the credential file, then lost it, and asks to \"send the link again\". What should the provider do?",
+  "options_en": [
+    "Rotate the recipient's token: the old token expires and a new token and a new activation URL are issued, which must be sent to the partner over a secure channel",
+    "Get the same activation link via DESCRIBE RECIPIENT and resend it — the file can be downloaded any number of times until the token expires",
+    "Recreate the recipient as Databricks-to-Databricks using the partner's sharing identifier — then no tokens are needed at all",
+    "Nothing: the partner can open the same activation link again and re-download the file"
+  ],
+  "explanation_en": "For bearer tokens the docs are clear: «Recipients can download the credential file only one time.» Moreover, once the file has been downloaded, the activation link «is not returned or displayed», so B and D are wrong. The fix is rotation: it means «replacing it with a new token and activation URL», and it is recommended if the credential «is corrupted, lost, or compromised». Option C is tempting (D2D does not use tokens), but the partner does not work in Databricks, and bearer tokens are exactly for «non-Databricks users».\nGuide objective: Implement OpenSharing (D2D and Databricks-to-Open) and Clean Rooms for privacy-preserving collaboration.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/opensharing/create-recipient-token"
+  ]
+}

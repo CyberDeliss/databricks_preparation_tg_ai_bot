@@ -1,0 +1,25 @@
+{
+  "id": "064-data-classification-pii-mask",
+  "topic": "Раздел 6 · Security & Compliance",
+  "question": "В каталог prod batch- и streaming-пайплайны постоянно добавляют новые таблицы, и в них появляются колонки с email и именами. Нужно, чтобы такие колонки находились и маскировались для аналитиков автоматически, без ручной разметки каждой таблицы. Что выбрать?",
+  "options": [
+    "Включить Data Classification на каталоге: она сама заменяет найденные значения маской, политики не нужны",
+    "Включить Data Classification и указать ей classic all-purpose кластер, на котором будет идти сканирование",
+    "После каждого деплоя вручную ставить теги на колонки и вешать на каждую таблицу column mask через ALTER TABLE ... SET MASK",
+    "Включить Data Classification на каталоге с auto-tagging нужных классов и создать ABAC-политику, маскирующую колонки с этими classification-тегами"
+  ],
+  "correct": "D",
+  "explanation": "Data Classification «uses an agentic AI system to automatically classify and tag any tables in Unity Catalog»; новые таблицы и колонки «typically scanned within 24 hours of being created». При auto-tagging «all existing and future detections of this classification are tagged», а из результатов можно создать ABAC-политику: форма «pre-filled to mask columns with the classification tag». Классификация сама ничего не маскирует (A), нужна политика. B неверен: требуется serverless compute. Вариант C соблазнителен — он работает, но это ручная разметка каждой таблицы, а не автоматический контроль.\nЦель гайда: Implement a compliant data pipeline that enforces PII detection and masking controls across batch and streaming workloads using Unity Catalog features.",
+  "topic_en": "Section 6 · Security & Compliance",
+  "question_en": "Batch and streaming pipelines constantly add new tables to catalog prod, and columns with emails and names appear in them. Such columns must be found and masked for analysts automatically, without manually labeling each table. What do you choose?",
+  "options_en": [
+    "Enable Data Classification on the catalog: it replaces detected values with a mask by itself, no policies needed",
+    "Enable Data Classification and point it to a classic all-purpose cluster to run the scans on",
+    "After each deployment manually tag columns and attach a column mask to each table with ALTER TABLE ... SET MASK",
+    "Enable Data Classification on the catalog with auto-tagging for the needed classes and create an ABAC policy that masks columns with those classification tags"
+  ],
+  "explanation_en": "Data Classification «uses an agentic AI system to automatically classify and tag any tables in Unity Catalog»; new tables and columns are «typically scanned within 24 hours of being created». With auto-tagging «all existing and future detections of this classification are tagged», and from the results you can create an ABAC policy: the form is «pre-filled to mask columns with the classification tag». Classification itself masks nothing (A); a policy is needed. B is wrong: serverless compute is required. Option C is tempting — it works, but it is manual labeling of every table, not an automatic control.\nGuide objective: Implement a compliant data pipeline that enforces PII detection and masking controls across batch and streaming workloads using Unity Catalog features.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-classification"
+  ]
+}

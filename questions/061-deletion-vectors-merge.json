@@ -1,0 +1,25 @@
+{
+  "id": "061-deletion-vectors-merge",
+  "topic": "Раздел 5 · Cost & Performance (deletion vectors)",
+  "question": "Большая Delta-таблица обновляется ночным MERGE: меняется ~0,1% строк, но они разбросаны почти по всем файлам, и MERGE переписывает огромный объём Parquet. Compute — Photon, все читатели — Databricks Runtime 14.3 LTS+. Что прямо уменьшит объём перезаписи при MERGE?",
+  "options": [
+    "Включить liquid clustering по ключу MERGE: тогда изменённые строки будут обновляться без перезаписи файлов",
+    "Включить deletion vectors (delta.enableDeletionVectors = true)",
+    "Чаще запускать VACUUM, чтобы MERGE сканировал меньше файлов",
+    "Партиционировать таблицу по ключу MERGE (высокая кардинальность)"
+  ],
+  "correct": "B",
+  "explanation": "Без deletion vectors «modifying a single row requires rewriting the entire Parquet file», а с ними изменения помечаются в метаданных: «Deletion vectors mark rows as modified in metadata», файлы физически переписываются позже (OPTIMIZE, REORG ... APPLY (PURGE), auto compaction). Кроме того, «Photon uses deletion vectors to accelerate DELETE, MERGE, and UPDATE operations». Вариант A соблазнителен, но кластеризация лишь группирует данные, а правка строки в файле без deletion vectors всё равно требует перезаписать файл целиком. Учтите: «Clients without deletion vector support can't read the table.» — здесь все читатели на DBR 14.3+.\nЦель гайда: Choose the appropriate Delta optimization technique (deletion vectors, Liquid Clustering, CLUSTER BY AUTO) for a given table access pattern.",
+  "topic_en": "Section 5 · Cost & Performance (deletion vectors)",
+  "question_en": "A large Delta table is updated by a nightly MERGE: ~0.1% of rows change, but they are scattered across almost all files, and MERGE rewrites a huge amount of Parquet. Compute is Photon, all readers are Databricks Runtime 14.3 LTS+. What directly reduces the amount of rewriting during MERGE?",
+  "options_en": [
+    "Enable liquid clustering on the MERGE key: then changed rows are updated without rewriting files",
+    "Enable deletion vectors (delta.enableDeletionVectors = true)",
+    "Run VACUUM more often so MERGE scans fewer files",
+    "Partition the table by the MERGE key (high cardinality)"
+  ],
+  "explanation_en": "Without deletion vectors «modifying a single row requires rewriting the entire Parquet file», while with them changes are marked in metadata: «Deletion vectors mark rows as modified in metadata», and files are physically rewritten later (OPTIMIZE, REORG ... APPLY (PURGE), auto compaction). Also, «Photon uses deletion vectors to accelerate DELETE, MERGE, and UPDATE operations». Option A is tempting, but clustering only groups data; changing a row in a file without deletion vectors still means rewriting the whole file. Keep in mind: «Clients without deletion vector support can't read the table.» — here all readers are on DBR 14.3+.\nGuide objective: Choose the appropriate Delta optimization technique (deletion vectors, Liquid Clustering, CLUSTER BY AUTO) for a given table access pattern.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/tables/features/deletion-vectors"
+  ]
+}

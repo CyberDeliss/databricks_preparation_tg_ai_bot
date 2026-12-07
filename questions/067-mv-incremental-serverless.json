@@ -1,0 +1,25 @@
+{
+  "id": "067-mv-incremental-serverless",
+  "topic": "Раздел 9 · Data Modeling (materialized views)",
+  "question": "Materialized view daily_sales (агрегат по fact-таблице orders) определена в пайплайне на classic compute, и каждый refresh выполняется как полный пересчёт, что дорого. Что нужно, чтобы стал возможен incremental refresh?",
+  "options": [
+    "Включить delta.enableChangeDataFeed на orders — без CDF incremental refresh невозможен",
+    "Оставить classic compute и задать REFRESH POLICY INCREMENTAL STRICT — это заставит refresh стать инкрементальным",
+    "Перевести пайплайн на serverless и включить row tracking на исходных таблицах; выбранную технику проверить по событиям planning_information",
+    "Заменить materialized view обычным view — view всегда пересчитывается инкрементально"
+  ],
+  "correct": "C",
+  "explanation": "Доки: «Incremental refresh is only available when the compute you are connected to is serverless»; на classic выполняется полный пересчёт. Некоторые операции требуют row tracking на источниках (доки рекомендуют включить его на всех источниках). Выбранная техника видна в event log: event_type = 'planning_information'. Вариант A соблазнителен, но «You don't need to turn on legacy change data feed». Вариант B: INCREMENTAL STRICT не делает refresh инкрементальным — refresh просто упадёт, если инкрементализация невозможна.\nЦель гайда: Design dimensional models for analytical workloads, leveraging Materialized Views for pre-computed aggregation and Unity Catalog Metric Views for governed, reusable metric definitions, to ensure efficient querying and aggregation.",
+  "topic_en": "Section 9 · Data Modeling (materialized views)",
+  "question_en": "Materialized view daily_sales (an aggregate over fact table orders) is defined in a pipeline on classic compute, and every refresh runs as a full recompute, which is expensive. What is needed to make incremental refresh possible?",
+  "options_en": [
+    "Enable delta.enableChangeDataFeed on orders — incremental refresh is impossible without CDF",
+    "Keep classic compute and set REFRESH POLICY INCREMENTAL STRICT — this forces the refresh to be incremental",
+    "Move the pipeline to serverless and enable row tracking on the source tables; check the chosen technique via planning_information events",
+    "Replace the materialized view with a regular view — a view is always recomputed incrementally"
+  ],
+  "explanation_en": "The docs: «Incremental refresh is only available when the compute you are connected to is serverless»; on classic a full recompute is performed. Some operations require row tracking on the sources (the docs recommend enabling it on all sources). The chosen technique shows up in the event log: event_type = 'planning_information'. Option A is tempting, but «You don't need to turn on legacy change data feed». Option B: INCREMENTAL STRICT does not make the refresh incremental — the refresh simply fails if incrementalization is not possible.\nGuide objective: Design dimensional models for analytical workloads, leveraging Materialized Views for pre-computed aggregation and Unity Catalog Metric Views for governed, reusable metric definitions, to ensure efficient querying and aggregation.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/ldp/incremental-refresh"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "062-cdf-stream-initial-snapshot",
+  "topic": "Раздел 5 · Cost & Performance (CDF)",
+  "question": "На silver_orders давно включён Change Data Feed. Таблица gold уже загружена батчем по состоянию на версию 120. Новый стрим spark.readStream.option(\"readChangeFeed\", \"true\").table(\"silver_orders\") с новым checkpoint и без startingVersion при первом запуске записал в gold дубли всех существующих строк. Почему и как исправить?",
+  "options": [
+    "CDF записывает изменения только после включения; дубли — это строки update_preimage, их нужно отфильтровать",
+    "Без startingTimestamp readChangeFeed читает всю историю версий с версии 0; нужно задать startingTimestamp",
+    "При первом запуске CDF отдаёт текущий снапшот таблицы как INSERT-записи; нужно запустить стрим с .option(\"startingVersion\", 121)",
+    "Стрим по CDF всегда начинает с последней версии, поэтому дубли вызваны checkpoint; нужно удалить checkpoint и перезапустить"
+  ],
+  "correct": "C",
+  "explanation": "Доки CDF: при первом запуске стрима CDF «returns the latest snapshot of the table as INSERT records», а затем — будущие изменения. Поэтому, если target уже содержит данные, стрим запускают со startingVersion (пример в доках: .option(\"startingVersion\", 76) с новым checkpoint). Вариант A соблазнителен: update_preimage действительно есть в CDF, но здесь дубли — это INSERT-записи начального снапшота. Вариант D противоречит докам: удаление checkpoint снова даст тот же снапшот.\nЦель гайда: Apply Change Data Feed (CDF) to expose row-level changes (updates/deletes) for efficient incremental downstream processing.",
+  "topic_en": "Section 5 · Cost & Performance (CDF)",
+  "question_en": "Change Data Feed has long been enabled on silver_orders. The gold table was already batch-loaded as of version 120. A new stream spark.readStream.option(\"readChangeFeed\", \"true\").table(\"silver_orders\") with a new checkpoint and no startingVersion wrote duplicates of all existing rows into gold on its first run. Why, and how do you fix it?",
+  "options_en": [
+    "CDF records changes only after it is enabled; the duplicates are update_preimage rows and must be filtered out",
+    "Without startingTimestamp readChangeFeed reads the whole version history from version 0; set startingTimestamp",
+    "On first start CDF returns the current table snapshot as INSERT records; start the stream with .option(\"startingVersion\", 121)",
+    "A CDF stream always starts at the latest version, so the duplicates come from the checkpoint; delete the checkpoint and restart"
+  ],
+  "explanation_en": "The CDF docs: when the stream first starts, CDF «returns the latest snapshot of the table as INSERT records», and then future changes. So if the target already has the data, start the stream with startingVersion (the docs example: .option(\"startingVersion\", 76) with a new checkpoint). Option A is tempting: update_preimage does exist in CDF, but here the duplicates are the INSERT records of the initial snapshot. Option D contradicts the docs: deleting the checkpoint would produce the same snapshot again.\nGuide objective: Apply Change Data Feed (CDF) to expose row-level changes (updates/deletes) for efficient incremental downstream processing.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/tables/features/change-data-feed"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "060-auto-cdc-ignore-null-updates",
+  "topic": "Раздел 2 · Data Ingestion & Acquisition (AUTO CDC)",
+  "question": "Источник CDC для customers присылает частичные обновления: в событии UPDATE заполнены только изменившиеся колонки, остальные — NULL. Поток AUTO CDC INTO customers ... KEYS (id) SEQUENCE BY ts STORED AS SCD TYPE 1 после таких событий затирает email и phone значением NULL. Как сохранить прежние значения неизменённых колонок?",
+  "options": [
+    "Заменить SEQUENCE BY ts на SEQUENCE BY STRUCT(ts, id), чтобы правильно упорядочить события",
+    "Добавить APPLY AS DELETE WHEN email IS NULL",
+    "Добавить COLUMNS * EXCEPT (email, phone)",
+    "Добавить IGNORE NULL UPDATES"
+  ],
+  "correct": "D",
+  "explanation": "В справочнике AUTO CDC INTO: IGNORE NULL UPDATES «Allows ingesting updates containing a subset of the target columns.», а без него «The default is to overwrite existing columns with null values.» — ровно наблюдаемое поведение. Вариант A соблазнителен, но SEQUENCE BY задаёт только порядок событий: «handle change events that arrive out of order», и на NULL в колонках не влияет. B превратит такие обновления в удаления строк. C уберёт email и phone из целевой таблицы совсем.\nЦель гайда: Configure incremental CDC pipelines using Lakeflow Pipelines with Delta or Iceberg as the target table format.",
+  "topic_en": "Section 2 · Data Ingestion & Acquisition (AUTO CDC)",
+  "question_en": "The CDC source for customers sends partial updates: in an UPDATE event only the changed columns are filled, the rest are NULL. The flow AUTO CDC INTO customers ... KEYS (id) SEQUENCE BY ts STORED AS SCD TYPE 1 overwrites email and phone with NULL after such events. How do you keep the previous values of unchanged columns?",
+  "options_en": [
+    "Replace SEQUENCE BY ts with SEQUENCE BY STRUCT(ts, id) to order the events correctly",
+    "Add APPLY AS DELETE WHEN email IS NULL",
+    "Add COLUMNS * EXCEPT (email, phone)",
+    "Add IGNORE NULL UPDATES"
+  ],
+  "explanation_en": "The AUTO CDC INTO reference: IGNORE NULL UPDATES «Allows ingesting updates containing a subset of the target columns.», and without it «The default is to overwrite existing columns with null values.» — exactly the observed behavior. Option A is tempting, but SEQUENCE BY only sets event order: «handle change events that arrive out of order», and does not affect NULLs in columns. B would turn such updates into row deletes. C would drop email and phone from the target table entirely.\nGuide objective: Configure incremental CDC pipelines using Lakeflow Pipelines with Delta or Iceberg as the target table format.",
+  "sources": [
+    "https://docs.databricks.com/aws/dlt-ref/dlt-sql-ref-apply-changes-into",
+    "https://docs.databricks.com/aws/en/ldp/cdc"
+  ]
+}

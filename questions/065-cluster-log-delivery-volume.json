@@ -1,0 +1,25 @@
+{
+  "id": "065-cluster-log-delivery-volume",
+  "topic": "Раздел 8 · Debugging & Deploying (cluster logs)",
+  "question": "Job на classic job compute упал, кластер завершился, и через день нужно разобрать stdout и log4j драйвера. Чтобы в будущем такие логи сохранялись после завершения compute, вы настраиваете compute log delivery. Что верно?",
+  "options": [
+    "Log delivery поддерживает только DBFS; Unity Catalog volumes как назначение не поддерживаются",
+    "Рекомендуемое назначение — Unity Catalog volume; логи драйвера, воркеров и events кладутся в подпапку с cluster_id и доставляются каждые пять минут",
+    "Логи доставляются один раз — в момент завершения кластера — в корень указанного пути без подпапок",
+    "Логи пишутся в реальном времени построчно, поэтому путь должен быть в S3, а не в volume"
+  ],
+  "correct": "B",
+  "explanation": "Compute configuration reference: можно указать место для логов «from the Spark driver, worker nodes, and events». Volumes — «the recommended and most secure option» для compute с Unity Catalog; DBFS — legacy (A неверен). Databricks «creates a subfolder in your chosen log path named after the compute's cluster_id», а «Logs are delivered every five minutes and archived hourly». Вариант C соблазнителен, но доставка идёт регулярно: «continues delivering logs until the compute resource is terminated».\nЦель гайда: Identify pertinent diagnostic information using Spark UI, cluster logs, system tables, and query profiles to troubleshoot errors.",
+  "topic_en": "Section 8 · Debugging & Deploying (cluster logs)",
+  "question_en": "A job on classic job compute failed, the cluster terminated, and a day later you need to analyze the driver's stdout and log4j. So that such logs survive compute termination in the future, you configure compute log delivery. What is true?",
+  "options_en": [
+    "Log delivery supports only DBFS; Unity Catalog volumes are not supported as a destination",
+    "The recommended destination is a Unity Catalog volume; driver, worker and event logs go into a subfolder named after the cluster_id and are delivered every five minutes",
+    "Logs are delivered once — when the cluster terminates — to the root of the given path without subfolders",
+    "Logs are written in real time line by line, so the path must be in S3, not in a volume"
+  ],
+  "explanation_en": "The compute configuration reference: you can set a location for logs «from the Spark driver, worker nodes, and events». Volumes are «the recommended and most secure option» for Unity Catalog-enabled compute; DBFS is legacy (A is wrong). Databricks «creates a subfolder in your chosen log path named after the compute's cluster_id», and «Logs are delivered every five minutes and archived hourly». Option C is tempting, but delivery is periodic: Databricks «continues delivering logs until the compute resource is terminated».\nGuide objective: Identify pertinent diagnostic information using Spark UI, cluster logs, system tables, and query profiles to troubleshoot errors.",
+  "sources": [
+    "https://docs.databricks.com/compute/configure"
+  ]
+}
