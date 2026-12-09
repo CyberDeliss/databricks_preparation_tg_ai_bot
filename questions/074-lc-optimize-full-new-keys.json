@@ -1,0 +1,25 @@
+{
+  "id": "074-lc-optimize-full-new-keys",
+  "topic": "Раздел 5 · Cost & Performance (liquid clustering)",
+  "question": "У таблицы с liquid clustering поменяли ключи: ALTER TABLE events CLUSTER BY (customer_id). Нужно, чтобы и уже существующие данные были переклашторизованы по новому ключу. Что сделать (DBR 16.0+)?",
+  "options": [
+    "Ничего — ALTER TABLE CLUSTER BY сразу переписывает все файлы по новому ключу",
+    "Запустить OPTIMIZE events FULL — он переклашторизует все существующие данные (на больших таблицах может идти часами)",
+    "Запустить OPTIMIZE events ZORDER BY (customer_id)",
+    "Пересоздать таблицу с PARTITIONED BY (customer_id), т.к. ключи liquid clustering менять нельзя"
+  ],
+  "correct": "B",
+  "explanation": "Доки: после смены ключей «existing data is not rewritten», а новые OPTIMIZE и записи используют новый ключ. Чтобы переклашторизовать всё: «Running OPTIMIZE <table_name> FULL reclusters all existing data as necessary»; для больших таблиц «this operation might take hours». Ловушка A противоречит доке, а ZORDER (C) несовместим с liquid clustering. В отличие от партиционирования, ключи можно менять без пересоздания таблицы, так что D неверен.\nЦель гайда: Compare Liquid Clustering vs partitioning/ZORDER for a given table size and query pattern.",
+  "topic_en": "Section 5 · Cost & Performance (liquid clustering)",
+  "question_en": "A liquid-clustered table had its keys changed: ALTER TABLE events CLUSTER BY (customer_id). Existing data must also be reclustered by the new key. What do you do (DBR 16.0+)?",
+  "options_en": [
+    "Nothing — ALTER TABLE CLUSTER BY immediately rewrites all files by the new key",
+    "Run OPTIMIZE events FULL — it reclusters all existing data (it can take hours on large tables)",
+    "Run OPTIMIZE events ZORDER BY (customer_id)",
+    "Recreate the table with PARTITIONED BY (customer_id), since liquid clustering keys cannot be changed"
+  ],
+  "explanation_en": "The docs: after a key change «existing data is not rewritten», while subsequent OPTIMIZE and writes use the new key. To recluster everything: «Running OPTIMIZE <table_name> FULL reclusters all existing data as necessary»; for large tables «this operation might take hours». Trap A contradicts the docs, and ZORDER (C) is incompatible with liquid clustering. Unlike partitioning, keys can be changed without recreating the table, so D is wrong.\nGuide objective: Compare Liquid Clustering vs partitioning/ZORDER for a given table size and query pattern.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/tables/clustering"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "073-cdf-not-permanent-history",
+  "topic": "Раздел 5 · Cost & Performance (CDF)",
+  "question": "Аудиторы требуют хранить полную историю изменений строк silver_customers за 7 лет. На таблице включён Change Data Feed. Что рекомендует Databricks?",
+  "options": [
+    "Инкрементально записывать записи CDF в отдельную таблицу истории — сам CDF хранит изменения только в окне retention",
+    "Ничего — table_changes() всегда может прочитать изменения с версии 0, пока CDF включён",
+    "Выключить и снова включить CDF раз в год, чтобы сбросить retention",
+    "Читать файлы изменений напрямую из каталога таблицы — они не удаляются VACUUM"
+  ],
+  "correct": "A",
+  "explanation": "Доки: «Records in the change data feed are transient», и CDF «is not intended to serve as a permanent record of all changes to a table». Для постоянной истории рекомендуют инкрементально писать записи CDF в новую таблицу. Вариант B соблазнителен, но после удаления версии «you can no longer read the change data feed for that version». D неверен: VACUUM удаляет change data files, а читать их напрямую доки не советуют.\nЦель гайда: Apply Change Data Feed (CDF) to expose row-level changes (updates/deletes) for efficient incremental downstream processing.",
+  "topic_en": "Section 5 · Cost & Performance (CDF)",
+  "question_en": "Auditors require keeping the full row-change history of silver_customers for 7 years. Change Data Feed is enabled on the table. What does Databricks recommend?",
+  "options_en": [
+    "Incrementally write CDF records to a separate history table — CDF itself only keeps changes within the retention window",
+    "Nothing — table_changes() can always read changes from version 0 as long as CDF is enabled",
+    "Turn CDF off and back on once a year to reset retention",
+    "Read change files directly from the table directory — VACUUM doesn't delete them"
+  ],
+  "explanation_en": "The docs: «Records in the change data feed are transient», and CDF «is not intended to serve as a permanent record of all changes to a table». For permanent history they recommend writing CDF records incrementally to a new table. Option B is tempting, but once a version is removed «you can no longer read the change data feed for that version». D is wrong: VACUUM deletes change data files, and the docs advise against reading them directly.\nGuide objective: Apply Change Data Feed (CDF) to expose row-level changes (updates/deletes) for efficient incremental downstream processing.",
+  "sources": [
+    "https://docs.databricks.com/tables/features/change-data-feed"
+  ]
+}

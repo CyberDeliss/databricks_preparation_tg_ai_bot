@@ -1,0 +1,25 @@
+{
+  "id": "069-sqlserver-no-pk-cdc",
+  "topic": "Раздел 2 · Data Ingestion & Acquisition (Lakeflow Connect)",
+  "question": "Вы настраиваете ingestion из SQL Server через Lakeflow Connect. Таблица dbo.orders имеет primary key, а legacy-таблица dbo.audit_log — нет. Что включить на источнике для каждой таблицы?",
+  "options": [
+    "Change tracking для обеих таблиц — он не зависит от primary key",
+    "Ничего — коннектор сам сканирует таблицы полным снапшотом при каждом запуске, CDC на источнике не нужен",
+    "CDC для dbo.orders и change tracking для dbo.audit_log",
+    "Change tracking для dbo.orders (рекомендация для таблиц с primary key) и CDC для dbo.audit_log, т.к. CDC не требует primary key"
+  ],
+  "correct": "D",
+  "explanation": "Доки: «Databricks recommends using change tracking for any table that has a primary key». Но «Change tracking does require that a table has a primary key», поэтому вариант A не подходит для dbo.audit_log. Для неё нужен CDC: «CDC doesn't require that a table have a primary key» (ценой большей нагрузки на источник). Вариант C перепутан местами. Если включены оба механизма, коннектор использует change tracking.\nЦель гайда: Configure CDC ingestion pipelines from relational database sources, including SQL Server, MySQL, and PostgreSQL, using Lakeflow Connect.",
+  "topic_en": "Section 2 · Data Ingestion & Acquisition (Lakeflow Connect)",
+  "question_en": "You are setting up ingestion from SQL Server with Lakeflow Connect. Table dbo.orders has a primary key, while the legacy table dbo.audit_log does not. What do you enable on the source for each table?",
+  "options_en": [
+    "Change tracking for both tables — it does not depend on a primary key",
+    "Nothing — the connector rescans tables with a full snapshot on every run, so no CDC is needed on the source",
+    "CDC for dbo.orders and change tracking for dbo.audit_log",
+    "Change tracking for dbo.orders (recommended for tables with a primary key) and CDC for dbo.audit_log, because CDC doesn't need a primary key"
+  ],
+  "explanation_en": "The docs: «Databricks recommends using change tracking for any table that has a primary key». But «Change tracking does require that a table has a primary key», so option A doesn't work for dbo.audit_log. It needs CDC: «CDC doesn't require that a table have a primary key» (at the cost of more load on the source). Option C has them swapped. If both are enabled, the connector uses change tracking.\nGuide objective: Configure CDC ingestion pipelines from relational database sources, including SQL Server, MySQL, and PostgreSQL, using Lakeflow Connect.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/sql-server-source-setup"
+  ]
+}

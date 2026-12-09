@@ -1,0 +1,26 @@
+{
+  "id": "077-metric-view-yaml-star-join",
+  "topic": "Раздел 9 · Data Modeling (metric views)",
+  "question": "Нужно задать governed-метрику «выручка по сегменту клиента» поверх star schema: fact orders и dimension customer (связь many-to-one). Как определить Unity Catalog metric view?",
+  "options": [
+    "CREATE MATERIALIZED VIEW ... AS SELECT segment, MEASURE(SUM(amount)) FROM orders JOIN customer ...",
+    "CREATE VIEW ... TBLPROPERTIES ('metric_view' = 'true') AS SELECT ... — join в metric view не поддерживается, сначала денормализуйте таблицы",
+    "Положить YAML-файл в UC volume — metric view создаётся автоматически при чтении файла",
+    "CREATE VIEW ... WITH METRICS LANGUAGE YAML AS $$ ... $$, где source — fact orders, в joins — customer с условием 'on', а в fields и measures — сегмент и выручка"
+  ],
+  "correct": "D",
+  "explanation": "Пример из доков: «CREATE OR REPLACE VIEW orders_metric_view WITH METRICS LANGUAGE YAML AS», YAML между $$. Для star schema source — это fact-таблица, а joins к dimension выполняются как LEFT OUTER JOIN; «The join must follow a many-to-one relationship». По YAML reference, «fields is the preferred term» (dimensions — эквивалент). Ловушка B: доки прямо говорят, что joins поддерживаются, денормализация не нужна.\nЦель гайда: Design dimensional models for analytical workloads, leveraging Materialized Views for pre-computed aggregation and Unity Catalog Metric Views for governed, reusable metric definitions, to ensure efficient querying and aggregation.",
+  "topic_en": "Section 9 · Data Modeling (metric views)",
+  "question_en": "You need a governed metric 'revenue by customer segment' over a star schema: fact orders and dimension customer (many-to-one). How do you define a Unity Catalog metric view?",
+  "options_en": [
+    "CREATE MATERIALIZED VIEW ... AS SELECT segment, MEASURE(SUM(amount)) FROM orders JOIN customer ...",
+    "CREATE VIEW ... TBLPROPERTIES ('metric_view' = 'true') AS SELECT ... — joins aren't supported in metric views, denormalize the tables first",
+    "Put a YAML file into a UC volume — the metric view is created automatically when the file is read",
+    "CREATE VIEW ... WITH METRICS LANGUAGE YAML AS $$ ... $$, with source = fact orders, joins = customer with an 'on' condition, and fields and measures for segment and revenue"
+  ],
+  "explanation_en": "Example from the docs: «CREATE OR REPLACE VIEW orders_metric_view WITH METRICS LANGUAGE YAML AS», with the YAML between $$. For a star schema the source is the fact table, and joins to dimensions run as LEFT OUTER JOIN; «The join must follow a many-to-one relationship». Per the YAML reference, «fields is the preferred term» (dimensions is equivalent). Trap B: the docs state that joins are supported, so no denormalization is needed.\nGuide objective: Design dimensional models for analytical workloads, leveraging Materialized Views for pre-computed aggregation and Unity Catalog Metric Views for governed, reusable metric definitions, to ensure efficient querying and aggregation.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/business-semantics/metric-views/create-edit",
+    "https://docs.databricks.com/en/uc-semantics/metric-views/yaml-reference"
+  ]
+}

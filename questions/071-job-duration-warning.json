@@ -1,0 +1,26 @@
+{
+  "id": "071-job-duration-warning",
+  "topic": "Раздел 4 · Monitoring & Alerting (Lakeflow Jobs)",
+  "question": "Ночной job обычно идёт 20 минут. On-call хочет получить уведомление, если run идёт дольше 45 минут, но сам run должен продолжать работу и завершиться. Что настроить?",
+  "options": [
+    "Timeout = 45 минут и уведомление On failure",
+    "SQL alert на system.billing.usage с порогом в DBU",
+    "Expected duration (порог Warning) = 45 минут и уведомление типа Duration Warning",
+    "Retry policy с интервалом 45 минут — повтор сигнализирует о долгом run"
+  ],
+  "correct": "C",
+  "explanation": "В настройках job порог ожидаемой длительности: «If the job exceeds this threshold, an event is triggered» — и «You can use this event to notify when a job is running slowly». Уведомление выбирают как Duration Warning (webhook-событие jobs.on_duration_warning_threshold_exceeded). Самая соблазнительная ловушка — A: при timeout «Databricks sets its status to \"Timed Out\"», т.е. run не завершится успешно, а это противоречит требованию.\nЦель гайда: Use Lakeflow Jobs UI and Jobs API to monitor job status and performance metrics.",
+  "topic_en": "Section 4 · Monitoring & Alerting (Lakeflow Jobs)",
+  "question_en": "A nightly job normally takes 20 minutes. On-call wants a notification if a run takes longer than 45 minutes, but the run itself must keep going and finish. What do you configure?",
+  "options_en": [
+    "Timeout = 45 minutes plus an On failure notification",
+    "A SQL alert on system.billing.usage with a DBU threshold",
+    "Expected duration (Warning threshold) = 45 minutes plus a Duration Warning notification",
+    "A retry policy with a 45-minute interval — the retry signals a long run"
+  ],
+  "explanation_en": "In the job settings, the expected duration threshold: «If the job exceeds this threshold, an event is triggered» — and «You can use this event to notify when a job is running slowly». You pick the Duration Warning notification (webhook event jobs.on_duration_warning_threshold_exceeded). The most tempting trap is A: on timeout «Databricks sets its status to \"Timed Out\"», so the run does not finish successfully, which violates the requirement.\nGuide objective: Use Lakeflow Jobs UI and Jobs API to monitor job status and performance metrics.",
+  "sources": [
+    "https://docs.databricks.com/jobs/settings.html",
+    "https://docs.databricks.com/aws/en/jobs/notifications"
+  ]
+}

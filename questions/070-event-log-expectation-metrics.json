@@ -1,0 +1,25 @@
+{
+  "id": "070-event-log-expectation-metrics",
+  "topic": "Раздел 4 · Monitoring & Alerting (event log)",
+  "question": "Нужен ежедневный отчёт: сколько записей прошло и не прошло каждое expectation в пайплайне. Как получить эти числа из event log пайплайна?",
+  "options": [
+    "Отфильтровать event_type = 'flow_progress' и развернуть details:flow_progress.data_quality.expectations в поля name, dataset, passed_records, failed_records",
+    "Отфильтровать event_type = 'planning_information' — там хранятся результаты проверки expectations",
+    "Отфильтровать event_type = 'flow_definition' — там лежат счётчики passed/failed для каждого constraint",
+    "Event log не содержит метрик качества — их можно получить только через system.billing.usage"
+  ],
+  "correct": "A",
+  "explanation": "Доки: «Events containing information about data quality have the event type flow_progress». Метрики по каждому expectation лежат в массиве details:flow_progress.data_quality.expectations с полями passed_records и failed_records. Event log читают через event_log(<pipelineId>) или публикуют в таблицу в Advanced settings. Вариант B соблазнителен, но planning_information описывает технику refresh (инкрементальный или полный), а не качество данных. Учтите: «Data quality metrics might not be available for some data sets».\nЦель гайда: Use Apache Spark Declarative Pipelines event logs to monitor pipeline health and data quality.",
+  "topic_en": "Section 4 · Monitoring & Alerting (event log)",
+  "question_en": "You need a daily report of how many records passed and failed each expectation in a pipeline. How do you get these numbers from the pipeline event log?",
+  "options_en": [
+    "Filter event_type = 'flow_progress' and explode details:flow_progress.data_quality.expectations into name, dataset, passed_records, failed_records",
+    "Filter event_type = 'planning_information' — the expectation results are stored there",
+    "Filter event_type = 'flow_definition' — it holds passed/failed counters for each constraint",
+    "The event log has no quality metrics — they are only available through system.billing.usage"
+  ],
+  "explanation_en": "The docs: «Events containing information about data quality have the event type flow_progress». Per-expectation metrics are in the details:flow_progress.data_quality.expectations array with passed_records and failed_records. You read the event log with event_log(<pipelineId>) or publish it to a table in Advanced settings. Option B is tempting, but planning_information describes the refresh technique (incremental or full), not data quality. Note: «Data quality metrics might not be available for some data sets».\nGuide objective: Use Apache Spark Declarative Pipelines event logs to monitor pipeline health and data quality.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/ldp/monitor-event-logs"
+  ]
+}

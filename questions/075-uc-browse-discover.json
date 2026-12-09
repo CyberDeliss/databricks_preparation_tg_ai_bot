@@ -1,0 +1,25 @@
+{
+  "id": "075-uc-browse-discover",
+  "topic": "Раздел 6 · Security & Compliance (least privilege)",
+  "question": "Аналитики должны видеть, какие таблицы есть в каталоге sales (имена, описания, теги), и запрашивать доступ, но не читать данные. Какой минимальный grant?",
+  "options": [
+    "GRANT SELECT ON CATALOG sales — с row filter, возвращающим false",
+    "GRANT BROWSE на каждую таблицу по отдельности плюс USE CATALOG и USE SCHEMA",
+    "GRANT BROWSE ON CATALOG sales TO analysts",
+    "GRANT USE CATALOG и USE SCHEMA — без них BROWSE не работает"
+  ],
+  "correct": "C",
+  "explanation": "BROWSE «allows users to discover and view metadata about objects without granting access to the underlying data»: видно имя, описание, теги, можно запросить доступ. Для таблиц «BROWSE can be granted at the catalog level only», поэтому B неверен. Ловушка D: «Users with BROWSE do not need usage privileges like USE CATALOG or USE SCHEMA». SELECT (A) выдаёт доступ к данным и нарушает least privilege.\nЦель гайда: Apply least-privilege access control lists (ACLs) to secure Unity Catalog securable objects and workspace resources.",
+  "topic_en": "Section 6 · Security & Compliance (least privilege)",
+  "question_en": "Analysts must see which tables exist in catalog sales (names, descriptions, tags) and request access, but not read any data. What is the minimal grant?",
+  "options_en": [
+    "GRANT SELECT ON CATALOG sales — with a row filter that returns false",
+    "GRANT BROWSE on each table separately plus USE CATALOG and USE SCHEMA",
+    "GRANT BROWSE ON CATALOG sales TO analysts",
+    "GRANT USE CATALOG and USE SCHEMA — BROWSE doesn't work without them"
+  ],
+  "explanation_en": "BROWSE «allows users to discover and view metadata about objects without granting access to the underlying data»: users see the name, description and tags and can request access. For tables «BROWSE can be granted at the catalog level only», so B is wrong. Trap D: «Users with BROWSE do not need usage privileges like USE CATALOG or USE SCHEMA». SELECT (A) grants data access and violates least privilege.\nGuide objective: Apply least-privilege access control lists (ACLs) to secure Unity Catalog securable objects and workspace resources.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference"
+  ]
+}

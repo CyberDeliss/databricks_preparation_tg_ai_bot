@@ -1,0 +1,25 @@
+{
+  "id": "076-uc-grant-future-objects",
+  "topic": "Раздел 7 · Data Governance (inheritance)",
+  "question": "У группы analysts есть USE CATALOG на main и USE SCHEMA на main.sales. Админ выполнил GRANT SELECT ON SCHEMA main.sales TO analysts. Завтра в схеме создадут новую таблицу main.sales.returns. Смогут ли аналитики её читать?",
+  "options": [
+    "Да: привилегия на схеме применяется к текущим и будущим объектам в ней",
+    "Нет: grant на схеме действует только на таблицы, существовавшие в момент GRANT",
+    "Нет: SELECT нельзя выдать на уровне схемы, только на таблицу",
+    "Да, но только если владелец новой таблицы — тот же админ, который делал GRANT"
+  ],
+  "correct": "A",
+  "explanation": "Модель наследования Unity Catalog: «You can grant these privileges at the schema level to apply them to current and future objects within the schema» (аналогично на уровне каталога). Поэтому новая таблица сразу доступна для SELECT без отдельного grant. Самая соблазнительная ловушка — B: так рассуждают по аналогии с разовыми grant на объект, но в UC наследование покрывает и будущие объекты.\nЦель гайда: Demonstrate understanding of the Unity Catalog permission inheritance model as a mechanism for managing access control across catalogs, schemas, and objects.",
+  "topic_en": "Section 7 · Data Governance (inheritance)",
+  "question_en": "Group analysts has USE CATALOG on main and USE SCHEMA on main.sales. An admin ran GRANT SELECT ON SCHEMA main.sales TO analysts. Tomorrow a new table main.sales.returns will be created in the schema. Will the analysts be able to read it?",
+  "options_en": [
+    "Yes: a privilege on the schema applies to current and future objects within it",
+    "No: a schema-level grant only covers tables that existed at the time of the GRANT",
+    "No: SELECT cannot be granted at schema level, only on a table",
+    "Yes, but only if the new table's owner is the same admin who ran the GRANT"
+  ],
+  "explanation_en": "The Unity Catalog inheritance model: «You can grant these privileges at the schema level to apply them to current and future objects within the schema» (the same holds at catalog level). So the new table is readable with SELECT right away, without a separate grant. The most tempting trap is B: people reason by analogy with one-off object grants, but in UC inheritance also covers future objects.\nGuide objective: Demonstrate understanding of the Unity Catalog permission inheritance model as a mechanism for managing access control across catalogs, schemas, and objects.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference"
+  ]
+}

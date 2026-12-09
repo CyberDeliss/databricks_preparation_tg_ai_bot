@@ -1,0 +1,26 @@
+{
+  "id": "068-jobs-api-update-vs-reset",
+  "topic": "Раздел 1 · Developing Code (Lakeflow Jobs API)",
+  "question": "У production job 12 задач. CI-скрипт должен через Jobs API поменять только расписание (schedule), не пересылая определения задач. Какой вызов выбрать?",
+  "options": [
+    "jobs/reset с телом, содержащим только new_settings.schedule — остальные настройки сохранятся",
+    "jobs/update с new_settings, содержащим только schedule — остальные настройки job не затрагиваются",
+    "jobs/create с тем же именем job — новая версия заменит старую",
+    "jobs/run-now с параметром schedule — расписание сохранится в настройках job"
+  ],
+  "correct": "B",
+  "explanation": "Update: «Add, update, or remove specific settings of an existing job» — меняются только переданные поля верхнего уровня. Самая соблазнительная ловушка — A: reset не делает частичных изменений, доки прямо разводят эндпоинты: «Use the Reset endpoint to overwrite all job settings». Reset с одним schedule перезапишет все настройки, и задачи пропадут. create создаёт отдельный job, а run-now только запускает run.\nЦель гайда: Create and automate ETL workloads using Lakeflow Jobs via the UI, API, and CLI.",
+  "topic_en": "Section 1 · Developing Code (Lakeflow Jobs API)",
+  "question_en": "A production job has 12 tasks. A CI script must change only its schedule via the Jobs API, without resending the task definitions. Which call do you choose?",
+  "options_en": [
+    "jobs/reset with a body containing only new_settings.schedule — the other settings are preserved",
+    "jobs/update with new_settings containing only schedule — the other job settings are left untouched",
+    "jobs/create with the same job name — the new version replaces the old one",
+    "jobs/run-now with a schedule parameter — the schedule is saved into the job settings"
+  ],
+  "explanation_en": "Update: «Add, update, or remove specific settings of an existing job» — only the top-level fields you pass are changed. The most tempting trap is A: reset does not do partial changes; the docs separate the endpoints: «Use the Reset endpoint to overwrite all job settings». A reset with only schedule overwrites all settings and the tasks are lost. create makes a separate job, and run-now only triggers a run.\nGuide objective: Create and automate ETL workloads using Lakeflow Jobs via the UI, API, and CLI.",
+  "sources": [
+    "https://docs.databricks.com/api/jobs/v2/update-job.md",
+    "https://docs.databricks.com/api/workspace/jobs/reset"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "072-spark-cache-vs-disk-cache",
+  "topic": "Раздел 5 · Cost & Performance (caching)",
+  "question": "На classic-кластере ноутбук строит промежуточный DataFrame enriched (несколько join и агрегат) и использует его в пяти последующих шагах. Disk cache включён. Как избежать повторного вычисления enriched?",
+  "options": [
+    "Ничего не делать — disk cache автоматически сохранит результат любого DataFrame",
+    "Включить spark.databricks.io.cache.enabled ещё раз на уровне ноутбука — это закеширует join",
+    "Запустить OPTIMIZE на исходных таблицах — результат join попадёт в disk cache",
+    "Явно вызвать enriched.cache() (Spark cache): disk cache хранит только копии Parquet-файлов, а не результаты DataFrame"
+  ],
+  "correct": "D",
+  "explanation": "Сравнение в доках: disk cache применяется к «Any Parquet table stored on S3, ABFS, and other file systems» и срабатывает автоматически при первом чтении. Spark cache применяется к «Any DataFrame or RDD», но запускается «Manually, requires code changes». Значит, результат join+агрегата кеширует только Spark cache. Вариант A соблазнителен, потому что disk cache автоматический, но он ускоряет лишь повторное чтение файлов, а не повторное вычисление.\nЦель гайда: Understand how caching (Delta cache) improves query performance for repeated reads of the same data.",
+  "topic_en": "Section 5 · Cost & Performance (caching)",
+  "question_en": "On a classic cluster, a notebook builds an intermediate DataFrame enriched (several joins and an aggregate) and uses it in five later steps. Disk cache is enabled. How do you avoid recomputing enriched?",
+  "options_en": [
+    "Do nothing — the disk cache automatically stores the result of any DataFrame",
+    "Enable spark.databricks.io.cache.enabled again at the notebook level — this caches the join",
+    "Run OPTIMIZE on the source tables — the join result will land in the disk cache",
+    "Explicitly call enriched.cache() (Spark cache): the disk cache only holds copies of Parquet files, not DataFrame results"
+  ],
+  "explanation_en": "The docs comparison: the disk cache applies to «Any Parquet table stored on S3, ABFS, and other file systems» and kicks in automatically on first read. The Spark cache applies to «Any DataFrame or RDD» but is triggered «Manually, requires code changes». So only the Spark cache stores a join+aggregate result. Option A is tempting because the disk cache is automatic, but it only speeds up re-reading files, not recomputation.\nGuide objective: Understand how caching (Delta cache) improves query performance for repeated reads of the same data.",
+  "sources": [
+    "https://docs.databricks.com/optimizations/disk-cache"
+  ]
+}
