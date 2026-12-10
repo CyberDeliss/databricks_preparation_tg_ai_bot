@@ -1,0 +1,25 @@
+{
+  "id": "080-bundle-include-split-config",
+  "topic": "Раздел 1 · Developing Code (Bundles structure)",
+  "question": "databricks.yml в bundle разросся до десятков jobs и pipelines. Команда хочет модульную структуру: определение каждого ресурса в отдельном YAML-файле в папке resources/, а databricks.yml остаётся корневым файлом bundle. Как это сделать штатно?",
+  "options": [
+    "Сделать в resources/ по отдельному bundle со своим databricks.yml на каждый ресурс — CLI объединит их при deploy",
+    "Объявить пути к файлам через переменные ${var.*} в секции variables",
+    "Положить файлы в resources/ — без какой-либо настройки CLI сам подхватывает все .yml из любых подпапок",
+    "В databricks.yml в top-level mapping include перечислить пути или глобы файлов (например, resources/*.yml)"
+  ],
+  "correct": "D",
+  "explanation": "Доки: databricks.yml «can reference other configuration files, such as resource configuration files, in the include mapping». Для модульности рекомендуют: «split your bundle configuration into separate files»; в примере include: - '*.yml', а job и targets лежат в отдельных файлах. Ловушка C: файлы подключаются именно через include — доки описывают его как механизм разбиения конфигурации. A неверен: корневой файл у bundle один — databricks.yml, а дополнительные файлы подключаются через include. Переменные (B) подставляют значения, а не подключают файлы.\nЦель гайда: Implement scalable Python project structures for Declarative Automation Bundles (formerly Databricks Asset Bundles / DABs) to support modular development and CI/CD integration.",
+  "topic_en": "Section 1 · Developing Code (Bundles structure)",
+  "question_en": "A bundle's databricks.yml has grown to dozens of jobs and pipelines. The team wants a modular layout: each resource defined in its own YAML file under resources/, with databricks.yml remaining the bundle's root file. What's the standard way?",
+  "options_en": [
+    "Create a separate bundle with its own databricks.yml for each resource under resources/ — the CLI merges them on deploy",
+    "Declare the file paths through ${var.*} variables in the variables section",
+    "Just put the files into resources/ — with no configuration the CLI picks up every .yml in any subfolder",
+    "In databricks.yml, list the file paths or globs in the top-level include mapping (e.g., resources/*.yml)"
+  ],
+  "explanation_en": "Docs: databricks.yml «can reference other configuration files, such as resource configuration files, in the include mapping». For modularity they recommend: «split your bundle configuration into separate files»; the example uses include: - '*.yml', with the job and targets in separate files. Trap C: files are brought in through include — the docs describe it as the mechanism for splitting configuration. A is wrong: a bundle has one root file, databricks.yml, and extra files come in through include. Variables (B) substitute values, they don't include files.\nGuide objective: Implement scalable Python project structures for Declarative Automation Bundles (formerly Databricks Asset Bundles / DABs) to support modular development and CI/CD integration.",
+  "sources": [
+    "https://docs.databricks.com/gcp/en/dev-tools/bundles/settings"
+  ]
+}

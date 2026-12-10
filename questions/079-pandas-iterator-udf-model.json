@@ -1,0 +1,25 @@
+{
+  "id": "079-pandas-iterator-udf-model",
+  "topic": "Раздел 1 · Developing Code (pandas UDF)",
+  "question": "Нужно применить ML-модель к колонке features большого DataFrame через pandas UDF. Загрузка файла модели долгая, поэтому её нужно выполнять один раз, а затем обрабатывать все входные батчи. Какой вариант правильный?",
+  "options": [
+    "Iterator of Series to Iterator of Series (Iterator[pd.Series] -> Iterator[pd.Series]): загрузить модель до цикла и yield-ить предсказание для каждого батча",
+    "Series to scalar (pd.Series -> float): модель загружается один раз на группу",
+    "Iterator of Series to Iterator of Series, но yield-ить только строки с предсказанием выше порога, чтобы сразу отфильтровать данные",
+    "Iterator-вариант, но с type hint pd.Series -> pd.Series и загрузкой модели в теле функции"
+  ],
+  "correct": "A",
+  "explanation": "Доки: iterator-вариант «is useful when the UDF execution requires initializing some state», например загрузка файла модели для инференса по каждому батчу. Type hint — Iterator[pandas.Series] -> Iterator[pandas.Series]. Ловушка C: «The length of the entire output in the iterator should be the same as the length of the entire input», поэтому фильтровать строки внутри такого UDF нельзя. B неверен: Series to scalar — это агрегация, «similar to Spark aggregate functions», а не построчный инференс.D неверен: для iterator-варианта нужен type hint Iterator[pandas.Series] -> Iterator[pandas.Series].\nЦель гайда: Develop User-Defined Functions (UDFs) using Pandas, Python, and SQL, including Unity Catalog functions for the given constraints.",
+  "topic_en": "Section 1 · Developing Code (pandas UDF)",
+  "question_en": "You need to apply an ML model to the features column of a large DataFrame with a pandas UDF. Loading the model file is slow, so it should happen once and then all input batches are processed. Which option is correct?",
+  "options_en": [
+    "Iterator of Series to Iterator of Series (Iterator[pd.Series] -> Iterator[pd.Series]): load the model before the loop and yield a prediction for every batch",
+    "Series to scalar (pd.Series -> float): the model is loaded once per group",
+    "Iterator of Series to Iterator of Series, but yield only rows whose prediction exceeds a threshold, to filter the data right away",
+    "The iterator variant, but with the type hint pd.Series -> pd.Series and the model loaded in the function body"
+  ],
+  "explanation_en": "Docs: the iterator variant «is useful when the UDF execution requires initializing some state», e.g., loading a model file to run inference on every batch. The type hint is Iterator[pandas.Series] -> Iterator[pandas.Series]. Trap C: «The length of the entire output in the iterator should be the same as the length of the entire input», so you can't filter rows inside such a UDF. B is wrong: Series to scalar is an aggregation, «similar to Spark aggregate functions», not row-wise inference.D is wrong: the iterator variant needs the type hint Iterator[pandas.Series] -> Iterator[pandas.Series].\nGuide objective: Develop User-Defined Functions (UDFs) using Pandas, Python, and SQL, including Unity Catalog functions for the given constraints.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/udf/pandas"
+  ]
+}

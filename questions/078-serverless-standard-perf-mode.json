@@ -1,0 +1,25 @@
+{
+  "id": "078-serverless-standard-perf-mode",
+  "topic": "Раздел 1 · Developing Code (serverless compute)",
+  "question": "Ночной serverless-джоб (notebook tasks) идёт по расписанию; SLA — данные готовы к 7:00, задержка старта в несколько минут не важна. Цель — снизить расход DBU без смены SKU. Что сделать?",
+  "options": [
+    "Ничего: performance-optimized по умолчанию самый дешёвый, потому что compute уже прогрет",
+    "Задать performance_target = STANDARD только для одной тяжёлой задачи, оставив остальные задачи этого job в performance-optimized",
+    "Выключить Performance optimized в Job details (в API — performance_target = STANDARD): старт обычно 4–6 минут, но DBU расходуется меньше",
+    "Переключить compute на standard access mode — это и есть экономичный режим serverless"
+  ],
+  "correct": "C",
+  "explanation": "Standard mode «Consumes fewer DBUs for the same workload», по той же цене за DBU и на том же SKU; старт — «Typically 4 to 6 minutes». Performance-optimized — режим по умолчанию и тратит больше DBU за быстрый старт (A неверен). В UI выключают Performance optimized, в API — performance_target = STANDARD. Ловушка B: «The mode applies to the whole job» — задачи с разными требованиями разносят по разным job. D путает понятия: standard mode — настройка serverless, а не access mode classic compute.\nЦель гайда: Choose appropriate compute and configuration for environments and dependencies — including serverless compute (serverless environments, dependency management, performance mode), high-memory notebook tasks, and auto-optimization settings (e.g., disallowing retries).",
+  "topic_en": "Section 1 · Developing Code (serverless compute)",
+  "question_en": "A nightly serverless job (notebook tasks) runs on a schedule; the SLA is data ready by 7:00, and a few minutes of startup delay don't matter. The goal is to cut DBU consumption without changing SKU. What do you do?",
+  "options_en": [
+    "Nothing: performance-optimized is the default and the cheapest, because the compute is already warm",
+    "Set performance_target = STANDARD for just one heavy task, keeping the job's other tasks performance-optimized",
+    "Turn off Performance optimized in Job details (API: performance_target = STANDARD): startup is typically 4–6 minutes, but fewer DBUs are consumed",
+    "Switch the compute to standard access mode — that is the economical serverless mode"
+  ],
+  "explanation_en": "Standard mode «Consumes fewer DBUs for the same workload», at the same price per DBU and on the same SKU; startup is «Typically 4 to 6 minutes». Performance-optimized is the default and spends more DBUs for fast starts (A is wrong). In the UI you turn off Performance optimized; in the API you set performance_target = STANDARD. Trap B: «The mode applies to the whole job» — tasks with different needs go into separate jobs. D confuses terms: standard mode is a serverless setting, not the classic-compute access mode.\nGuide objective: Choose appropriate compute and configuration for environments and dependencies — including serverless compute (serverless environments, dependency management, performance mode), high-memory notebook tasks, and auto-optimization settings (e.g., disallowing retries).",
+  "sources": [
+    "https://docs.databricks.com/aws/en/compute/serverless/performance-modes"
+  ]
+}

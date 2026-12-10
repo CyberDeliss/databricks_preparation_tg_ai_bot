@@ -1,0 +1,25 @@
+{
+  "id": "086-task-timeline-result-state-end",
+  "topic": "Раздел 8 · Debugging & Deploying (system tables)",
+  "question": "Вы ищете упавшие задачи за неделю в system.lakeflow.job_task_run_timeline. Задача шла около трёх часов и упала, но по ней в таблице несколько строк, и у большинства result_state = NULL. Как это понимать и как отфильтровать?",
+  "options": [
+    "NULL значит, что задача ещё выполняется; упавшие запуски нужно искать в system.lakeflow.jobs",
+    "Каждая строка — отдельная попытка (retry), а NULL означает, что попытку отменили",
+    "Долгие запуски режутся на почасовые срезы; result_state и termination_code заполнены только в строке, представляющей конец запуска, — фильтровать result_state IS NOT NULL (например, FAILED или ERROR)",
+    "Таблица хранит только 30 дней, поэтому NULL означает обрезанную историю"
+  ],
+  "correct": "C",
+  "explanation": "Доки: «Runs that last longer than 1 hour are recorded over multiple rows», а result_state «is populated only in the row that represents the end of the run» (то же для termination_code). FAILED и ERROR означают «The run completed with an error». Ловушка A: NULL в промежуточных срезах — не признак незавершённого запуска; итог есть в последней строке. system.lakeflow.jobs — SCD2-справочник джобов, а не история запусков. D неверен: бесплатное хранение — 395 дней.\nЦель гайда: Identify pertinent diagnostic information using Spark UI, cluster logs, system tables, and query profiles to troubleshoot errors.",
+  "topic_en": "Section 8 · Debugging & Deploying (system tables)",
+  "question_en": "You look for failed tasks over the past week in system.lakeflow.job_task_run_timeline. A task ran for about three hours and failed, yet it has several rows and most of them have result_state = NULL. How do you interpret and filter this?",
+  "options_en": [
+    "NULL means the task is still running; failed runs must be looked up in system.lakeflow.jobs",
+    "Each row is a separate attempt (retry), and NULL means the attempt was cancelled",
+    "Long runs are split into hourly slices; result_state and termination_code are populated only in the row that represents the end of the run — filter result_state IS NOT NULL (e.g., FAILED or ERROR)",
+    "The table keeps only 30 days, so NULL means truncated history"
+  ],
+  "explanation_en": "Docs: «Runs that last longer than 1 hour are recorded over multiple rows», and result_state «is populated only in the row that represents the end of the run» (likewise termination_code). FAILED and ERROR mean «The run completed with an error». Trap A: NULL in intermediate slices doesn't mean the run is unfinished; the outcome is in the last row. system.lakeflow.jobs is an SCD2 list of jobs, not run history. D is wrong: free retention is 395 days.\nGuide objective: Identify pertinent diagnostic information using Spark UI, cluster logs, system tables, and query profiles to troubleshoot errors.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/admin/system-tables/jobs"
+  ]
+}

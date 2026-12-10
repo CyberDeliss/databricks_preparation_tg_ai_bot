@@ -1,0 +1,25 @@
+{
+  "id": "087-bundle-prod-no-cluster-override",
+  "topic": "Раздел 8 · Debugging & Deploying (Bundles)",
+  "question": "Target prod в bundle объявлен с mode: production. Чтобы быстро проверить фикс, инженер выполняет databricks bundle deploy -t prod --cluster-id <id своего all-purpose кластера>. Что верно?",
+  "options": [
+    "Production mode не позволяет переопределять cluster definitions из конфигурации (через --cluster-id или cluster_id); это разрешено в development mode",
+    "Деплой пройдёт: --cluster-id работает в любом mode и подменяет job clusters во всех задачах",
+    "Деплой пройдёт, но production mode поставит расписания и триггеры на паузу",
+    "Флаг --cluster-id будет молча проигнорирован, и деплой пройдёт с кластерами из конфигурации"
+  ],
+  "correct": "A",
+  "explanation": "Доки: production mode «does not allow overriding any existing cluster definitions» из конфигурации bundle — ни через --cluster-id, ни через mapping cluster_id. Development mode, наоборот, «Enables the use of --cluster-id» при bundle deploy. Ловушка C: пауза расписаний и триггеров — поведение development mode («Pauses all schedules and triggers»), а не production. Для production доки также рекомендуют service principals.\nЦель гайда: Deploy Databricks resources using Declarative Automation Bundles (formerly Databricks Asset Bundles).",
+  "topic_en": "Section 8 · Debugging & Deploying (Bundles)",
+  "question_en": "The bundle's prod target is declared with mode: production. To quickly test a fix, an engineer runs databricks bundle deploy -t prod --cluster-id <id of his all-purpose cluster>. What is true?",
+  "options_en": [
+    "Production mode doesn't allow overriding cluster definitions from the configuration (via --cluster-id or cluster_id); that's allowed in development mode",
+    "The deploy succeeds: --cluster-id works in any mode and replaces job clusters in all tasks",
+    "The deploy succeeds, but production mode pauses schedules and triggers",
+    "The --cluster-id flag is silently ignored, and the deploy uses the clusters from the configuration"
+  ],
+  "explanation_en": "Docs: production mode «does not allow overriding any existing cluster definitions» from the bundle configuration — neither through --cluster-id nor the cluster_id mapping. Development mode, by contrast, «Enables the use of --cluster-id» on bundle deploy. Trap C: pausing schedules and triggers is development-mode behavior («Pauses all schedules and triggers»), not production. For production the docs also recommend service principals.\nGuide objective: Deploy Databricks resources using Declarative Automation Bundles (formerly Databricks Asset Bundles).",
+  "sources": [
+    "https://docs.databricks.com/gcp/en/dev-tools/bundles/deployment-modes"
+  ]
+}

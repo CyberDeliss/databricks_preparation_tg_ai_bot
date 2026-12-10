@@ -1,0 +1,25 @@
+{
+  "id": "081-postgres-publication-slot-per-db",
+  "topic": "Раздел 2 · Data Ingestion & Acquisition (Lakeflow Connect)",
+  "question": "Через Lakeflow Connect нужно реплицировать таблицы из двух баз (sales и billing) одного сервера PostgreSQL 15. Сейчас wal_level = replica. Какая подготовка источника верна?",
+  "options": [
+    "Оставить wal_level = replica; одной publication на сервер и одного replication slot достаточно для обеих баз",
+    "wal_level = logical с перезапуском PostgreSQL; в каждой базе своя publication, затем по одному logical replication slot на базу с плагином pgoutput",
+    "wal_level = logical; сначала создать replication slot с плагином wal2json, а publication — потом",
+    "Выполнить sys.sp_cdc_enable_db в каждой базе и включить CDC для таблиц"
+  ],
+  "correct": "B",
+  "explanation": "Доки: если значение не logical, «set wal_level = logical» и перезапустить PostgreSQL. Publication нужна «in each PostgreSQL database that you want to replicate», и «Each PostgreSQL database being replicated requires one logical replication slot». Ловушка C: «Publications must be created before creating replication slots», и «Databricks supports only the pgoutput plugin». D — механизм SQL Server, не PostgreSQL.\nЦель гайда: Configure CDC ingestion pipelines from relational database sources, including SQL Server, MySQL, and PostgreSQL, using Lakeflow Connect.",
+  "topic_en": "Section 2 · Data Ingestion & Acquisition (Lakeflow Connect)",
+  "question_en": "With Lakeflow Connect you need to replicate tables from two databases (sales and billing) on one PostgreSQL 15 server. Currently wal_level = replica. Which source preparation is correct?",
+  "options_en": [
+    "Keep wal_level = replica; one publication per server and one replication slot are enough for both databases",
+    "wal_level = logical with a PostgreSQL restart; a separate publication in each database, then one logical replication slot per database using the pgoutput plugin",
+    "wal_level = logical; create the replication slot with the wal2json plugin first, then the publication",
+    "Run sys.sp_cdc_enable_db in each database and enable CDC on the tables"
+  ],
+  "explanation_en": "Docs: if the value is not logical, «set wal_level = logical» and restart PostgreSQL. A publication is needed «in each PostgreSQL database that you want to replicate», and «Each PostgreSQL database being replicated requires one logical replication slot». Trap C: «Publications must be created before creating replication slots», and «Databricks supports only the pgoutput plugin». D is the SQL Server mechanism, not PostgreSQL.\nGuide objective: Configure CDC ingestion pipelines from relational database sources, including SQL Server, MySQL, and PostgreSQL, using Lakeflow Connect.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/postgresql-source-setup"
+  ]
+}

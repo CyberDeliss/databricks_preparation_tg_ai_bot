@@ -1,0 +1,25 @@
+{
+  "id": "085-abac-policy-create-privileges",
+  "topic": "Раздел 6 · Security & Compliance (ABAC)",
+  "question": "Data steward должен создать ABAC row filter policy, привязанную к схеме prod.sales; UDF prod.security.region_filter уже существует. Steward не владелец схемы. Какие права ему нужны?",
+  "options": [
+    "SELECT и MODIFY на все таблицы схемы prod.sales",
+    "MANAGE на схему prod.sales (или владение ей) и EXECUTE на UDF region_filter",
+    "APPLY TAG на схеме — policy может создать любой, кто ставит governed tags",
+    "Только metastore admin может создавать row filter policies на любом уровне"
+  ],
+  "correct": "B",
+  "explanation": "Доки: нужен «MANAGE on the securable object where the policy is attached» (catalog, schema или table) либо владение им, плюс EXECUTE на UDF с логикой фильтра. Ловушка D: metastore admin нужен только для policy, привязанной к самому metastore; на уровне catalog, schema и table хватает MANAGE. Права на данные (A) и APPLY TAG (C) не дают права создавать policies. Для создания policy нужен «Databricks Runtime 16.4 or above, or serverless compute».\nЦель гайда: Apply attribute-based access control (ABAC) policies with governed tags to enforce row filters and column masks at scale.",
+  "topic_en": "Section 6 · Security & Compliance (ABAC)",
+  "question_en": "A data steward must create an ABAC row filter policy attached to the schema prod.sales; the UDF prod.security.region_filter already exists. The steward doesn't own the schema. Which privileges are needed?",
+  "options_en": [
+    "SELECT and MODIFY on every table in prod.sales",
+    "MANAGE on the schema prod.sales (or ownership of it) and EXECUTE on the region_filter UDF",
+    "APPLY TAG on the schema — anyone who can set governed tags can create a policy",
+    "Only a metastore admin can create row filter policies at any level"
+  ],
+  "explanation_en": "Docs: you need «MANAGE on the securable object where the policy is attached» (catalog, schema or table) or ownership of it, plus EXECUTE on the UDF with the filter logic. Trap D: a metastore admin is needed only for a policy attached to the metastore itself; at catalog, schema and table level MANAGE is enough. Data privileges (A) and APPLY TAG (C) don't grant the right to create policies. Creating a policy requires «Databricks Runtime 16.4 or above, or serverless compute».\nGuide objective: Apply attribute-based access control (ABAC) policies with governed tags to enforce row filters and column masks at scale.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/policies"
+  ]
+}

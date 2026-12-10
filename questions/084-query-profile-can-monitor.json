@@ -1,0 +1,26 @@
+{
+  "id": "084-query-profile-can-monitor",
+  "topic": "Раздел 5 · Cost & Performance (query profile)",
+  "question": "Вы запустили медленный запрос на SQL warehouse. Коллега хочет сам открыть его query profile (Top operators, процент отсечённых при сканировании данных), чтобы найти узкое место. Что из перечисленного даст ему такой доступ?",
+  "options": [
+    "CAN USE на этом SQL warehouse",
+    "Роль workspace admin — чужие query profile видят только админы",
+    "SELECT на все таблицы, которые читает запрос",
+    "CAN MONITOR на SQL warehouse, выполнившем запрос (владелец запроса тоже может открыть профиль)"
+  ],
+  "correct": "D",
+  "explanation": "Доки: чтобы открыть query profile, нужно быть владельцем запроса либо иметь «at least CAN MONITOR permission on the SQL warehouse». Ловушка A: CAN USE позволяет запускать запросы, но по таблице ACL для SQL warehouse не даёт права View warehouse queries. В профиле Top operators «shows the most expensive operators», а иконки фильтра показывают «the percent of data pruned during scanning». Админ-роль (B) и SELECT на таблицы (C) не являются условием доступа к профилю.\nЦель гайда: Use the query profile to identify performance bottlenecks, such as data-skipping inefficiencies, join strategies, and shuffle operations.",
+  "topic_en": "Section 5 · Cost & Performance (query profile)",
+  "question_en": "You ran a slow query on a SQL warehouse. A colleague wants to open its query profile himself (Top operators, percent of data pruned during scanning) to find the bottleneck. Which of these gives him that access?",
+  "options_en": [
+    "CAN USE on that SQL warehouse",
+    "The workspace admin role — only admins can see other users' query profiles",
+    "SELECT on every table the query reads",
+    "CAN MONITOR on the SQL warehouse that ran the query (the query owner can also open the profile)"
+  ],
+  "explanation_en": "Docs: to view a query profile you must own the query or have «at least CAN MONITOR permission on the SQL warehouse». Trap A: CAN USE lets you run queries, but per the SQL warehouse ACL table it doesn't grant View warehouse queries. In the profile, Top operators «shows the most expensive operators», and filter icons show «the percent of data pruned during scanning». An admin role (B) and SELECT on tables (C) aren't the access requirement.\nGuide objective: Use the query profile to identify performance bottlenecks, such as data-skipping inefficiencies, join strategies, and shuffle operations.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/sql/user/queries/query-profile",
+    "https://docs.databricks.com/security/auth/access-control/"
+  ]
+}

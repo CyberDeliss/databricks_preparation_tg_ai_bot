@@ -1,0 +1,25 @@
+{
+  "id": "083-window-rows-vs-range-ties",
+  "topic": "Раздел 3 · Data Manipulation (window functions)",
+  "question": "Нужен нарастающий итог SUM(amount) OVER (ORDER BY sale_date ...). В одну дату бывает несколько продаж, и каждая строка должна получить свой итог (строки считаются по одной). Какую рамку окна указать?",
+  "options": [
+    "ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW",
+    "RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW",
+    "RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW, убрав ORDER BY из окна",
+    "ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING"
+  ],
+  "correct": "A",
+  "explanation": "В ROWS mode строки считаются по отдельности: в примере доков с ROWS две строки с одинаковым значением получают «different running totals because each row is counted individually». Ловушка B: «RANGE groups rows with equal ORDER BY values together», и продажи одной даты получат одинаковый итог. C неверен: для RANGE без ORDER BY Databricks выдаёт ошибку. D считает сумму от текущей строки до конца, то есть обратный итог.\nЦель гайда: Apply advanced data transformations, including window functions, joins, and aggregations, using Spark SQL and PySpark to process large datasets.",
+  "topic_en": "Section 3 · Data Manipulation (window functions)",
+  "question_en": "You need a running total SUM(amount) OVER (ORDER BY sale_date ...). Several sales can share one date, and each row must get its own total (rows counted one by one). Which window frame do you specify?",
+  "options_en": [
+    "ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW",
+    "RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW",
+    "RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW, with ORDER BY removed from the window",
+    "ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING"
+  ],
+  "explanation_en": "In ROWS mode rows are counted separately: in the docs example with ROWS, two rows with the same value get «different running totals because each row is counted individually». Trap B: «RANGE groups rows with equal ORDER BY values together», so sales on the same date get the same total. C is wrong: RANGE without ORDER BY raises an error in Databricks. D sums from the current row to the end, i.e., a reverse total.\nGuide objective: Apply advanced data transformations, including window functions, joins, and aggregations, using Spark SQL and PySpark to process large datasets.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-window-functions-frame"
+  ]
+}
