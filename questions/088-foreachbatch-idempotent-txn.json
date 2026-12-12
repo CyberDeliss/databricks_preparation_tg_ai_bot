@@ -1,0 +1,25 @@
+{
+  "id": "088-foreachbatch-idempotent-txn",
+  "topic": "Раздел 1 · Developing Code (Structured Streaming)",
+  "question": "Стрим с checkpoint пишет каждый micro-batch через foreachBatch в две Delta-таблицы (silver и audit). После сбоя драйвера и перезапуска с тем же checkpoint в обеих таблицах появились дубли последнего batch. Как сделать запись идемпотентной?",
+  "options": [
+    "Ничего менять не нужно: checkpoint сам по себе гарантирует exactly-once для любых записей внутри foreachBatch",
+    "В обеих записях задать опции txnAppId и txnVersion, привязав txnVersion к batchId; при повторе batch Delta пропустит дубль",
+    "Перевести стрим в output mode complete, чтобы каждый batch перезаписывал таблицы целиком",
+    "Заменить триггер на availableNow, чтобы batch не повторялся после перезапуска"
+  ],
+  "correct": "B",
+  "explanation": "Доки: «foreachBatch() provides only at-least-once write guarantees». Для Delta-приёмников нужно использовать «the txnAppId and txnVersion write options, binding txnVersion to batchId»; тогда при повторе batch с тем же batchId «Delta Lake skips the duplicate write». Ловушка A: checkpoint сам по себе не делает записи внутри foreachBatch exactly-once — дедупликацию по batchId обеспечиваете вы. Также txnAppId нужно менять при старте нового checkpoint.\nЦель гайда: Apply Structured Streaming stateful-processing semantics, including watermarks, output modes, foreachBatch, and checkpoints for fault-tolerant exactly-once state recovery.",
+  "topic_en": "Section 1 · Developing Code (Structured Streaming)",
+  "question_en": "A stream with a checkpoint writes every micro-batch via foreachBatch into two Delta tables (silver and audit). After a driver failure and restart with the same checkpoint, both tables contain duplicates of the last batch. How do you make the writes idempotent?",
+  "options_en": [
+    "Nothing needs to change: the checkpoint by itself guarantees exactly-once for any writes inside foreachBatch",
+    "Set the txnAppId and txnVersion options on both writes, binding txnVersion to batchId; when a batch is replayed, Delta skips the duplicate",
+    "Switch the stream to complete output mode so every batch overwrites the tables entirely",
+    "Change the trigger to availableNow so the batch is not repeated after a restart"
+  ],
+  "explanation_en": "Docs: «foreachBatch() provides only at-least-once write guarantees». For Delta sinks you use «the txnAppId and txnVersion write options, binding txnVersion to batchId»; then, if a batch with the same batchId is replayed, «Delta Lake skips the duplicate write». Trap A: the checkpoint alone doesn't make writes inside foreachBatch exactly-once — deduplication by batchId is up to you. Also, change txnAppId whenever you start a new checkpoint.\nGuide objective: Apply Structured Streaming stateful-processing semantics, including watermarks, output modes, foreachBatch, and checkpoints for fault-tolerant exactly-once state recovery.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/structured-streaming/foreach"
+  ]
+}

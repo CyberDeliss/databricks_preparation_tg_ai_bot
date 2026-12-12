@@ -1,0 +1,26 @@
+{
+  "id": "091-try-parse-json-malformed",
+  "topic": "Раздел 3 · Data Manipulation (VARIANT)",
+  "question": "Столбец raw (STRING) содержит JSON из внешнего API, но часть строк повреждена. Нужно загрузить данные в столбец VARIANT так, чтобы запрос не падал, а повреждённые строки можно было найти по NULL. Какую функцию использовать?",
+  "options": [
+    "parse_json(raw) — для невалидной строки она возвращает NULL",
+    "to_json(raw) — она превращает строку в VARIANT",
+    "try_parse_json(raw) — возвращает VARIANT, а при ошибке разбора JSON — NULL",
+    "variant_get(raw, '$') — извлекает корень документа и пропускает ошибки"
+  ],
+  "correct": "C",
+  "explanation": "try_parse_json возвращает VARIANT «or NULL if not possible»: «If there is an error in parsing the JSON string, the result is NULL». Ловушка A: parse_json на невалидной строке падает — Databricks «raises MALFORMED_RECORD_IN_PARSING»; ради NULL доки отсылают к try_parse_json. to_json работает в обратную сторону, а variant_get извлекает значения из уже существующего VARIANT. Повреждённые строки: raw IS NOT NULL AND результат IS NULL.\nЦель гайда: Develop a model and query semi-structured data using the VARIANT data type and related functions (e.g., parse_json, variant_get).",
+  "topic_en": "Section 3 · Data Manipulation (VARIANT)",
+  "question_en": "Column raw (STRING) holds JSON from an external API, but some rows are malformed. You need to load the data into a VARIANT column so that the query doesn't fail and malformed rows can be found by NULL. Which function do you use?",
+  "options_en": [
+    "parse_json(raw) — it returns NULL for an invalid string",
+    "to_json(raw) — it turns the string into a VARIANT",
+    "try_parse_json(raw) — returns a VARIANT, and NULL if the JSON fails to parse",
+    "variant_get(raw, '$') — extracts the document root and skips errors"
+  ],
+  "explanation_en": "try_parse_json returns a VARIANT «or NULL if not possible»: «If there is an error in parsing the JSON string, the result is NULL». Trap A: parse_json fails on an invalid string — Databricks «raises MALFORMED_RECORD_IN_PARSING»; for NULL the docs point to try_parse_json. to_json goes the other way, and variant_get extracts values from an existing VARIANT. Malformed rows: raw IS NOT NULL AND the result IS NULL.\nGuide objective: Develop a model and query semi-structured data using the VARIANT data type and related functions (e.g., parse_json, variant_get).",
+  "sources": [
+    "https://docs.databricks.com/aws/en/sql/language-manual/functions/try_parse_json",
+    "https://docs.databricks.com/aws/en/sql/language-manual/functions/parse_json"
+  ]
+}

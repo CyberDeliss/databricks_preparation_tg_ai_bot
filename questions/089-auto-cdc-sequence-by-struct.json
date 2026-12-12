@@ -1,0 +1,25 @@
+{
+  "id": "089-auto-cdc-sequence-by-struct",
+  "topic": "Раздел 1 · Developing Code (AUTO CDC)",
+  "question": "CDC-события по клиентам приходят в pipeline не по порядку. У каждого события есть event_ts, но у нескольких событий одного клиента event_ts совпадает; порядок среди них задаёт столбец lsn. Как настроить CREATE FLOW ... AUTO CDC, чтобы применялась последняя версия?",
+  "options": [
+    "KEYS (customer_id, event_ts, lsn) — тогда каждое событие станет отдельной строкой и конфликтов не будет",
+    "Добавить ORDER BY event_ts, lsn в запрос-источник; SEQUENCE BY не нужен",
+    "Задать watermark на event_ts в источнике, а SEQUENCE BY не указывать",
+    "KEYS (customer_id) и SEQUENCE BY STRUCT(event_ts, lsn): сортировка по event_ts, при равенстве — по lsn"
+  ],
+  "correct": "D",
+  "explanation": "SEQUENCE BY задаёт «the logical order of CDC events», и pipeline использует его, чтобы «handle change events that arrive out of order». Если нужно несколько столбцов, «use a STRUCT expression»: сначала первое поле, при равенстве — второе; столбцы должны быть сортируемых типов. Ловушка A: KEYS — это столбцы, которые «uniquely identify a row in the source data»; event_ts и lsn в ключе превратят каждое событие в отдельную строку цели вместо обновления клиента.\nЦель гайда: Implement CDC pipelines using AUTO CDC APIs (formerly APPLY CHANGES) in Lakeflow Declarative Pipelines, including SCD Type 1 and Type 2 via stored_as_scd_type.",
+  "topic_en": "Section 1 · Developing Code (AUTO CDC)",
+  "question_en": "Customer CDC events arrive in the pipeline out of order. Every event has event_ts, but several events for the same customer can share the same event_ts; their order is given by the lsn column. How do you configure CREATE FLOW ... AUTO CDC so the latest version is applied?",
+  "options_en": [
+    "KEYS (customer_id, event_ts, lsn) — then every event becomes a separate row and there are no conflicts",
+    "Add ORDER BY event_ts, lsn to the source query; SEQUENCE BY isn't needed",
+    "Define a watermark on event_ts in the source and omit SEQUENCE BY",
+    "KEYS (customer_id) and SEQUENCE BY STRUCT(event_ts, lsn): ordering by event_ts, with ties broken by lsn"
+  ],
+  "explanation_en": "SEQUENCE BY specifies «the logical order of CDC events», and the pipeline uses it to «handle change events that arrive out of order». If several columns are needed, «use a STRUCT expression»: ordered by the first field, then the second on ties; the columns must be sortable types. Trap A: KEYS are the columns that «uniquely identify a row in the source data»; putting event_ts and lsn in the key would turn each event into a separate target row instead of updating the customer.\nGuide objective: Implement CDC pipelines using AUTO CDC APIs (formerly APPLY CHANGES) in Lakeflow Declarative Pipelines, including SCD Type 1 and Type 2 via stored_as_scd_type.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-streaming-table-auto-cdc"
+  ]
+}

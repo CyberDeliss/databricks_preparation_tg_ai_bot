@@ -1,0 +1,25 @@
+{
+  "id": "092-left-anti-join-no-orders",
+  "topic": "Раздел 3 · Data Manipulation (joins)",
+  "question": "Нужно найти клиентов из customers, у которых нет ни одного заказа в orders (связь по customer_id), и вернуть только столбцы customers. Какой запрос это делает?",
+  "options": [
+    "SELECT * FROM customers c LEFT SEMI JOIN orders o ON c.customer_id = o.customer_id",
+    "SELECT c.* FROM customers c LEFT OUTER JOIN orders o ON c.customer_id = o.customer_id",
+    "SELECT c.* FROM customers c INNER JOIN orders o ON c.customer_id = o.customer_id",
+    "SELECT * FROM customers c LEFT ANTI JOIN orders o ON c.customer_id = o.customer_id"
+  ],
+  "correct": "D",
+  "explanation": "LEFT ANTI «Returns the values from the left table reference that have no match» с правой таблицей, и в результат попадают только столбцы левой таблицы, поэтому SELECT * вернёт столбцы customers. Ловушка A: LEFT SEMI — противоположность, он «Returns values from the left side ... that has a match with the right», то есть клиентов с заказами. LEFT OUTER без фильтра вернёт всех клиентов, INNER — только тех, у кого есть заказы.\nЦель гайда: Apply advanced data transformations, including window functions, joins, and aggregations, using Spark SQL and PySpark to process large datasets.",
+  "topic_en": "Section 3 · Data Manipulation (joins)",
+  "question_en": "You need to find customers in customers that have no orders at all in orders (joined on customer_id) and return only the customers columns. Which query does this?",
+  "options_en": [
+    "SELECT * FROM customers c LEFT SEMI JOIN orders o ON c.customer_id = o.customer_id",
+    "SELECT c.* FROM customers c LEFT OUTER JOIN orders o ON c.customer_id = o.customer_id",
+    "SELECT c.* FROM customers c INNER JOIN orders o ON c.customer_id = o.customer_id",
+    "SELECT * FROM customers c LEFT ANTI JOIN orders o ON c.customer_id = o.customer_id"
+  ],
+  "explanation_en": "LEFT ANTI «Returns the values from the left table reference that have no match» in the right one, and only left-table columns are returned, so SELECT * yields the customers columns. Trap A: LEFT SEMI is the opposite — it «Returns values from the left side ... that has a match with the right», i.e., customers with orders. LEFT OUTER without a filter returns all customers, and INNER only those with orders.\nGuide objective: Apply advanced data transformations, including window functions, joins, and aggregations, using Spark SQL and PySpark to process large datasets.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-join"
+  ]
+}

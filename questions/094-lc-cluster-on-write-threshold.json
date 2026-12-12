@@ -1,0 +1,25 @@
+{
+  "id": "094-lc-cluster-on-write-threshold",
+  "topic": "Раздел 5 · Cost & Performance (liquid clustering)",
+  "question": "Managed-таблица Unity Catalog с CLUSTER BY (customer_id, event_date) получает INSERT INTO каждые 5 минут, порциями около 50 МБ. Через неделю data skipping по customer_id работает плохо. Что происходит и как это исправить с минимумом ручной работы?",
+  "options": [
+    "Liquid clustering несовместим с INSERT INTO; нужно перевести загрузку на MERGE",
+    "Нужно выполнять OPTIMIZE FULL после каждого INSERT, иначе новые данные никогда не кластеризуются",
+    "Clustering on write срабатывает только при пороге объёма транзакции (для 2 ключей в managed-таблице — 256 МБ); включить predictive optimization, которая сама запускает инкрементальный OPTIMIZE",
+    "Перейти на PARTITIONED BY (event_date) с ZORDER BY customer_id — liquid clustering не подходит для частых вставок"
+  ],
+  "correct": "C",
+  "explanation": "INSERT INTO кластеризуется при записи, но «Clustering on write only triggers when data in the transaction meets a size threshold»: для 2 столбцов — 256 МБ у UC managed (1 ГБ у прочих). «Predictive optimization automatically runs OPTIMIZE commands for enabled tables», а OPTIMIZE «only rewrites data as necessary». Ловушка B: OPTIMIZE FULL перекластеризует всё и не нужен после каждой вставки; обычный OPTIMIZE инкрементален. A неверен: INSERT INTO есть в списке операций с clustering on write.\nЦель гайда: Explain how Unity Catalog managed tables, Predictive Optimization, and Liquid Clustering reduce operational and maintenance overhead for a given workload.",
+  "topic_en": "Section 5 · Cost & Performance (liquid clustering)",
+  "question_en": "A Unity Catalog managed table with CLUSTER BY (customer_id, event_date) receives INSERT INTO every 5 minutes in batches of about 50 MB. A week later, data skipping on customer_id works poorly. What is happening and how do you fix it with minimal manual effort?",
+  "options_en": [
+    "Liquid clustering is incompatible with INSERT INTO; switch the load to MERGE",
+    "You must run OPTIMIZE FULL after every INSERT, otherwise new data is never clustered",
+    "Clustering on write only triggers above a transaction size threshold (256 MB for 2 keys on a managed table); enable predictive optimization, which runs incremental OPTIMIZE automatically",
+    "Switch to PARTITIONED BY (event_date) with ZORDER BY customer_id — liquid clustering doesn't suit frequent inserts"
+  ],
+  "explanation_en": "INSERT INTO clusters on write, but «Clustering on write only triggers when data in the transaction meets a size threshold»: for 2 columns it's 256 MB on UC managed tables (1 GB on others). «Predictive optimization automatically runs OPTIMIZE commands for enabled tables», and OPTIMIZE «only rewrites data as necessary». Trap B: OPTIMIZE FULL reclusters everything and isn't needed after each insert; plain OPTIMIZE is incremental. A is wrong: INSERT INTO is on the list of operations that cluster on write.\nGuide objective: Explain how Unity Catalog managed tables, Predictive Optimization, and Liquid Clustering reduce operational and maintenance overhead for a given workload.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/tables/clustering"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "093-node-timeline-no-serverless",
+  "topic": "Раздел 4 · Monitoring & Alerting (system tables)",
+  "question": "Инженер ищет недогруженную compute по system.compute.node_timeline (средний cpu_user_percent за неделю). В результатах есть all-purpose и job clusters, но нет ни SQL warehouses, ни serverless-запусков jobs. Почему?",
+  "options": [
+    "Таблицы compute не содержат записей для serverless compute и SQL warehouses — это документированное ограничение",
+    "node_timeline хранит данные с часовой гранулярностью, и короткие serverless-запуски усредняются до нуля",
+    "Метрики serverless и warehouses лежат в system.compute.clusters, который нужно присоединить по cluster_id",
+    "В node_timeline могут не попасть узлы, работавшие меньше 10 минут, — все serverless-запуски были короче"
+  ],
+  "correct": "A",
+  "explanation": "Доки о таблицах clusters и node_timeline: «They do not contain records for serverless compute or SQL warehouses». node_timeline собирает утилизацию узлов «at minute granularity», а clusters — SCD-таблица с историей конфигураций, без метрик CPU. Ловушка D: оговорка «Nodes that ran for less than 10 minutes might not appear» реальна, но она не объясняет полное отсутствие всех SQL warehouses и serverless.\nЦель гайда: Use Databricks system tables (billing, compute, access, lakeflow) for cost analysis, auditing, and workload monitoring.",
+  "topic_en": "Section 4 · Monitoring & Alerting (system tables)",
+  "question_en": "An engineer looks for under-utilized compute using system.compute.node_timeline (average cpu_user_percent over a week). The results include all-purpose and job clusters, but no SQL warehouses and no serverless job runs. Why?",
+  "options_en": [
+    "The compute tables don't contain records for serverless compute or SQL warehouses — a documented limitation",
+    "node_timeline stores data at hourly granularity, so short serverless runs average out to zero",
+    "Serverless and warehouse metrics live in system.compute.clusters, which must be joined on cluster_id",
+    "Nodes that ran under 10 minutes might not appear in node_timeline — all serverless runs were shorter"
+  ],
+  "explanation_en": "Docs on the clusters and node_timeline tables: «They do not contain records for serverless compute or SQL warehouses». node_timeline captures node utilization «at minute granularity», and clusters is an SCD table with configuration history, not CPU metrics. Trap D: the caveat «Nodes that ran for less than 10 minutes might not appear» is real, but it doesn't explain the complete absence of all SQL warehouses and serverless.\nGuide objective: Use Databricks system tables (billing, compute, access, lakeflow) for cost analysis, auditing, and workload monitoring.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/admin/system-tables/compute"
+  ]
+}

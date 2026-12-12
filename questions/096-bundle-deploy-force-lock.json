@@ -1,0 +1,25 @@
+{
+  "id": "096-bundle-deploy-force-lock",
+  "topic": "Раздел 8 · Debugging & Deploying (Bundles)",
+  "question": "CI-задачу с databricks bundle deploy -t prod отменили посреди деплоя. Следующий запуск падает с ошибкой захвата deployment lock, хотя других деплоев сейчас нет. Что делать?",
+  "options": [
+    "Выполнить databricks bundle destroy -t prod, а затем заново deploy — это сбросит lock без последствий",
+    "Переименовать bundle (bundle.name), чтобы деплой шёл в новый путь без lock",
+    "Добавить --auto-approve: он пропускает проверку lock",
+    "Повторить deploy с --force-lock: он предназначен для случая, когда прерванный деплой оставил устаревший lock"
+  ],
+  "correct": "D",
+  "explanation": "--force-lock — «Force acquisition of deployment lock». Lock защищает от конкурирующих деплоев, поэтому флаг используют, только если предыдущий деплой «crashed or was interrupted and left a stale lock file». Ловушка A: bundle destroy безвозвратно удаляет ранее развёрнутые jobs, pipelines и артефакты. Переименование bundle (B) разрывает связь с уже развёрнутыми ресурсами, а --auto-approve лишь пропускает подтверждения.\nЦель гайда: Deploy Databricks resources using Declarative Automation Bundles (formerly Databricks Asset Bundles).",
+  "topic_en": "Section 8 · Debugging & Deploying (Bundles)",
+  "question_en": "A CI job running databricks bundle deploy -t prod was cancelled mid-deploy. The next run fails with a deployment lock acquisition error, although no other deploy is running. What should you do?",
+  "options_en": [
+    "Run databricks bundle destroy -t prod and then deploy again — that resets the lock with no side effects",
+    "Rename the bundle (bundle.name) so the deploy goes to a new path without the lock",
+    "Add --auto-approve: it skips the lock check",
+    "Retry the deploy with --force-lock: it's meant for when an interrupted deploy left a stale lock"
+  ],
+  "explanation_en": "--force-lock means «Force acquisition of deployment lock». The lock protects against concurrent deploys, so use the flag only if the previous deploy «crashed or was interrupted and left a stale lock file». Trap A: bundle destroy permanently deletes previously deployed jobs, pipelines and artifacts. Renaming the bundle (B) breaks the link to already deployed resources, and --auto-approve only skips confirmations.\nGuide objective: Deploy Databricks resources using Declarative Automation Bundles (formerly Databricks Asset Bundles).",
+  "sources": [
+    "https://docs.databricks.com/aws/en/dev-tools/cli/bundle-commands"
+  ]
+}

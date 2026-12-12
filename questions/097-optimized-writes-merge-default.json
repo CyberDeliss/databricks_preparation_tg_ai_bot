@@ -1,0 +1,25 @@
+{
+  "id": "097-optimized-writes-merge-default",
+  "topic": "Раздел 9 · Data Modeling (file sizes)",
+  "question": "Большая Delta-таблица ежечасно обновляется через MERGE. Инженер предлагает явно включить свойство autoOptimize.optimizeWrite, чтобы MERGE писал файлы оптимального размера. Что верно?",
+  "options": [
+    "Для MERGE optimized writes уже включены по умолчанию; данные перемешиваются (shuffle) перед записью, что может увеличить задержку записи",
+    "Optimized writes запускаются после успешного коммита на том же кластере и уплотняют ещё не уплотнённые файлы",
+    "Optimized writes работают только через predictive optimization на serverless compute",
+    "Без явного свойства optimized writes к MERGE никогда не применяются"
+  ],
+  "correct": "A",
+  "explanation": "Доки: «Optimized writes improve file size as data is written», и они «enabled by default» для MERGE, а также UPDATE и DELETE с подзапросами. Цена — возможный рост задержки, «because data is shuffled before being written». Ловушка B описывает auto compaction: она «runs synchronously on the cluster that performs the write, after the write succeeds». Predictive optimization (C) — отдельный асинхронный механизм на serverless.\nЦель гайда: Design scalable Delta/Iceberg table layouts for large data assets by mapping partitioning to data grain, aligning clustering to relationship access patterns, and maintaining balanced file sizes through compaction.",
+  "topic_en": "Section 9 · Data Modeling (file sizes)",
+  "question_en": "A large Delta table is updated hourly via MERGE. An engineer proposes explicitly enabling the autoOptimize.optimizeWrite property so MERGE writes files of good size. What is true?",
+  "options_en": [
+    "For MERGE, optimized writes are already enabled by default; data is shuffled before writing, which can increase write latency",
+    "Optimized writes run after a successful commit on the same cluster and compact files not yet compacted",
+    "Optimized writes only work through predictive optimization on serverless compute",
+    "Without the explicit property, optimized writes never apply to MERGE"
+  ],
+  "explanation_en": "Docs: «Optimized writes improve file size as data is written», and they're «enabled by default» for MERGE, as well as UPDATE and DELETE with subqueries. The cost is possible extra latency «because data is shuffled before being written». Trap B describes auto compaction: it «runs synchronously on the cluster that performs the write, after the write succeeds». Predictive optimization (C) is a separate asynchronous mechanism on serverless.\nGuide objective: Design scalable Delta/Iceberg table layouts for large data assets by mapping partitioning to data grain, aligning clustering to relationship access patterns, and maintaining balanced file sizes through compaction.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/tables/tune-file-size"
+  ]
+}

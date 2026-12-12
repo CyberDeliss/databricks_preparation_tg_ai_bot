@@ -1,0 +1,25 @@
+{
+  "id": "090-autoloader-managed-file-events",
+  "topic": "Раздел 2 · Data Ingestion & Acquisition (Auto Loader)",
+  "question": "Из одного bucket читают несколько десятков стримов Auto Loader (разные префиксы). Directory listing стал медленным, а в классическом режиме file notifications каждый стрим создаёт свою подписку и очередь, и команда упирается в лимиты облака. Что выбрать?",
+  "options": [
+    "Auto Loader with file events: cloudFiles.useManagedFileEvents = true; один управляемый сервис file events на хранилище и одна очередь для всех стримов на bucket",
+    "Оставить классический режим (cloudFiles.useNotifications = true), но объединить все стримы в один с общим checkpoint",
+    "Перейти на directory listing и запускать стримы реже — раз в месяц",
+    "Включить cloudFiles.useNotifications = true в каждом стриме: это и есть режим с одной общей очередью"
+  ],
+  "correct": "A",
+  "explanation": "Доки: в режиме file events «a single managed file events service connects to customer cloud storage», и режим «requires only one queue for all Auto Loader streams on a bucket». Включается опцией cloudFiles.useManagedFileEvents = true. Ловушка D: в классическом режиме file notifications «each consumer requires its own event subscription and queue». Вариант C плох: стримы рекомендуется запускать «at least once every seven days», иначе потребуется полный listing.\nЦель гайда: Develop data ingestion pipelines to ingest a variety of data formats, including Delta Lake, Parquet, JSON, Iceberg, CSV, and Binary from diverse sources such as message buses (Kafka, Kinesis, Pub/Sub) and cloud storage.",
+  "topic_en": "Section 2 · Data Ingestion & Acquisition (Auto Loader)",
+  "question_en": "Several dozen Auto Loader streams read from one bucket (different prefixes). Directory listing has become slow, and in classic file notification mode each stream creates its own subscription and queue, so the team hits cloud limits. What should they choose?",
+  "options_en": [
+    "Auto Loader with file events: cloudFiles.useManagedFileEvents = true; a single managed file events service per storage and one queue for all streams on the bucket",
+    "Keep classic mode (cloudFiles.useNotifications = true) but merge all streams into one with a shared checkpoint",
+    "Switch to directory listing and run the streams less often — once a month",
+    "Set cloudFiles.useNotifications = true on every stream: that is the mode with one shared queue"
+  ],
+  "explanation_en": "Docs: in file events mode «a single managed file events service connects to customer cloud storage», and it «requires only one queue for all Auto Loader streams on a bucket». It's enabled with cloudFiles.useManagedFileEvents = true. Trap D: in classic file notifications mode «each consumer requires its own event subscription and queue». Option C is bad: streams should run «at least once every seven days», otherwise a full listing is needed.\nGuide objective: Develop data ingestion pipelines to ingest a variety of data formats, including Delta Lake, Parquet, JSON, Iceberg, CSV, and Binary from diverse sources such as message buses (Kafka, Kinesis, Pub/Sub) and cloud storage.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/file-events-explained"
+  ]
+}
