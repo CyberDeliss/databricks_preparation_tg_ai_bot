@@ -1,0 +1,25 @@
+{
+  "id": "101-variant-path-case-sensitive",
+  "topic": "Раздел 3 · Data Manipulation (VARIANT)",
+  "question": "Колонка raw типа VARIANT заполнена через parse_json('{\"CustomerId\": 42, \"items\": [10, 20]}'). Запрос SELECT raw:customerid, raw:items[2] FROM t. Что вернётся?",
+  "options": [
+    "42 и 20: имена полей ищутся без учёта регистра, а индексы массивов начинаются с 1",
+    "NULL и NULL: имена полей в пути чувствительны к регистру, а индексы с 0, так что items[2] выходит за границы",
+    "Ошибка: путь не найден, нужно использовать try_variant_get",
+    "42 и NULL: регистр не важен, а индекс 2 выходит за границы массива"
+  ],
+  "correct": "B",
+  "explanation": "Доки: «Field names are always case sensitive», поэтому customerid не совпадает с CustomerId, а ненайденный путь даёт NULL: «the result is NULL of type VARIANT». Индексы массивов «0-based», и при выходе за границы «the result is null». Ловушка D: имена колонок в SQL нечувствительны к регистру, но поля внутри VARIANT — чувствительны. Ошибки (C) нет: отсутствующий путь — это NULL.\nЦель гайда: Develop a model and query semi-structured data using the VARIANT data type and related functions (e.g., parse_json, variant_get).",
+  "topic_en": "Section 3 · Data Manipulation (VARIANT)",
+  "question_en": "Column raw of type VARIANT was filled with parse_json('{\"CustomerId\": 42, \"items\": [10, 20]}'). Query: SELECT raw:customerid, raw:items[2] FROM t. What is returned?",
+  "options_en": [
+    "42 and 20: field names are matched case-insensitively, and array indices start at 1",
+    "NULL and NULL: field names in paths are case sensitive, and indices are 0-based, so items[2] is out of bounds",
+    "An error: the path is not found, you must use try_variant_get",
+    "42 and NULL: case doesn't matter, and index 2 is out of bounds"
+  ],
+  "explanation_en": "Docs: «Field names are always case sensitive», so customerid doesn't match CustomerId, and a path that isn't found returns NULL: «the result is NULL of type VARIANT». Array indices are «0-based», and if the index is out of bounds «the result is null». Trap D: SQL column names are case-insensitive, but fields inside a VARIANT are case sensitive. There is no error (C): a missing path is NULL.\nGuide objective: Develop a model and query semi-structured data using the VARIANT data type and related functions (e.g., parse_json, variant_get).",
+  "sources": [
+    "https://docs.databricks.com/aws/en/semi-structured/variant"
+  ]
+}

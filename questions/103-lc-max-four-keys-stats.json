@@ -1,0 +1,25 @@
+{
+  "id": "103-lc-max-four-keys-stats",
+  "topic": "Раздел 5 · Cost & Performance (liquid clustering)",
+  "question": "Delta-таблица на ~8 TB и 60 колонок. Большинство запросов фильтруют по одной колонке. Инженер планирует CLUSTER BY из пяти колонок, одна из которых — 45-я по счёту; настройки статистики не менялись. Что верно?",
+  "options": [
+    "Пять ключей — нормально: у liquid clustering нет лимита ключей, а статистика ему не нужна",
+    "Пятую колонку нужно вынести в PARTITIONED BY, а остальные четыре оставить в CLUSTER BY",
+    "Лишние колонки можно добавить через ZORDER BY поверх liquid clustering",
+    "Допустимо не более четырёх ключей, и у них должна собираться статистика (по умолчанию первые 32 колонки, delta.dataSkippingNumIndexedCols); для таблицы до 10 TB лишние ключи ухудшат фильтрацию по одной колонке"
+  ],
+  "correct": "D",
+  "explanation": "Доки: можно задать до четырёх ключей кластеризации, и ключами могут быть только колонки со статистикой; по умолчанию она собирается для первых 32 колонок (delta.dataSkippingNumIndexedCols), так что 45-я не подходит без изменения настройки. Для таблиц меньше 10 TB больше ключей может ухудшить производительность фильтра по одной колонке. Ловушки B и C невозможны: «Clustering is not compatible with partitioning or ZORDER».\nЦель гайда: Compare Liquid Clustering vs partitioning/ZORDER for a given table size and query pattern.",
+  "topic_en": "Section 5 · Cost & Performance (liquid clustering)",
+  "question_en": "A Delta table of ~8 TB with 60 columns. Most queries filter on a single column. An engineer plans CLUSTER BY on five columns, one of which is the 45th column; statistics settings are unchanged. What is true?",
+  "options_en": [
+    "Five keys are fine: liquid clustering has no key limit and doesn't need statistics",
+    "Move the fifth column to PARTITIONED BY and keep the other four in CLUSTER BY",
+    "Extra columns can be added with ZORDER BY on top of liquid clustering",
+    "At most four keys are allowed, and they must have statistics collected (by default the first 32 columns, delta.dataSkippingNumIndexedCols); for a table under 10 TB, extra keys hurt single-column filtering"
+  ],
+  "explanation_en": "Docs: you can specify up to four clustering keys, and only columns with statistics collected can be keys; by default stats are collected for the first 32 columns (delta.dataSkippingNumIndexedCols), so the 45th column doesn't qualify without changing that setting. For tables under 10 TB, more keys can hurt single-column filter performance. Traps B and C are impossible: «Clustering is not compatible with partitioning or ZORDER».\nGuide objective: Compare Liquid Clustering vs partitioning/ZORDER for a given table size and query pattern.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/tables/clustering"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "100-pubsub-duplicates-dedupe",
+  "topic": "Раздел 2 · Data Ingestion & Acquisition (Pub/Sub)",
+  "question": "Поток читает Google Pub/Sub через встроенный коннектор Databricks и пишет в Delta-таблицу в режиме append. В таблице изредка встречаются повторяющиеся сообщения и сообщения не по порядку. Checkpoint настроен правильно. Что верно?",
+  "options": [
+    "Коннектор гарантирует exactly-once, значит дубликаты — признак повреждённого checkpoint; его нужно удалить и перезапустить поток",
+    "Нужно переключиться на Trigger.Once: в этом режиме Pub/Sub не публикует дубликаты",
+    "Дубликаты возникают, потому что payload приходит строкой; надо читать его как binary",
+    "Это ожидаемо: Pub/Sub может публиковать дубликаты и доставлять строки не по порядку, поэтому код должен дедуплицировать и учитывать порядок"
+  ],
+  "correct": "D",
+  "explanation": "Коннектор имеет «exactly-once processing semantics for rows from the subscriber», но доки предупреждают: «Pub/Sub might publish duplicate rows», а строки могут прийти не по порядку, и код должен это обрабатывать. Ловушка A: exactly-once касается обработки уже полученных строк, а не дубликатов на стороне Pub/Sub; удаление checkpoint лишь сбросит прогресс. payload и так приходит как сырые байты («as raw bytes»).\nЦель гайда: Develop data ingestion pipelines to ingest a variety of data formats, including Delta Lake, Parquet, JSON, Iceberg, CSV, and Binary from diverse sources such as message buses (Kafka, Kinesis, Pub/Sub) and cloud storage.",
+  "topic_en": "Section 2 · Data Ingestion & Acquisition (Pub/Sub)",
+  "question_en": "A stream reads Google Pub/Sub through the built-in Databricks connector and appends to a Delta table. The table occasionally contains duplicate messages and out-of-order messages. The checkpoint is configured correctly. What is true?",
+  "options_en": [
+    "The connector guarantees exactly-once, so duplicates mean the checkpoint is corrupted; delete it and restart the stream",
+    "Switch to Trigger.Once: in that mode Pub/Sub does not publish duplicates",
+    "Duplicates appear because payload arrives as a string; read it as binary instead",
+    "This is expected: Pub/Sub may publish duplicates and deliver rows out of order, so your code must deduplicate and handle ordering"
+  ],
+  "explanation_en": "The connector has «exactly-once processing semantics for rows from the subscriber», but the docs warn: «Pub/Sub might publish duplicate rows», and rows may arrive out of order, so your code must handle both. Trap A: exactly-once covers processing of rows already received, not duplicates published by Pub/Sub; deleting the checkpoint just resets progress. payload already arrives «as raw bytes».\nGuide objective: Develop data ingestion pipelines to ingest a variety of data formats, including Delta Lake, Parquet, JSON, Iceberg, CSV, and Binary from diverse sources such as message buses (Kafka, Kinesis, Pub/Sub) and cloud storage.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/connect/streaming/pub-sub"
+  ]
+}

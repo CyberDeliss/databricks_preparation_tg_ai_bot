@@ -1,0 +1,25 @@
+{
+  "id": "105-column-mask-join-masked-values",
+  "topic": "Раздел 6 · Security & Compliance (column masks)",
+  "question": "На customers.email висит column mask: для всех, кроме группы pii_readers, он возвращает sha2(email, 256). Аналитик вне pii_readers делает JOIN customers.email с marketing_leads.email, где email хранится в открытом виде без маски. Что получится?",
+  "options": [
+    "JOIN найдёт совпадения: маска применяется только к итоговому SELECT, а сравнение идёт по исходным значениям",
+    "Запрос упадёт с ошибкой: маскированную колонку нельзя использовать в условии JOIN",
+    "Совпадений не будет: маска применяется при чтении строк, и JOIN сравнивает уже маскированные (хешированные) значения с открытыми",
+    "JOIN найдёт совпадения, потому что Databricks автоматически применяет ту же маску к колонке другой таблицы"
+  ],
+  "correct": "C",
+  "explanation": "Маска применяется «whenever rows are fetched from the table», «as soon as each row is fetched», а JOIN маскированной колонки с колонкой другой таблицы «uses the masked values for the join comparison». Хеш не равен открытому email, поэтому совпадений нет. Ловушка A: маскирование не откладывается до финальной проекции. Для псевдонимизированного JOIN хешировать нужно обе стороны одинаково.\nЦель гайда: Apply anonymization and pseudonymization methods — such as hashing, tokenization, suppression, and generalization — to confidential data (e.g., using column masks and related Unity Catalog features).",
+  "topic_en": "Section 6 · Security & Compliance (column masks)",
+  "question_en": "customers.email has a column mask: for everyone except the pii_readers group it returns sha2(email, 256). An analyst outside pii_readers JOINs customers.email with marketing_leads.email, where email is stored in clear text without a mask. What happens?",
+  "options_en": [
+    "The JOIN finds matches: the mask applies only to the final SELECT, and comparison uses the original values",
+    "The query fails: a masked column can't be used in a JOIN condition",
+    "There are no matches: the mask is applied when rows are read, and the JOIN compares the already masked (hashed) values with clear-text values",
+    "The JOIN finds matches because Databricks automatically applies the same mask to the other table's column"
+  ],
+  "explanation_en": "The mask is applied «whenever rows are fetched from the table», «as soon as each row is fetched», and joining a masked column with another table's column «uses the masked values for the join comparison». A hash doesn't equal the clear-text email, so there are no matches. Trap A: masking isn't deferred to the final projection. For a pseudonymized JOIN, both sides must be hashed the same way.\nGuide objective: Apply anonymization and pseudonymization methods — such as hashing, tokenization, suppression, and generalization — to confidential data (e.g., using column masks and related Unity Catalog features).",
+  "sources": [
+    "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-column-mask"
+  ]
+}

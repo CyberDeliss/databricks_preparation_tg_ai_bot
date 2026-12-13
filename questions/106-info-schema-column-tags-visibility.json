@@ -1,0 +1,25 @@
+{
+  "id": "106-info-schema-column-tags-visibility",
+  "topic": "Раздел 7 · Data Governance (tags)",
+  "question": "Data steward ищет все колонки с тегом pii запросом к information_schema.column_tags с фильтром tag_name = 'pii'. Коллега выполняет тот же запрос и получает меньше строк. Почему?",
+  "options": [
+    "column_tags показывает только governed tags, а коллега видит лишь обычные теги",
+    "Теги колонок наследуются от таблицы, и у коллеги наследование отключено",
+    "Результат column_tags кешируется для каждого пользователя, и у коллеги устаревший кеш",
+    "column_tags показывает только колонки, с которыми у пользователя есть право работать, поэтому результат зависит от привилегий"
+  ],
+  "correct": "D",
+  "explanation": "COLUMN_TAGS содержит метаданные тегов колонок (CATALOG_NAME, SCHEMA_NAME, TABLE_NAME, COLUMN_NAME, TAG_NAME, TAG_VALUE), и «Information is displayed only for columns the user has permission to interact with». Поэтому поиск по тегам через information schema зависит от привилегий пользователя. Ловушка A: разница объясняется не типом тега, а тем, на какие колонки у пользователя есть права.\nЦель гайда: Demonstrate understanding of Unity Catalog tags and comments as mechanisms for adding metadata to securable objects to improve data discoverability.",
+  "topic_en": "Section 7 · Data Governance (tags)",
+  "question_en": "A data steward finds all columns tagged pii by querying information_schema.column_tags with tag_name = 'pii'. A colleague runs the same query and gets fewer rows. Why?",
+  "options_en": [
+    "column_tags shows only governed tags, and the colleague sees only regular tags",
+    "Column tags inherit from the table, and inheritance is disabled for the colleague",
+    "column_tags results are cached per user, and the colleague's cache is stale",
+    "column_tags shows only columns the user has permission to interact with, so the result depends on privileges"
+  ],
+  "explanation_en": "COLUMN_TAGS holds column tag metadata (CATALOG_NAME, SCHEMA_NAME, TABLE_NAME, COLUMN_NAME, TAG_NAME, TAG_VALUE), and «Information is displayed only for columns the user has permission to interact with». So tag search through the information schema depends on the user's privileges. Trap A: the difference comes not from the tag type but from which columns the user has rights on.\nGuide objective: Demonstrate understanding of Unity Catalog tags and comments as mechanisms for adding metadata to securable objects to improve data discoverability.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/sql/language-manual/information-schema/column_tags"
+  ]
+}

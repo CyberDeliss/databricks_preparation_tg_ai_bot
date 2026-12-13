@@ -1,0 +1,25 @@
+{
+  "id": "107-repair-uses-current-settings",
+  "topic": "Раздел 8 · Debugging & Deploying (job repair)",
+  "question": "В job ingest → transform → report задача transform упала из-за ошибки в ноутбуке. Инженер исправил ноутбук и поменял в настройках задачи compute на более мощный, не трогая набор задач и зависимости. Затем он делает Repair run. Что произойдёт?",
+  "options": [
+    "transform и зависимый report перезапускаются с текущими настройками job и задач, то есть с исправлениями",
+    "Repair использует снимок настроек исходного запуска, поэтому для исправлений нужен новый Run now",
+    "Перезапустится вся job, включая успешный ingest, потому что настройки изменились",
+    "transform продолжит работу с места сбоя на новом compute"
+  ],
+  "correct": "A",
+  "explanation": "Доки: «Unsuccessful tasks are re-run with the current job and task settings», так что исправленный ноутбук и новый compute применятся. Перезапускаются только неуспешные задачи и зависящие от них. Ловушка B: снимка старых настроек нет. D неверно: «A repair re-runs each unsuccessful task from the beginning». Перед repair нельзя добавлять/удалять задачи или менять зависимости.\nЦель гайда: Analyze the errors and remediate the failed job runs with job repairs and parameter overrides.",
+  "topic_en": "Section 8 · Debugging & Deploying (job repair)",
+  "question_en": "In the job ingest → transform → report, the transform task failed because of a notebook bug. The engineer fixed the notebook and changed the task's compute to a larger one in the task settings, without touching the set of tasks or dependencies. Then they do a Repair run. What happens?",
+  "options_en": [
+    "transform and the dependent report rerun with the current job and task settings, i.e. with the fixes",
+    "Repair uses a snapshot of the original run's settings, so the fixes require a new Run now",
+    "The whole job reruns, including the successful ingest, because the settings changed",
+    "transform resumes from the point of failure on the new compute"
+  ],
+  "explanation_en": "Docs: «Unsuccessful tasks are re-run with the current job and task settings», so the fixed notebook and the new compute apply. Only unsuccessful tasks and their dependents rerun. Trap B: there is no snapshot of old settings. D is wrong: «A repair re-runs each unsuccessful task from the beginning». Before repairing, don't add or remove tasks or change their dependencies.\nGuide objective: Analyze the errors and remediate the failed job runs with job repairs and parameter overrides.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/jobs/repair-job-failures"
+  ]
+}

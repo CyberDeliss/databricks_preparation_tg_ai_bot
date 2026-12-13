@@ -1,0 +1,25 @@
+{
+  "id": "104-dv-protocol-client-compat",
+  "topic": "Раздел 5 · Cost & Performance (deletion vectors)",
+  "question": "Delta-таблицу обновляют частыми MERGE, и команда хочет включить deletion vectors. Эту же таблицу читает внешний движок со старой версией Delta-клиента без поддержки deletion vectors. Что учесть?",
+  "options": [
+    "Ничего: deletion vectors — чисто оптимизация записи, на читателей она не влияет",
+    "Включение deletion vectors повышает протокол таблицы, после чего клиенты без их поддержки не смогут читать таблицу; сначала проверьте совместимость клиентов",
+    "Внешний клиент продолжит читать таблицу, но будет видеть удалённые строки до следующего VACUUM",
+    "Deletion vectors применяются только к Iceberg-таблицам, поэтому на Delta-таблицу это не повлияет"
+  ],
+  "correct": "B",
+  "explanation": "Deletion vectors «accelerate DELETE, UPDATE, and MERGE operations», но при включении «Databricks upgrades the table protocol», и «clients without deletion vector support can't read the table». Ловушка A: выигрыш на записи реален, но цена — совместимость читателей. D неверно: deletion vectors работают и для Delta Lake, и для Apache Iceberg.\nЦель гайда: Choose the appropriate Delta optimization technique (deletion vectors, Liquid Clustering, CLUSTER BY AUTO) for a given table access pattern.",
+  "topic_en": "Section 5 · Cost & Performance (deletion vectors)",
+  "question_en": "A Delta table is updated by frequent MERGE operations, and the team wants to enable deletion vectors. The same table is read by an external engine with an old Delta client that doesn't support deletion vectors. What must you consider?",
+  "options_en": [
+    "Nothing: deletion vectors are purely a write optimization and don't affect readers",
+    "Enabling deletion vectors upgrades the table protocol, after which clients without deletion vector support can't read the table; check client compatibility first",
+    "The external client will keep reading the table but will see deleted rows until the next VACUUM",
+    "Deletion vectors apply only to Iceberg tables, so a Delta table is not affected"
+  ],
+  "explanation_en": "Deletion vectors «accelerate DELETE, UPDATE, and MERGE operations», but when you enable them «Databricks upgrades the table protocol», and «clients without deletion vector support can't read the table». Trap A: the write gain is real, but the price is reader compatibility. D is wrong: deletion vectors work for both Delta Lake and Apache Iceberg.\nGuide objective: Choose the appropriate Delta optimization technique (deletion vectors, Liquid Clustering, CLUSTER BY AUTO) for a given table access pattern.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/tables/features/deletion-vectors"
+  ]
+}

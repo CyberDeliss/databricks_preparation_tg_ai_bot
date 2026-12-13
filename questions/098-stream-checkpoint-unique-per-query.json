@@ -1,0 +1,25 @@
+{
+  "id": "098-stream-checkpoint-unique-per-query",
+  "topic": "Раздел 1 · Developing Code (Structured Streaming)",
+  "question": "Из одной bronze-таблицы запущены два streaming-запроса: один пишет в silver_orders, другой — в silver_payments. Чтобы «не плодить папки», оба используют один и тот же checkpointLocation. Что верно?",
+  "options": [
+    "Это допустимо: checkpoint хранит состояние отдельно для каждого sink, поэтому конфликтов не будет",
+    "Это допустимо, если оба запроса используют одинаковый trigger",
+    "Так делать нельзя: у каждого запроса должен быть свой checkpointLocation; общий checkpoint никогда не используется",
+    "Можно не задавать checkpointLocation вовсе: Databricks автоматически создаст отказоустойчивый checkpoint для любого sink"
+  ],
+  "correct": "C",
+  "explanation": "Доки: «Each query must have a different checkpoint location», и «Multiple queries should never share the same location». Checkpoint хранит прогресс и состояние одного конкретного запроса, это основа восстановления после сбоя. Ловушка D: временные checkpoint создаются автоматически только для sinks вроде display() и memory, и они не гарантируют отказоустойчивость, поэтому checkpointLocation нужно задавать всегда.\nЦель гайда: Apply Structured Streaming stateful-processing semantics, including watermarks, output modes, foreachBatch, and checkpoints for fault-tolerant exactly-once state recovery.",
+  "topic_en": "Section 1 · Developing Code (Structured Streaming)",
+  "question_en": "Two streaming queries read from the same bronze table: one writes to silver_orders, the other to silver_payments. To \"avoid extra folders\", both use the same checkpointLocation. What is true?",
+  "options_en": [
+    "This is fine: the checkpoint stores state separately per sink, so there are no conflicts",
+    "This is fine if both queries use the same trigger",
+    "Don't do this: each query must have its own checkpointLocation; a checkpoint is never shared",
+    "You can omit checkpointLocation entirely: Databricks automatically creates a fault-tolerant checkpoint for any sink"
+  ],
+  "explanation_en": "Docs: «Each query must have a different checkpoint location», and «Multiple queries should never share the same location». A checkpoint stores the progress and state of one specific query; it is the basis of failure recovery. Trap D: temporary checkpoints are created automatically only for sinks like display() and memory, and they don't guarantee fault tolerance, so always set checkpointLocation.\nGuide objective: Apply Structured Streaming stateful-processing semantics, including watermarks, output modes, foreachBatch, and checkpoints for fault-tolerant exactly-once state recovery.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/structured-streaming/checkpoints"
+  ]
+}

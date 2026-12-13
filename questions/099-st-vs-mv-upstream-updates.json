@@ -1,0 +1,25 @@
+{
+  "id": "099-st-vs-mv-upstream-updates",
+  "topic": "Раздел 1 · Developing Code (ST vs MV)",
+  "question": "Gold-агрегат по продажам определён как streaming table и читает silver-таблицу. В silver регулярно приходят исправления через UPDATE и DELETE, и поток падает с ошибкой. Требования: агрегат должен отражать исправления, задержка до часа допустима, минимум собственного кода. Что выбрать?",
+  "options": [
+    "Переопределить gold как materialized view: он пересчитывает результат при изменении исходных данных",
+    "Оставить streaming table и добавить опцию skipChangeCommits: исправления будут корректно учтены",
+    "Оставить streaming table и добавить ignoreDeletes: так обрабатываются и UPDATE, и DELETE",
+    "Запускать streaming table с Trigger.AvailableNow: в пакетном режиме UPDATE и DELETE в источнике допустимы"
+  ],
+  "correct": "A",
+  "explanation": "«Structured Streaming only accepts append inputs», поэтому UPDATE/DELETE в источнике роняют поток. Materialized views «automatically handle upstream changes by recomputing results», цена — «Higher latency», что тут допустимо. Ловушка B: skipChangeCommits лишь пропускает такие коммиты, изменения игнорируются, и их пришлось бы переносить своей логикой. ignoreDeletes — legacy-опция только для удаления целых партиций.\nЦель гайда: Choose between a streaming table and a materialized view for a given latency, cost, and refresh requirement.",
+  "topic_en": "Section 1 · Developing Code (ST vs MV)",
+  "question_en": "A gold sales aggregate is defined as a streaming table reading a silver table. Silver regularly receives corrections via UPDATE and DELETE, and the stream fails with an error. Requirements: the aggregate must reflect the corrections, up to an hour of latency is fine, minimal custom code. What do you choose?",
+  "options_en": [
+    "Redefine gold as a materialized view: it recomputes results when source data changes",
+    "Keep the streaming table and add skipChangeCommits: the corrections will be applied correctly",
+    "Keep the streaming table and add ignoreDeletes: this handles both UPDATE and DELETE",
+    "Run the streaming table with Trigger.AvailableNow: in batch mode UPDATE and DELETE in the source are allowed"
+  ],
+  "explanation_en": "«Structured Streaming only accepts append inputs», so UPDATE/DELETE in the source makes the stream fail. Materialized views «automatically handle upstream changes by recomputing results», at the cost of «Higher latency», which is acceptable here. Trap B: skipChangeCommits only skips those commits; the changes are ignored and you would have to propagate them with your own logic. ignoreDeletes is a legacy option for whole-partition deletes only.\nGuide objective: Choose between a streaming table and a materialized view for a given latency, cost, and refresh requirement.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/structured-streaming/delta-lake"
+  ]
+}

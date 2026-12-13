@@ -1,0 +1,26 @@
+{
+  "id": "102-cli-pipeline-events-error-filter",
+  "topic": "Раздел 4 · Monitoring & Alerting (CLI)",
+  "question": "Дежурному инженеру нужно из терминала через Databricks CLI получить последние события уровня ERROR конкретного пайплайна Lakeflow Spark Declarative Pipelines. Какая команда подходит?",
+  "options": [
+    "databricks pipelines list-pipeline-events <PIPELINE_ID> --filter \"level='ERROR'\"",
+    "databricks pipelines list-updates <PIPELINE_ID> --filter \"level='ERROR'\"",
+    "databricks pipelines get-update <PIPELINE_ID> --filter \"level='ERROR'\"",
+    "databricks pipelines list-pipelines --filter \"level='ERROR'\""
+  ],
+  "correct": "A",
+  "explanation": "list-pipeline-events извлекает события пайплайна и принимает --filter с SQL-подобным синтаксисом; API документирует фильтры вида level='ERROR'. «By default, events are returned in descending order by timestamp», то есть новые первыми. Ловушка B: list-updates перечисляет обновления (updates), а не события, и у неё нет --filter — только --max-results, --page-token, --until-update-id. get-update требует UPDATE_ID и возвращает одно обновление.\nЦель гайда: Use Databricks REST APIs / CLI and SDK for monitoring and analyzing jobs and pipelines.",
+  "topic_en": "Section 4 · Monitoring & Alerting (CLI)",
+  "question_en": "An on-call engineer needs to get the latest ERROR-level events of a specific Lakeflow Spark Declarative Pipelines pipeline from a terminal using the Databricks CLI. Which command fits?",
+  "options_en": [
+    "databricks pipelines list-pipeline-events <PIPELINE_ID> --filter \"level='ERROR'\"",
+    "databricks pipelines list-updates <PIPELINE_ID> --filter \"level='ERROR'\"",
+    "databricks pipelines get-update <PIPELINE_ID> --filter \"level='ERROR'\"",
+    "databricks pipelines list-pipelines --filter \"level='ERROR'\""
+  ],
+  "explanation_en": "list-pipeline-events retrieves a pipeline's events and accepts --filter with SQL-like syntax; the API documents filters such as level='ERROR'. «By default, events are returned in descending order by timestamp», so newest first. Trap B: list-updates lists updates, not events, and has no --filter, only --max-results, --page-token and --until-update-id. get-update requires an UPDATE_ID and returns a single update.\nGuide objective: Use Databricks REST APIs / CLI and SDK for monitoring and analyzing jobs and pipelines.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/dev-tools/cli/reference/pipelines-commands",
+    "https://docs.databricks.com/api/pipelines/v2/events"
+  ]
+}
