@@ -1,0 +1,26 @@
+{
+  "id": "117-mv-trigger-on-update-interval",
+  "topic": "Раздел 9 · Data Modeling (materialized views)",
+  "question": "Gold-агрегат построен как materialized view на факте sales и трёх измерениях. Он должен обновляться, когда меняются исходные таблицы, но не чаще раза в 10 минут. Какое определение подходит?",
+  "options": [
+    "`CREATE MATERIALIZED VIEW ... SCHEDULE EVERY 10 MINUTES AS ...`",
+    "`CREATE MATERIALIZED VIEW ... SCHEDULE CRON '0 0 * * * ?' AS ...`",
+    "`CREATE MATERIALIZED VIEW ... TRIGGER ON UPDATE AT MOST EVERY INTERVAL 10 MINUTES AS ...`",
+    "Materialized view нельзя обновлять по изменениям источников — нужна внешняя job с REFRESH"
+  ],
+  "correct": "C",
+  "explanation": "TRIGGER ON UPDATE обновляет MV, когда обновляется источник, «at most once every minute» по умолчанию; AT MOST EVERY ограничивает частоту (ключевое слово INTERVAL обязательно). Лимит — 10 источников на MV, здесь их 4. Ловушка A: «The EVERY clause supports hour, day, and week intervals», минут там нет. B — расписание раз в час, не по изменениям. D неверно: TRIGGER ON UPDATE поддерживается для MV.\nЦель гайда: Design dimensional models for analytical workloads, leveraging Materialized Views for pre-computed aggregation and Unity Catalog Metric Views for governed, reusable metric definitions, to ensure efficient querying and aggregation.",
+  "topic_en": "Section 9 · Data Modeling (materialized views)",
+  "question_en": "A gold aggregate is a materialized view over the sales fact and three dimensions. It must refresh when the source tables change, but no more often than once every 10 minutes. Which definition fits?",
+  "options_en": [
+    "`CREATE MATERIALIZED VIEW ... SCHEDULE EVERY 10 MINUTES AS ...`",
+    "`CREATE MATERIALIZED VIEW ... SCHEDULE CRON '0 0 * * * ?' AS ...`",
+    "`CREATE MATERIALIZED VIEW ... TRIGGER ON UPDATE AT MOST EVERY INTERVAL 10 MINUTES AS ...`",
+    "A materialized view cannot refresh on source changes — an external job running REFRESH is required"
+  ],
+  "explanation_en": "TRIGGER ON UPDATE refreshes the MV when a source is updated, «at most once every minute» by default; AT MOST EVERY limits the frequency (the INTERVAL keyword is required). The limit is 10 sources per MV; here there are 4. Trap A: «The EVERY clause supports hour, day, and week intervals», no minutes. B is an hourly schedule, not change-driven. D is wrong: TRIGGER ON UPDATE is supported for MVs.\nGuide objective: Design dimensional models for analytical workloads, leveraging Materialized Views for pre-computed aggregation and Unity Catalog Metric Views for governed, reusable metric definitions, to ensure efficient querying and aggregation.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-materialized-view",
+    "https://docs.databricks.com/aws/en/sql/mv-st/schedule-refreshes"
+  ]
+}

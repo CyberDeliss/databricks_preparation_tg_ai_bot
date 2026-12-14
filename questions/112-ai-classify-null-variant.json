@@ -1,0 +1,25 @@
+{
+  "id": "112-ai-classify-null-variant",
+  "topic": "Раздел 3 · Data Manipulation (AI functions)",
+  "question": "Pipeline классифицирует тикеты: `category = ai_classify(ticket_text, '[\"billing\",\"technical\",\"other\"]', ...)` с опцией version = '2.1'. Затем проверка ищет тикеты с пустым текстом через `WHERE category IS NULL` и всегда находит 0 строк, хотя ticket_text бывает NULL. Почему и как исправить?",
+  "options": [
+    "ai_classify отбрасывает строки с NULL content, поэтому их нет в результате; нужно сначала заменить NULL на пустую строку",
+    "Для NULL content ai_classify возвращает метку \"other\"; нужно фильтровать по category:response = 'other'",
+    "В версиях 2.x для NULL content результат — VARIANT, а не SQL NULL (response и error_message равны null); искать через is_variant_null(category:response) или ticket_text IS NULL",
+    "Нужно передать failOnError => false, тогда для NULL content вернётся SQL NULL"
+  ],
+  "correct": "C",
+  "explanation": "Доки ai_classify (2.x): при NULL content «the result is a VARIANT, not NULL», а его response и error_message равны null. Поэтому `IS NULL` такие строки не находит; рекомендовано «use is_variant_null(result:response) or filter on content IS NULL». Ловушка A: строки не отбрасываются. B выдумано, D — параметр ai_query, а не ai_classify. (Только в legacy 1.0 для NULL возвращается NULL.)\nЦель гайда: Apply AI functions, including ai_query, to perform model inference within data pipelines for enrichment and classification tasks.",
+  "topic_en": "Section 3 · Data Manipulation (AI functions)",
+  "question_en": "A pipeline classifies tickets: `category = ai_classify(ticket_text, '[\"billing\",\"technical\",\"other\"]', ...)` with the option version = '2.1'. A later check looks for empty tickets with `WHERE category IS NULL` and always finds 0 rows, although ticket_text is sometimes NULL. Why, and how do you fix it?",
+  "options_en": [
+    "ai_classify drops rows with NULL content, so they are missing from the result; replace NULL with an empty string first",
+    "For NULL content ai_classify returns the label \"other\"; filter on category:response = 'other'",
+    "In versions 2.x, NULL content yields a VARIANT, not SQL NULL (response and error_message are null); use is_variant_null(category:response) or ticket_text IS NULL",
+    "Pass failOnError => false, and NULL content will then return SQL NULL"
+  ],
+  "explanation_en": "ai_classify docs (2.x): for NULL content «the result is a VARIANT, not NULL», with response and error_message set to null. So `IS NULL` doesn't match those rows; the docs say «use is_variant_null(result:response) or filter on content IS NULL». Trap A: rows are not dropped. B is made up, D is an ai_query parameter, not an ai_classify one. (Only legacy version 1.0 returns NULL for NULL content.)\nGuide objective: Apply AI functions, including ai_query, to perform model inference within data pipelines for enrichment and classification tasks.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_classify"
+  ]
+}

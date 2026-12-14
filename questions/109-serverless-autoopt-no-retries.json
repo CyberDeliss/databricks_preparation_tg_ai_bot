@@ -1,0 +1,25 @@
+{
+  "id": "109-serverless-autoopt-no-retries",
+  "topic": "Раздел 1 · Developing Code (serverless jobs)",
+  "question": "Задача job на serverless compute вызывает внешний платёжный API и не идемпотентна: повторный запуск создаст дубли платежей. Задача должна выполняться не более одного раза. Что нужно сделать?",
+  "options": [
+    "Ничего: auto-optimization на serverless по умолчанию выключена, поэтому дополнительных повторов не будет",
+    "В Retry Policy задачи снять флажок «Enable serverless auto-optimization (may include additional retries)» и сохранить задачу",
+    "Переключить job в режим Standard (выключить Performance optimized) — в нём повторы не выполняются",
+    "Задать для ноутбука высокий объём памяти (Memory) в боковой панели Environment, чтобы задача не падала"
+  ],
+  "correct": "B",
+  "explanation": "Auto-optimization «automatically optimizes the compute used to run your jobs» и повторяет упавшие задачи. Ловушка A: «Auto-optimization is enabled by default». Для нагрузок, которые должны выполняться не более одного раза (например, неидемпотентных), её отключают: Retries → Add/Edit → снять «Enable serverless auto-optimization (may include additional retries)» → Confirm → Save task. Режим производительности (C) и High memory (D) на повторы не влияют — это другие настройки.\nЦель гайда: Choose appropriate compute and configuration for environments and dependencies — including serverless compute (serverless environments, dependency management, performance mode), high-memory notebook tasks, and auto-optimization settings (e.g., disallowing retries).",
+  "topic_en": "Section 1 · Developing Code (serverless jobs)",
+  "question_en": "A job task on serverless compute calls an external payments API and is not idempotent: a rerun would create duplicate payments. The task must run at most once. What should you do?",
+  "options_en": [
+    "Nothing: auto-optimization is off by default on serverless, so there will be no extra retries",
+    "In the task's Retry Policy, uncheck «Enable serverless auto-optimization (may include additional retries)» and save the task",
+    "Switch the job to Standard mode (turn off Performance optimized) — retries are not performed in that mode",
+    "Set high Memory for the notebook in the Environment side pane so the task does not fail"
+  ],
+  "explanation_en": "Auto-optimization «automatically optimizes the compute used to run your jobs» and retries failed tasks. Trap A: «Auto-optimization is enabled by default». For workloads that must run at most once (e.g., non-idempotent ones) you turn it off: Retries → Add/Edit → uncheck «Enable serverless auto-optimization (may include additional retries)» → Confirm → Save task. Performance mode (C) and High memory (D) are different settings and don't control retries.\nGuide objective: Choose appropriate compute and configuration for environments and dependencies — including serverless compute (serverless environments, dependency management, performance mode), high-memory notebook tasks, and auto-optimization settings (e.g., disallowing retries).",
+  "sources": [
+    "https://docs.databricks.com/aws/en/jobs/run-serverless-jobs"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "115-qp-insight-selective-join",
+  "topic": "Раздел 5 · Cost & Performance (query profile)",
+  "question": "Во вкладке Performance insights профиля медленного запроса (join факта на 2 млрд строк со справочником; итог — несколько тысяч строк) показан инсайт SELECTIVE_JOIN. Какое действие рекомендует Databricks?",
+  "options": [
+    "Определить нужное подмножество результата и добавить фильтры до join, чтобы уменьшить число входных строк",
+    "Увеличить размер SQL warehouse, чтобы добавить памяти",
+    "Исправить условие join, потому что join порождает намного больше строк, чем читает",
+    "Применить salting ключа join, чтобы выровнять распределение данных"
+  ],
+  "correct": "A",
+  "explanation": "Инсайты «appear in your query history and in the query profile». SELECTIVE_JOIN: «The join produces significantly fewer rows than it reads»; рекомендация — «add filters before the join to reduce input rows». Ловушка C описывает EXPLODING_JOIN (join порождает больше строк, чем читает). B — рекомендация для DATA_SPILL, D — для DATA_SKEW.\nЦель гайда: Use the query profile to identify performance bottlenecks, such as data-skipping inefficiencies, join strategies, and shuffle operations.",
+  "topic_en": "Section 5 · Cost & Performance (query profile)",
+  "question_en": "The Performance insights tab of a slow query's profile (a join of a 2-billion-row fact table with a dimension; the result is a few thousand rows) shows the SELECTIVE_JOIN insight. What action does Databricks recommend?",
+  "options_en": [
+    "Determine the result subset you need and add filters before the join to reduce input rows",
+    "Increase the SQL warehouse size to add memory",
+    "Fix the join condition, because the join produces far more rows than it reads",
+    "Salt the join key to balance the data distribution"
+  ],
+  "explanation_en": "Insights «appear in your query history and in the query profile». SELECTIVE_JOIN: «The join produces significantly fewer rows than it reads»; the recommendation is to «add filters before the join to reduce input rows». Trap C describes EXPLODING_JOIN (the join produces more rows than it reads). B is the DATA_SPILL recommendation, D is for DATA_SKEW.\nGuide objective: Use the query profile to identify performance bottlenecks, such as data-skipping inefficiencies, join strategies, and shuffle operations.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/sql/user/queries/performance-insights"
+  ]
+}

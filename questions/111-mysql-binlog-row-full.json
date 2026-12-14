@@ -1,0 +1,25 @@
+{
+  "id": "111-mysql-binlog-row-full",
+  "topic": "Раздел 2 · Data Ingestion & Acquisition (Lakeflow Connect MySQL)",
+  "question": "Вы настраиваете CDC-приём из MySQL через Lakeflow Connect. На сервере включён binary logging, но binlog_format = MIXED, binlog_row_image = MINIMAL, binlog_row_value_options = PARTIAL_JSON. Что нужно изменить на источнике?",
+  "options": [
+    "binlog_format = ROW, binlog_row_image = FULL, а binlog_row_value_options оставить пустым",
+    "binlog_format = STATEMENT, binlog_row_image = FULL; PARTIAL_JSON можно оставить",
+    "Ничего в binlog: вместо этого включить change tracking на каждой таблице, как для SQL Server",
+    "Оставить MIXED и MINIMAL: ingestion gateway сам восстановит полные строки из снапшотов"
+  ],
+  "correct": "A",
+  "explanation": "Требования к источнику MySQL: включить binary logging, «Set the binlog format to ROW», «Set the binlog row image to FULL» и оставить binlog_row_value_options пустым — «PARTIAL_JSON is not supported». Ловушка B: STATEMENT не подходит, нужен именно ROW, а PARTIAL_JSON не поддерживается. C — механизм SQL Server, к MySQL не относится. D не описано в доках: требования к binlog обязательны.\nЦель гайда: Configure CDC ingestion pipelines from relational database sources, including SQL Server, MySQL, and PostgreSQL, using Lakeflow Connect.",
+  "topic_en": "Section 2 · Data Ingestion & Acquisition (Lakeflow Connect MySQL)",
+  "question_en": "You are setting up CDC ingestion from MySQL with Lakeflow Connect. Binary logging is enabled on the server, but binlog_format = MIXED, binlog_row_image = MINIMAL, binlog_row_value_options = PARTIAL_JSON. What must you change on the source?",
+  "options_en": [
+    "binlog_format = ROW, binlog_row_image = FULL, and leave binlog_row_value_options empty",
+    "binlog_format = STATEMENT, binlog_row_image = FULL; PARTIAL_JSON can stay",
+    "Nothing in the binlog: enable change tracking on every table instead, as for SQL Server",
+    "Keep MIXED and MINIMAL: the ingestion gateway will rebuild full rows from snapshots"
+  ],
+  "explanation_en": "MySQL source requirements: enable binary logging, «Set the binlog format to ROW», «Set the binlog row image to FULL», and leave binlog_row_value_options empty — «PARTIAL_JSON is not supported». Trap B: STATEMENT doesn't work, ROW is required, and PARTIAL_JSON is not supported. C is a SQL Server mechanism and doesn't apply to MySQL. D is not documented: the binlog requirements are mandatory.\nGuide objective: Configure CDC ingestion pipelines from relational database sources, including SQL Server, MySQL, and PostgreSQL, using Lakeflow Connect.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/mysql-source-setup"
+  ]
+}

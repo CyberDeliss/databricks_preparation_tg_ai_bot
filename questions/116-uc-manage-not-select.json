@@ -1,0 +1,26 @@
+{
+  "id": "116-uc-manage-not-select",
+  "topic": "Раздел 7 · Data Governance (inheritance, MANAGE)",
+  "question": "Группа data_stewards имеет USE CATALOG на main и привилегию MANAGE на схеме main.sales. Члены группы пытаются выполнить SELECT из main.sales.orders и получают ошибку доступа. Что верно?",
+  "options": [
+    "MANAGE на схеме не распространяется на таблицы: нужно выдать MANAGE на каждую таблицу отдельно",
+    "MANAGE на схеме даёт MANAGE и на её дочерние объекты, но не даёт автоматически права на данные; stewards могут сами выдать себе USE SCHEMA и SELECT",
+    "MANAGE включает ALL PRIVILEGES, значит причина в чём-то другом — например, в row filter",
+    "Выдавать права на таблицы схемы может только её владелец; MANAGE позволяет лишь переименовать и удалить объект"
+  ],
+  "correct": "B",
+  "explanation": "Доки: MANAGE на контейнере даёт «MANAGE on all child objects». Но такие пользователи «are not automatically granted all privileges on the object» — они «can explicitly grant themselves these privileges». Для чтения нужны USE CATALOG, USE SCHEMA и SELECT. Ловушка C: ALL PRIVILEGES вообще не включает MANAGE, и наоборот MANAGE не даёт SELECT. A и D противоречат описанию: MANAGE наследуется вниз и позволяет управлять привилегиями.\nЦель гайда: Demonstrate understanding of the Unity Catalog permission inheritance model as a mechanism for managing access control across catalogs, schemas, and objects.",
+  "topic_en": "Section 7 · Data Governance (inheritance, MANAGE)",
+  "question_en": "Group data_stewards has USE CATALOG on main and the MANAGE privilege on schema main.sales. Members try SELECT from main.sales.orders and get a permission error. What is true?",
+  "options_en": [
+    "MANAGE on the schema does not extend to tables: MANAGE must be granted on each table separately",
+    "MANAGE on the schema also gives MANAGE on its child objects but no automatic data access; the stewards can grant themselves USE SCHEMA and SELECT",
+    "MANAGE includes ALL PRIVILEGES, so the cause must be something else — for example, a row filter",
+    "Only the schema owner can grant privileges on its tables; MANAGE only allows renaming and dropping an object"
+  ],
+  "explanation_en": "Docs: MANAGE on a container gives «MANAGE on all child objects». But such users «are not automatically granted all privileges on the object» — they «can explicitly grant themselves these privileges». Reading requires USE CATALOG, USE SCHEMA and SELECT. Trap C: ALL PRIVILEGES does not include MANAGE, and MANAGE does not give SELECT. A and D contradict the docs: MANAGE inherits downward and lets you manage privileges.\nGuide objective: Demonstrate understanding of the Unity Catalog permission inheritance model as a mechanism for managing access control across catalogs, schemas, and objects.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/permissions-concepts",
+    "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "113-audit-account-level-ws-zero",
+  "topic": "Раздел 4 · Monitoring & Alerting (system tables)",
+  "question": "Аудитор строит отчёт по system.access.audit за неделю с фильтром `WHERE workspace_id = 1234567` и не видит событий уровня аккаунта. Как получить их в отчёте?",
+  "options": [
+    "Никак: события уровня аккаунта не попадают в system tables, для них нужна отдельная доставка audit logs в облачное хранилище",
+    "Добавить workspace_id = 0: события уровня аккаунта записываются с workspace_id 0 (audit_level = ACCOUNT_LEVEL); для скорости фильтровать по event_date",
+    "Запросить отдельную таблицу system.access.account_audit",
+    "Добавить условие workspace_id IS NULL — у событий аккаунта нет workspace"
+  ],
+  "correct": "B",
+  "explanation": "Доки: «Account-level audit logs record workspace_id as 0»; столбец audit_level — «Workspace or account level event» (например, ACCOUNT_LEVEL). Для производительности: «filter on event_date rather than event_time». Самая соблазнительная ловушка D: значение не NULL, а 0. Таблицы system.access.account_audit не существует (C), а A противоречит описанию таблицы.\nЦель гайда: Use Databricks system tables (billing, compute, access, lakeflow) for cost analysis, auditing, and workload monitoring.",
+  "topic_en": "Section 4 · Monitoring & Alerting (system tables)",
+  "question_en": "An auditor builds a weekly report on system.access.audit with `WHERE workspace_id = 1234567` and sees no account-level events. How do you include them?",
+  "options_en": [
+    "You can't: account-level events don't reach system tables and require separate audit log delivery to cloud storage",
+    "Add workspace_id = 0: account-level events are recorded with workspace_id 0 (audit_level = ACCOUNT_LEVEL); filter on event_date for speed",
+    "Query the separate table system.access.account_audit",
+    "Add workspace_id IS NULL — account events have no workspace"
+  ],
+  "explanation_en": "Docs: «Account-level audit logs record workspace_id as 0»; the audit_level column is «Workspace or account level event» (e.g., ACCOUNT_LEVEL). For performance: «filter on event_date rather than event_time». The most tempting trap is D: the value is 0, not NULL. There is no system.access.account_audit table (C), and A contradicts the table description.\nGuide objective: Use Databricks system tables (billing, compute, access, lakeflow) for cost analysis, auditing, and workload monitoring.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/admin/system-tables/audit-logs"
+  ]
+}

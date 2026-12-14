@@ -1,0 +1,25 @@
+{
+  "id": "108-pipelines-vs-ss-retries-order",
+  "topic": "Раздел 1 · Developing Code (Pipelines vs Structured Streaming)",
+  "question": "Команда держит 12 запросов Spark Structured Streaming в задачах Lakeflow Jobs: порядок запуска и повторы при сбоях прописаны вручную. Рассматривается переход на Lakeflow pipelines (Spark Declarative Pipelines). Какое утверждение о pipelines верно?",
+  "options": [
+    "Flows выполняются строго последовательно в порядке объявления в исходном коде, поэтому порядок по-прежнему задаётся вручную",
+    "При временном сбое pipeline всегда перезапускается целиком; повторов на уровне задачи или flow нет",
+    "Pipeline сам анализирует зависимости между объектами, запускает flows в правильном порядке с максимальным параллелизмом и повторяет временные сбои поэтапно: задача Spark → flow → весь pipeline",
+    "В pipelines доступны все режимы вывода Structured Streaming, включая Complete, как отдельные типы flows"
+  ],
+  "correct": "C",
+  "explanation": "Доки: pipelines запускают flows «in the correct order with maximum parallelism», анализируя зависимости объектов, и повторяют временные сбои поэтапно: «from the Spark task, to the flow, to the entire pipeline». Самая соблазнительная ловушка B: перезапуск всего pipeline — лишь последняя ступень, а не единственная. A неверно — порядок определяется зависимостями, а не порядком в коде. D неверно: «Currently, only the Append and Update flows are exposed».\nЦель гайда: Choose between Spark Structured Streaming and Apache Spark™ Declarative Pipelines for scalable ETL given operational constraints.",
+  "topic_en": "Section 1 · Developing Code (Pipelines vs Structured Streaming)",
+  "question_en": "A team runs 12 Spark Structured Streaming queries in Lakeflow Jobs tasks, with run order and failure retries coded by hand. They are considering moving to Lakeflow pipelines (Spark Declarative Pipelines). Which statement about pipelines is true?",
+  "options_en": [
+    "Flows run strictly one after another in the order they are declared in source code, so ordering is still done by hand",
+    "On a transient failure the pipeline is always restarted as a whole; there are no task-level or flow-level retries",
+    "The pipeline analyzes dependencies between objects itself, runs flows in the correct order with maximum parallelism, and retries transient failures progressively: Spark task → flow → whole pipeline",
+    "All Structured Streaming output modes, including Complete, are available in pipelines as separate flow types"
+  ],
+  "explanation_en": "Docs: pipelines run flows «in the correct order with maximum parallelism» by analyzing object dependencies, and retry transient failures progressively: «from the Spark task, to the flow, to the entire pipeline». The most tempting trap is B: restarting the whole pipeline is only the last step, not the only one. A is wrong — order comes from dependencies, not from code order. D is wrong: «Currently, only the Append and Update flows are exposed».\nGuide objective: Choose between Spark Structured Streaming and Apache Spark™ Declarative Pipelines for scalable ETL given operational constraints.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/ldp/concepts/"
+  ]
+}

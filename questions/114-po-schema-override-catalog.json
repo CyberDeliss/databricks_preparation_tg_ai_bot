@@ -1,0 +1,25 @@
+{
+  "id": "114-po-schema-override-catalog",
+  "topic": "Раздел 5 · Cost & Performance (Predictive Optimization)",
+  "question": "Predictive optimization включена на аккаунте, но для каталога finance выполнено `ALTER CATALOG finance DISABLE PREDICTIVE OPTIMIZATION`. Команда хочет включить её только для managed-таблиц схемы finance.gold. Как это сделать?",
+  "options": [
+    "`ALTER SCHEMA finance.gold INHERIT PREDICTIVE OPTIMIZATION` — схема унаследует настройку аккаунта",
+    "Никак: настройка задаётся только на уровне аккаунта, и включить её может только account admin",
+    "Включить её можно только на всём каталоге: на уровне схемы или таблицы настройки нет",
+    "`ALTER SCHEMA finance.gold ENABLE PREDICTIVE OPTIMIZATION` от владельца схемы или пользователя с MANAGE на ней; таблицы схемы унаследуют настройку"
+  ],
+  "correct": "D",
+  "explanation": "Доки: настройку можно явно включить или выключить «for a catalog, schema, or table to override this behavior»; таблицы включённой схемы её наследуют. Для схемы нужен «Schema owner, or a user with MANAGE privilege on the schema». Ловушка A: INHERIT сбрасывает настройку к родителю, а родитель здесь — каталог с DISABLE, а не аккаунт. B и C неверны — есть ALTER CATALOG/SCHEMA/TABLE ... ENABLE | DISABLE | INHERIT.\nЦель гайда: Explain how Unity Catalog managed tables, Predictive Optimization, and Liquid Clustering reduce operational and maintenance overhead for a given workload.",
+  "topic_en": "Section 5 · Cost & Performance (Predictive Optimization)",
+  "question_en": "Predictive optimization is enabled on the account, but the catalog finance has `ALTER CATALOG finance DISABLE PREDICTIVE OPTIMIZATION`. The team wants it only for the managed tables in schema finance.gold. How?",
+  "options_en": [
+    "`ALTER SCHEMA finance.gold INHERIT PREDICTIVE OPTIMIZATION` — the schema will inherit the account setting",
+    "You can't: it is set only at the account level, and only an account admin can enable it",
+    "It can only be enabled for the whole catalog: there is no schema-level or table-level setting",
+    "`ALTER SCHEMA finance.gold ENABLE PREDICTIVE OPTIMIZATION`, run by the schema owner or a user with MANAGE on it; the schema's tables inherit the setting"
+  ],
+  "explanation_en": "Docs: you can explicitly enable or disable it «for a catalog, schema, or table to override this behavior»; tables in an enabled schema inherit it. For a schema you need «Schema owner, or a user with MANAGE privilege on the schema». Trap A: INHERIT resets to the parent, and the parent here is the catalog with DISABLE, not the account. B and C are wrong — ALTER CATALOG/SCHEMA/TABLE ... ENABLE | DISABLE | INHERIT exists.\nGuide objective: Explain how Unity Catalog managed tables, Predictive Optimization, and Liquid Clustering reduce operational and maintenance overhead for a given workload.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/optimizations/predictive-optimization"
+  ]
+}

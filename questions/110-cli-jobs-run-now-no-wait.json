@@ -1,0 +1,25 @@
+{
+  "id": "110-cli-jobs-run-now-no-wait",
+  "topic": "Раздел 1 · Developing Code (Lakeflow Jobs CLI)",
+  "question": "CI-скрипт запускает двухчасовую job командой `databricks jobs run-now 123`. Шаг CI надолго блокируется в ожидании завершения запуска. Нужно только запустить job, получить run_id и сразу продолжить. Что сделать?",
+  "options": [
+    "Добавить `--idempotency-token`, чтобы команда возвращалась сразу после постановки запуска в очередь",
+    "Использовать `databricks jobs submit --timeout-seconds 60`",
+    "Добавить `--performance-target STANDARD`",
+    "Добавить флаг `--no-wait`: по умолчанию команда ждёт состояния TERMINATED или SKIPPED (до `--timeout`, по умолчанию 20m)"
+  ],
+  "correct": "D",
+  "explanation": "`run-now`: «Run a job and return the run_id of the triggered run». Флаг `--no-wait`: «do not wait to reach TERMINATED or SKIPPED state»; без него команда ждёт до `--timeout` (default 20m0s). Ловушка A: `--idempotency-token` лишь гарантирует идемпотентность запросов запуска, ожидание не отключает. B создаёт разовый запуск без job, а `--timeout-seconds` — таймаут самого запуска. C — режим производительности serverless.\nЦель гайда: Create and automate ETL workloads using Lakeflow Jobs via the UI, API, and CLI.",
+  "topic_en": "Section 1 · Developing Code (Lakeflow Jobs CLI)",
+  "question_en": "A CI script starts a two-hour job with `databricks jobs run-now 123`. The CI step stays blocked waiting for the run to finish. You only need to trigger the job, get the run_id and continue immediately. What do you do?",
+  "options_en": [
+    "Add `--idempotency-token` so the command returns right after the run is queued",
+    "Use `databricks jobs submit --timeout-seconds 60`",
+    "Add `--performance-target STANDARD`",
+    "Add the `--no-wait` flag: by default the command waits for TERMINATED or SKIPPED state (up to `--timeout`, 20m by default)"
+  ],
+  "explanation_en": "`run-now`: «Run a job and return the run_id of the triggered run». The `--no-wait` flag: «do not wait to reach TERMINATED or SKIPPED state»; without it the command waits up to `--timeout` (default 20m0s). Trap A: `--idempotency-token` only guarantees idempotency of run requests and doesn't disable waiting. B creates a one-time run without a job, and `--timeout-seconds` is a timeout for the run itself. C is the serverless performance mode.\nGuide objective: Create and automate ETL workloads using Lakeflow Jobs via the UI, API, and CLI.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/dev-tools/cli/reference/jobs-commands"
+  ]
+}
