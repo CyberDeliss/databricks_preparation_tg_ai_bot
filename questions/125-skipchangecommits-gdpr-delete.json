@@ -1,0 +1,25 @@
+{
+  "id": "125-skipchangecommits-gdpr-delete",
+  "topic": "Раздел 6 · Security & Compliance (GDPR purge)",
+  "question": "`bronze_events` (Delta, партиционирована по event_date) читается Structured Streaming-джобом в `silver_events`. По GDPR-запросу выполнили `DELETE FROM bronze_events WHERE user_id = 42` — стрим упал. Как правильно продолжить, соблюдая удаление?",
+  "options": [
+    "Добавить `.option(\"ignoreDeletes\", \"true\")` к чтению bronze — удаление само распространится в silver",
+    "Добавить `.option(\"skipChangeCommits\", \"true\")` к чтению bronze и отдельно удалить пользователя из `silver_events`",
+    "Выполнить `VACUUM bronze_events RETAIN 0 HOURS` и перезапустить стрим",
+    "Добавить `.option(\"ignoreChanges\", \"true\")` — изменённые строки корректно удалятся в silver"
+  ],
+  "correct": "B",
+  "explanation": "Delta-источник стрима падает при UPDATE/DELETE/MERGE. skipChangeCommits позволяет «ignore transactions that delete or modify existing records», но «Does not propagate changes and only processes appends» — поэтому из silver удаляем отдельно (пример GDPR в доке именно такой). Ловушка A: ignoreDeletes «only handles transactions that delete data at partition boundaries», а здесь удаление по user_id, не по партиции. D: ignoreChanges устарел и переотправляет переписанные файлы (дубликаты), удаления не распространяет. C не связан с падением стрима.\nЦель гайда: Implement a data purging strategy that satisfies data retention and deletion policies (e.g., GDPR right-to-erasure, GDPR right-to-be-forgotten deletion) using Delta Lake and Unity Catalog features.",
+  "topic_en": "Section 6 · Security & Compliance (GDPR purge)",
+  "question_en": "`bronze_events` (Delta, partitioned by event_date) is read by a Structured Streaming job into `silver_events`. For a GDPR request you ran `DELETE FROM bronze_events WHERE user_id = 42` — the stream failed. How do you continue correctly while honoring the deletion?",
+  "options_en": [
+    "Add `.option(\"ignoreDeletes\", \"true\")` to the bronze read — the deletion propagates to silver by itself",
+    "Add `.option(\"skipChangeCommits\", \"true\")` to the bronze read and separately delete the user from `silver_events`",
+    "Run `VACUUM bronze_events RETAIN 0 HOURS` and restart the stream",
+    "Add `.option(\"ignoreChanges\", \"true\")` — changed rows are correctly deleted in silver"
+  ],
+  "explanation_en": "A Delta streaming source fails on UPDATE/DELETE/MERGE. skipChangeCommits lets you «ignore transactions that delete or modify existing records», but it «Does not propagate changes and only processes appends» — so you delete from silver separately (the docs' GDPR example does exactly this). Trap A: ignoreDeletes «only handles transactions that delete data at partition boundaries», while here the delete is by user_id, not by partition. D: ignoreChanges is deprecated and re-emits rewritten files (duplicates) without propagating deletes. C has nothing to do with the stream failure.\nGuide objective: Implement a data purging strategy that satisfies data retention and deletion policies (e.g., GDPR right-to-erasure, GDPR right-to-be-forgotten deletion) using Delta Lake and Unity Catalog features.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/structured-streaming/delta-lake"
+  ]
+}

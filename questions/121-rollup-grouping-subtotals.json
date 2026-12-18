@@ -1,0 +1,26 @@
+{
+  "id": "121-rollup-grouping-subtotals",
+  "topic": "Раздел 3 · Data Manipulation (aggregations)",
+  "question": "Отчёт по `sales(region, city, amount)` должен содержать суммы по (region, city), подытоги по region и общий итог — но не итоги по city поперёк регионов. В данных бывают строки с city = NULL, и их нельзя путать с подытогами. Какой запрос подходит?",
+  "options": [
+    "`GROUP BY CUBE(region, city)`, подытоги определять по `grouping(city) = 1`",
+    "`GROUP BY ROLLUP(region, city)`, подытоги определять по `grouping(city) = 1`",
+    "`GROUP BY ROLLUP(region, city)`, подытоги определять по `city IS NULL`",
+    "`GROUP BY GROUPING SETS ((region, city), (city), ())`"
+  ],
+  "correct": "B",
+  "explanation": "ROLLUP(region, city) = GROUPING SETS((region, city), (region), ()): «The N elements of a ROLLUP specification result in N+1 GROUPING SETS». grouping(col) возвращает 1, «if the row represents a subtotal over the grouping of col». Ловушка C: в строке подытога city тоже NULL, поэтому `city IS NULL` смешает подытоги с настоящими NULL-городами. A: CUBE даёт 2^N наборов, включая лишний (city). D тоже содержит (city) и не даёт подытогов по region.\nЦель гайда: Apply advanced data transformations, including window functions, joins, and aggregations, using Spark SQL and PySpark to process large datasets.",
+  "topic_en": "Section 3 · Data Manipulation (aggregations)",
+  "question_en": "A report on `sales(region, city, amount)` must contain sums per (region, city), subtotals per region and a grand total — but not per-city totals across regions. Some rows have city = NULL, and they must not be confused with subtotals. Which query fits?",
+  "options_en": [
+    "`GROUP BY CUBE(region, city)`, detect subtotals with `grouping(city) = 1`",
+    "`GROUP BY ROLLUP(region, city)`, detect subtotals with `grouping(city) = 1`",
+    "`GROUP BY ROLLUP(region, city)`, detect subtotals with `city IS NULL`",
+    "`GROUP BY GROUPING SETS ((region, city), (city), ())`"
+  ],
+  "explanation_en": "ROLLUP(region, city) = GROUPING SETS((region, city), (region), ()): «The N elements of a ROLLUP specification result in N+1 GROUPING SETS». grouping(col) returns 1 «if the row represents a subtotal over the grouping of col». Trap C: in a subtotal row city is NULL too, so `city IS NULL` mixes subtotals with real NULL cities. A: CUBE gives 2^N sets, including the unwanted (city). D also has (city) and lacks the region subtotals.\nGuide objective: Apply advanced data transformations, including window functions, joins, and aggregations, using Spark SQL and PySpark to process large datasets.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-groupby",
+    "https://docs.databricks.com/aws/en/sql/language-manual/functions/grouping"
+  ]
+}

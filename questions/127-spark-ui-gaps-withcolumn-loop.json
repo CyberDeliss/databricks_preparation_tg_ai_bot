@@ -1,0 +1,25 @@
+{
+  "id": "127-spark-ui-gaps-withcolumn-loop",
+  "topic": "Раздел 8 · Debugging & Deploying (Spark UI)",
+  "question": "На classic-кластере в Spark UI на jobs timeline видны долгие промежутки, когда не работает ни один Spark job, а воркеры простаивают. В коде в цикле добавляются 300 столбцов через `df = df.withColumn(...)`. Что исправит проблему?",
+  "options": [
+    "Заменить цикл `withColumn()` одним `selectExpr()`/`select` (или SQL) со всеми выражениями",
+    "Увеличить число воркеров (max autoscaling)",
+    "Включить disk cache на кластере",
+    "Увеличить `spark.sql.shuffle.partitions`"
+  ],
+  "correct": "A",
+  "explanation": "Gap — это «a period when no Spark job is running»: драйвер в это время строит план, а воркеры простаивают. Одна из причин — сложный план: «calling withColumn() in a loop creates a very expensive plan». Рекомендация: «Use selectExpr() to combine multiple withColumn() calls into one expression» или переписать на SQL. Ловушка B: воркеры и так простаивают, узкое место — драйвер, добавление воркеров не поможет. C и D влияют на выполнение Spark job'ов, а не на время между ними. Похожие gaps даёт и не-Spark код: «Code that doesn't use Spark appears in the timeline as gaps».\nЦель гайда: Use event logs and the Spark UI to debug pipelines and Spark workloads.",
+  "topic_en": "Section 8 · Debugging & Deploying (Spark UI)",
+  "question_en": "On a classic cluster, the Spark UI jobs timeline shows long periods where no Spark job runs and the workers sit idle. The code adds 300 columns in a loop via `df = df.withColumn(...)`. What fixes the problem?",
+  "options_en": [
+    "Replace the `withColumn()` loop with a single `selectExpr()`/`select` (or SQL) holding all expressions",
+    "Increase the number of workers (max autoscaling)",
+    "Enable the disk cache on the cluster",
+    "Increase `spark.sql.shuffle.partitions`"
+  ],
+  "explanation_en": "A gap is «a period when no Spark job is running»: the driver is building the plan while workers sit idle. One cause is a complex plan: «calling withColumn() in a loop creates a very expensive plan». The recommendation: «Use selectExpr() to combine multiple withColumn() calls into one expression», or rewrite in SQL. Trap B: workers are already idle, the bottleneck is the driver, so more workers won't help. C and D affect how Spark jobs execute, not the time between them. Non-Spark code produces similar gaps: «Code that doesn't use Spark appears in the timeline as gaps».\nGuide objective: Use event logs and the Spark UI to debug pipelines and Spark workloads.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/spark-job-gaps"
+  ]
+}

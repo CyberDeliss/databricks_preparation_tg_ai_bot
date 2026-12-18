@@ -1,0 +1,25 @@
+{
+  "id": "120-federation-parallel-reads",
+  "topic": "Раздел 2 · Data Ingestion & Acquisition (Lakehouse Federation)",
+  "question": "Через foreign catalog `pg_cat` (Lakehouse Federation, PostgreSQL) на serverless SQL warehouse читается таблица `sales.orders` на 500 млн строк — медленно. Нужно, чтобы данные из источника читали несколько executor'ов одновременно. Что сделать?",
+  "options": [
+    "Добавить `WITH ('fetchSize' 100000)` к запросу",
+    "Создать в Databricks view поверх `pg_cat.sales.orders` и читать view с `numPartitions`",
+    "Задать `lowerBound`/`upperBound` как диапазон дат 2026 года вместо WHERE, чтобы читать только нужные строки",
+    "Читать с `WITH ('numPartitions' 8, 'partitionColumn' 'order_id', 'lowerBound' …, 'upperBound' …)`, где order_id — индексированный, равномерно распределённый столбец"
+  ],
+  "correct": "D",
+  "explanation": "Parallel reads задаются в `WITH` через numPartitions, partitionColumn, lowerBound, upperBound; столбец должен быть «Evenly distributed across the range» и желательно «An indexed column». Нужен pro/serverless warehouse или DBR 16.4 LTS+. Ловушка A: fetchSize позволяет читать «in batches, but not in parallel». C: границы «are used only to decide the partition stride, not for filtering the rows». B: «Parallel reads are not supported when querying a Databricks-created view» — view нужно создавать в самой БД-источнике.\nЦель гайда: Configure Lakehouse Federation with governance across supported source systems, applying UC permissions and connection-level credentials.",
+  "topic_en": "Section 2 · Data Ingestion & Acquisition (Lakehouse Federation)",
+  "question_en": "Through the foreign catalog `pg_cat` (Lakehouse Federation, PostgreSQL) on a serverless SQL warehouse, the 500-million-row table `sales.orders` is read slowly. You need several executors to read from the source concurrently. What do you do?",
+  "options_en": [
+    "Add `WITH ('fetchSize' 100000)` to the query",
+    "Create a view in Databricks over `pg_cat.sales.orders` and read the view with `numPartitions`",
+    "Set `lowerBound`/`upperBound` to the 2026 date range instead of WHERE, to read only the needed rows",
+    "Read with `WITH ('numPartitions' 8, 'partitionColumn' 'order_id', 'lowerBound' …, 'upperBound' …)`, where order_id is an indexed, evenly distributed column"
+  ],
+  "explanation_en": "Parallel reads are set in `WITH` via numPartitions, partitionColumn, lowerBound, upperBound; the column should be «Evenly distributed across the range» and ideally «An indexed column». It needs a pro/serverless warehouse or DBR 16.4 LTS+. Trap A: fetchSize reads «in batches, but not in parallel». C: the bounds «are used only to decide the partition stride, not for filtering the rows». B: «Parallel reads are not supported when querying a Databricks-created view» — create the view in the source database instead.\nGuide objective: Configure Lakehouse Federation with governance across supported source systems, applying UC permissions and connection-level credentials.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/query-federation/performance-recommendations"
+  ]
+}

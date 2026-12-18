@@ -1,0 +1,25 @@
+{
+  "id": "124-qp-exploding-join-insight",
+  "topic": "Раздел 5 · Cost & Performance (query profile)",
+  "question": "Во вкладке Performance insights профиля медленного запроса на SQL warehouse указан insight EXPLODING_JOIN для джойна `orders` и `shipments`. Что делать в первую очередь?",
+  "options": [
+    "Проверить условие джойна (например, не пропущена ли часть составного ключа) и/или сократить входные строки с обеих сторон",
+    "Увеличить размер SQL warehouse, чтобы джойну хватило памяти",
+    "Выполнить OPTIMIZE на обеих таблицах, чтобы уплотнить мелкие файлы",
+    "Увеличить максимальное число кластеров warehouse"
+  ],
+  "correct": "A",
+  "explanation": "EXPLODING_JOIN: «The join produces significantly more rows than it reads». Рекомендация — определить нужное подмножество результата и изменить условие джойна или уменьшить входные строки с обеих сторон. Ловушка B: увеличение warehouse — рекомендация для DATA_SPILL («the data did not fit in memory»), оно не уберёт лишние строки. C относится к DATA_FILE_SIZE (много мелких файлов), D — к EXCESSIVE_QUEUE_TIME. Insights видны в query history и во вкладке Performance insights профиля запроса.\nЦель гайда: Use the query profile to identify performance bottlenecks, such as data-skipping inefficiencies, join strategies, and shuffle operations.",
+  "topic_en": "Section 5 · Cost & Performance (query profile)",
+  "question_en": "In the Performance insights tab of a slow query's profile on a SQL warehouse, the EXPLODING_JOIN insight is shown for the join of `orders` and `shipments`. What should you do first?",
+  "options_en": [
+    "Check the join condition (e.g., whether part of a composite key is missing) and/or reduce the input rows on both sides",
+    "Increase the SQL warehouse size so the join has enough memory",
+    "Run OPTIMIZE on both tables to compact small files",
+    "Increase the warehouse's maximum number of clusters"
+  ],
+  "explanation_en": "EXPLODING_JOIN: «The join produces significantly more rows than it reads». The recommendation is to determine the subset of results you need and change the join condition or reduce the input rows on both sides. Trap B: a bigger warehouse is the DATA_SPILL remedy («the data did not fit in memory») and does not remove the extra rows. C is for DATA_FILE_SIZE (many small files), D for EXCESSIVE_QUEUE_TIME. Insights are shown in query history and in the query profile's Performance insights tab.\nGuide objective: Use the query profile to identify performance bottlenecks, such as data-skipping inefficiencies, join strategies, and shuffle operations.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/sql/user/queries/performance-insights"
+  ]
+}

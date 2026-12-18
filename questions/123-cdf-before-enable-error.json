@@ -1,0 +1,25 @@
+{
+  "id": "123-cdf-before-enable-error",
+  "topic": "Раздел 5 · Cost & Performance (CDF)",
+  "question": "Таблица `silver_orders` существует с версии 0. На версии 120 выполнили `ALTER TABLE ... SET TBLPROPERTIES (delta.enableChangeDataFeed = true)`, сейчас версия 150. Downstream-job запускает `SELECT * FROM table_changes('silver_orders', 100, 150)`. Что произойдёт?",
+  "options": [
+    "Вернутся изменения 100–150: для версий 100–119 они будут восстановлены из transaction log",
+    "Запрос молча вернёт только изменения 120–150",
+    "Для версий 100–119 вернутся только insert, для 120–150 — все типы изменений",
+    "Запрос упадёт с ошибкой: CDF записывает изменения только после включения, начальная версия должна быть не раньше включения CDF"
+  ],
+  "correct": "D",
+  "explanation": "В доке: CDF «only records changes that occur after change data feed was enabled», и «If you specify a version before change data feed was enabled, it raises an error». Значит, начинать нужно с версии 120 и позже. Ловушка B: молчаливого «обрезания» диапазона нет — это ошибка. A и C неверны: для версий до включения CDF данных об изменениях просто нет. Строки CDF содержат _change_type (insert, update_preimage, update_postimage, delete), _commit_version и _commit_timestamp.\nЦель гайда: Apply Change Data Feed (CDF) to expose row-level changes (updates/deletes) for efficient incremental downstream processing.",
+  "topic_en": "Section 5 · Cost & Performance (CDF)",
+  "question_en": "The table `silver_orders` exists since version 0. At version 120 you ran `ALTER TABLE ... SET TBLPROPERTIES (delta.enableChangeDataFeed = true)`; the current version is 150. A downstream job runs `SELECT * FROM table_changes('silver_orders', 100, 150)`. What happens?",
+  "options_en": [
+    "Changes 100–150 are returned: for versions 100–119 they are reconstructed from the transaction log",
+    "The query silently returns only changes 120–150",
+    "For versions 100–119 only inserts are returned, for 120–150 all change types",
+    "The query fails with an error: CDF records changes only after it is enabled, so the start version must not precede enabling CDF"
+  ],
+  "explanation_en": "The docs: CDF «only records changes that occur after change data feed was enabled», and «If you specify a version before change data feed was enabled, it raises an error». So you must start at version 120 or later. Trap B: there is no silent trimming of the range — it is an error. A and C are wrong: for versions before CDF was enabled there is no change data at all. CDF rows carry _change_type (insert, update_preimage, update_postimage, delete), _commit_version and _commit_timestamp.\nGuide objective: Apply Change Data Feed (CDF) to expose row-level changes (updates/deletes) for efficient incremental downstream processing.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/tables/features/change-data-feed"
+  ]
+}

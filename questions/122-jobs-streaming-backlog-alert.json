@@ -1,0 +1,26 @@
+{
+  "id": "122-jobs-streaming-backlog-alert",
+  "topic": "Раздел 4 · Monitoring & Alerting (Lakeflow Jobs)",
+  "question": "Notebook-задача в Lakeflow Job запускает Structured Streaming из Kafka и заканчивается на `query.awaitTermination()`. Дежурные хотят уведомление, когда отставание (backlog) от Kafka растёт. Что верно?",
+  "options": [
+    "Streaming backlog настраивается только для pipeline task; для notebook task доступен лишь Run duration",
+    "Уведомление уходит сразу, как только один micro-batch превысил порог, и затем после каждого следующего micro-batch",
+    "Добавить порог метрики Streaming backlog и уведомление; оно срабатывает, когда средний backlog за 10 минут выше порога (повтор не чаще раза в 30 минут). `awaitTermination()` из job убрать",
+    "Jobs не умеют следить за backlog — нужен SQL alert по system tables"
+  ],
+  "correct": "C",
+  "explanation": "В доке: notifications are sent, when «the average backlog over a 10-minute period exceeds the defined threshold», затем Databricks ждёт 30 минут перед следующим сообщением. Jobs должен видеть активный streaming query: «Do not use awaitTermination() in jobs». Ловушка B — порог оценивается по среднему за 10 минут, а не по одному micro-batch. A наоборот: «Streaming backlog notifications aren't supported for pipeline tasks». D неверно — это встроенная функция Jobs (streaming observability, Public Preview).\nЦель гайда: Use Lakeflow Jobs UI and Jobs API to monitor job status and performance metrics.",
+  "topic_en": "Section 4 · Monitoring & Alerting (Lakeflow Jobs)",
+  "question_en": "A notebook task in a Lakeflow Job runs Structured Streaming from Kafka and ends with `query.awaitTermination()`. On-call wants a notification when the Kafka backlog grows. Which statement is correct?",
+  "options_en": [
+    "Streaming backlog can be configured only for a pipeline task; a notebook task only has Run duration",
+    "The notification goes out as soon as a single micro-batch exceeds the threshold, and then after every following micro-batch",
+    "Add a Streaming backlog metric threshold and a notification; it fires when the 10-minute average backlog exceeds the threshold (repeats at most every 30 minutes). Remove `awaitTermination()` from the job",
+    "Jobs cannot track backlog — you need a SQL alert on system tables"
+  ],
+  "explanation_en": "The docs: notifications are sent when «the average backlog over a 10-minute period exceeds the defined threshold», then Databricks waits 30 minutes before the next message. Jobs must be able to track the active streaming query: «Do not use awaitTermination() in jobs». Trap B: the threshold is evaluated on a 10-minute average, not on a single micro-batch. A is the opposite: «Streaming backlog notifications aren't supported for pipeline tasks». D is wrong — it is a built-in Jobs feature (streaming observability, Public Preview).\nGuide objective: Use Lakeflow Jobs UI and Jobs API to monitor job status and performance metrics.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/jobs/notifications",
+    "https://docs.databricks.com/aws/en/jobs/configure-job"
+  ]
+}

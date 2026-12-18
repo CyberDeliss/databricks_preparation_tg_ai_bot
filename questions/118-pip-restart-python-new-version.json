@@ -1,0 +1,25 @@
+{
+  "id": "118-pip-restart-python-new-version",
+  "topic": "Раздел 1 · Developing Code (dependencies)",
+  "question": "В ноутбуке выполнили `%pip install pandas==2.2.3`, но в следующей ячейке `import pandas; pandas.__version__` по-прежнему показывает предустановленную в Databricks Runtime версию. Что сделать?",
+  "options": [
+    "Сначала `%pip uninstall pandas`, чтобы удалить версию из Runtime, затем установить 2.2.3 заново",
+    "Перезапустить кластер — после рестарта notebook-scoped библиотека подхватится автоматически",
+    "После `%pip install` вызвать `dbutils.library.restartPython()` и затем импортировать pandas заново",
+    "Ничего не выйдет: notebook-scoped библиотеки не могут менять версию предустановленного пакета, нужен другой Databricks Runtime"
+  ],
+  "correct": "C",
+  "explanation": "Уже загруженный в Python-процесс модуль не перечитывается: в доке «you may need to use dbutils.library.restartPython() to see the new packages». Ловушка A: «You cannot uninstall a library that is included in» Databricks Runtime — `%pip uninstall` лишь возвращает версию Runtime. B неверно: notebook-scoped библиотеки не переживают сессию, после рестарта их нужно ставить заново. D неверно: другую версию поверх предустановленной поставить можно, именно поэтому uninstall «откатывает» к версии Runtime.\nЦель гайда: Apply troubleshooting techniques to dependency conflicts and installation failures for external libraries (PyPI, local wheels, source archives) across serverless, pipeline, and bundle-deployed environments.",
+  "topic_en": "Section 1 · Developing Code (dependencies)",
+  "question_en": "In a notebook you ran `%pip install pandas==2.2.3`, but in the next cell `import pandas; pandas.__version__` still shows the version preinstalled in Databricks Runtime. What should you do?",
+  "options_en": [
+    "First run `%pip uninstall pandas` to remove the Runtime version, then install 2.2.3 again",
+    "Restart the cluster — after the restart the notebook-scoped library is picked up automatically",
+    "After `%pip install`, call `dbutils.library.restartPython()` and then import pandas again",
+    "It cannot work: notebook-scoped libraries cannot change the version of a preinstalled package, a different Databricks Runtime is needed"
+  ],
+  "explanation_en": "A module already loaded into the Python process is not reloaded: the docs say «you may need to use dbutils.library.restartPython() to see the new packages». Trap A: «You cannot uninstall a library that is included in» Databricks Runtime — `%pip uninstall` only reverts to the Runtime version. B is wrong: notebook-scoped libraries do not survive the session and must be reinstalled after a restart. D is wrong: you can install a different version over a preinstalled one, which is why uninstall «reverts» to the Runtime version.\nGuide objective: Apply troubleshooting techniques to dependency conflicts and installation failures for external libraries (PyPI, local wheels, source archives) across serverless, pipeline, and bundle-deployed environments.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/libraries/notebooks-python-libraries"
+  ]
+}

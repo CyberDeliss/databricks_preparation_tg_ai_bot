@@ -1,0 +1,25 @@
+{
+  "id": "119-ldp-unit-test-mock-cloud-path",
+  "topic": "Раздел 1 · Developing Code (testing)",
+  "question": "Вы пишете unit-тест для Lakeflow-пайплайна через pipeline unit testing (`from pyspark.pipelines.testing import TestPipeline, test_spark`). bronze читает Auto Loader из `s3://raw/events/`, silver джойнит его с таблицей `prod.crm.customers` (по имени). Мок customers создан через `test_spark.createDataFrame(...).write.saveAsTable(...)`. Что ещё нужно, чтобы тест не читал продовые данные?",
+  "options": [
+    "Перенаправить Auto Loader через `mock_cloud_path(test_spark, \"s3://raw/events/\", <путь к моку>)` — изоляция работает только для обращений к таблицам по имени",
+    "Ничего: `test_spark` изолирует все чтения, включая пути в облаке и коннекторы",
+    "Запускать тест с full refresh, чтобы пайплайн не использовал продовые checkpoint'ы",
+    "Добавить в тест `REVOKE` доступа к `s3://raw` для тестового пользователя перед запуском"
+  ],
+  "correct": "A",
+  "explanation": "В доке: «Isolation redirects only operations that reference a table by name». Для Auto Loader есть `mock_cloud_path`, который «Redirects an Auto Loader source that reads cloud_path to read mock_path»; без него чтение «returns real production data instead of your mock». Ловушка B — как раз то, от чего предупреждает дока: пути и коннекторы (например Kafka) не изолируются. C: «Full refresh is not supported: Only selective refresh is available». D: GRANT/REVOKE в тестах не поддерживаются. Функция в статусе Beta, нужен triggered-режим и Databricks Runtime 18.1+.\nЦель гайда: Develop unit and integration tests using assertDataFrameEqual, assertSchemaEqual, DataFrame.transform, and testing frameworks to ensure code correctness.",
+  "topic_en": "Section 1 · Developing Code (testing)",
+  "question_en": "You write a unit test for a Lakeflow pipeline using pipeline unit testing (`from pyspark.pipelines.testing import TestPipeline, test_spark`). bronze reads with Auto Loader from `s3://raw/events/`, silver joins it with the table `prod.crm.customers` (by name). A customers mock is created via `test_spark.createDataFrame(...).write.saveAsTable(...)`. What else is needed so the test does not read production data?",
+  "options_en": [
+    "Redirect Auto Loader with `mock_cloud_path(test_spark, \"s3://raw/events/\", <mock path>)` — isolation only covers table references by name",
+    "Nothing: `test_spark` isolates all reads, including cloud paths and connectors",
+    "Run the test with full refresh so the pipeline does not use production checkpoints",
+    "Add a `REVOKE` of access to `s3://raw` for the test user in the test before the run"
+  ],
+  "explanation_en": "The docs: «Isolation redirects only operations that reference a table by name». For Auto Loader there is `mock_cloud_path`, which «Redirects an Auto Loader source that reads cloud_path to read mock_path»; without it the read «returns real production data instead of your mock». Trap B is exactly what the docs warn about: paths and connectors (e.g., Kafka) are not isolated. C: «Full refresh is not supported: Only selective refresh is available». D: GRANT/REVOKE are not supported in tests. The feature is in Beta and needs triggered mode and Databricks Runtime 18.1+.\nGuide objective: Develop unit and integration tests using assertDataFrameEqual, assertSchemaEqual, DataFrame.transform, and testing frameworks to ensure code correctness.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/ldp/unit-testing"
+  ]
+}
