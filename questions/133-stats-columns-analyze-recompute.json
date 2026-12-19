@@ -1,0 +1,25 @@
+{
+  "id": "133-stats-columns-analyze-recompute",
+  "topic": "Раздел 5 · Cost & Performance (data skipping)",
+  "question": "Внешняя (external) Delta-таблица Unity Catalog имеет 60 столбцов; фильтр идёт по `region` — 45-му столбцу. Query profile показывает, что почти ничего не отсекается при сканировании. Инженер выполнил `ALTER TABLE ... SET TBLPROPERTIES ('delta.dataSkippingStatsColumns' = 'region, event_date')`, но запросы по старым данным всё так же читают почти все файлы. Что сделать?",
+  "options": [
+    "Выполнить `ANALYZE TABLE ... COMPUTE DELTA STATISTICS`: смена свойства не пересчитывает статистику уже записанных файлов",
+    "Подождать: predictive optimization сама пересчитает статистику для этой таблицы",
+    "Дополнительно задать `delta.dataSkippingNumIndexedCols = 50`, без него новое свойство не действует",
+    "Увеличить размер SQL warehouse: эффективность data skipping зависит от числа узлов"
+  ],
+  "correct": "A",
+  "explanation": "По умолчанию «statistics are collected on the first 32 columns» (для external-таблиц), поэтому у `region` статистики не было. `dataSkippingStatsColumns` задаёт список столбцов и «Supersedes dataSkippingNumIndexedCols», но «Updating these properties doesn't automatically recompute statistics for existing data». Для старых файлов нужен `ANALYZE TABLE table_name COMPUTE DELTA STATISTICS` (Databricks Runtime 14.3 LTS и выше). Ловушка B: predictive optimization работает только для managed-таблиц Unity Catalog, а таблица external. C неверно: StatsColumns и так имеет приоритет. D: размер вычислений не заменяет отсутствующую статистику по файлам.\nЦель гайда: Use the query profile to identify performance bottlenecks, such as data-skipping inefficiencies, join strategies, and shuffle operations.",
+  "topic_en": "Section 5 · Cost & Performance (data skipping)",
+  "question_en": "A Unity Catalog external Delta table has 60 columns; queries filter on `region`, the 45th column. The query profile shows almost nothing is pruned during scanning. An engineer ran `ALTER TABLE ... SET TBLPROPERTIES ('delta.dataSkippingStatsColumns' = 'region, event_date')`, but queries over existing data still read almost all files. What do you do?",
+  "options_en": [
+    "Run `ANALYZE TABLE ... COMPUTE DELTA STATISTICS`: changing the property doesn't recompute statistics for existing files",
+    "Wait: predictive optimization will recompute the statistics for this table by itself",
+    "Also set `delta.dataSkippingNumIndexedCols = 50`; without it the new property has no effect",
+    "Scale up the SQL warehouse: data skipping effectiveness depends on the number of nodes"
+  ],
+  "explanation_en": "By default «statistics are collected on the first 32 columns» (for external tables), so `region` had no statistics. `dataSkippingStatsColumns` sets the column list and «Supersedes dataSkippingNumIndexedCols», but «Updating these properties doesn't automatically recompute statistics for existing data». For existing files you need `ANALYZE TABLE table_name COMPUTE DELTA STATISTICS` (Databricks Runtime 14.3 LTS and above). Trap B: predictive optimization runs only on Unity Catalog managed tables, and this table is external. C is wrong: StatsColumns already takes precedence. D: more compute doesn't replace missing per-file statistics.\nGuide objective: Use the query profile to identify performance bottlenecks, such as data-skipping inefficiencies, join strategies, and shuffle operations.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/tables/data-skipping"
+  ]
+}

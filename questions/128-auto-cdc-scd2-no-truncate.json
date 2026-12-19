@@ -1,0 +1,25 @@
+{
+  "id": "128-auto-cdc-scd2-no-truncate",
+  "topic": "Раздел 1 · Developing Code (AUTO CDC)",
+  "question": "В Lakeflow Declarative Pipelines измерение customers ведётся через `dp.create_auto_cdc_flow()` с `stored_as_scd_type=2`, история изменений должна сохраняться. Источник CDC иногда присылает событие с `Operation = 'TRUNCATE'`. Коллега предлагает добавить `apply_as_truncates=expr(\"Operation = 'TRUNCATE'\")`. Что верно?",
+  "options": [
+    "Это сработает: при TRUNCATE у всех текущих версий строк проставится `__END_AT`, история сохранится",
+    "`apply_as_truncates` поддерживается только для SCD type 1; для SCD type 2 truncate не поддерживается",
+    "Это сработает, но только если также указан `apply_as_deletes`",
+    "`apply_as_truncates` работает с любым типом SCD, но требует `track_history_column_list`"
+  ],
+  "correct": "B",
+  "explanation": "В справочнике `create_auto_cdc_flow` сказано прямо: «The apply_as_truncates parameter is supported only for SCD type 1» и «SCD type 2 does not support truncate operations». Параметр означает событие, которое трактуется как полный `TRUNCATE` целевой таблицы. Ловушка A: звучит логично для SCD2 (закрыть версии), но такого поведения нет — для SCD type 2 параметр просто не поддерживается. `apply_as_deletes` (C) — отдельная настройка для DELETE, она не включает truncate. Значение по умолчанию — SCD type 1 («The default is SCD type 1»).\nЦель гайда: Implement CDC pipelines using AUTO CDC APIs (formerly APPLY CHANGES) in Lakeflow Declarative Pipelines, including SCD Type 1 and Type 2 via stored_as_scd_type.",
+  "topic_en": "Section 1 · Developing Code (AUTO CDC)",
+  "question_en": "In Lakeflow Declarative Pipelines the customers dimension is maintained with `dp.create_auto_cdc_flow()` and `stored_as_scd_type=2`; change history must be kept. The CDC source occasionally sends an event with `Operation = 'TRUNCATE'`. A colleague suggests adding `apply_as_truncates=expr(\"Operation = 'TRUNCATE'\")`. What is true?",
+  "options_en": [
+    "It works: on TRUNCATE all current row versions get `__END_AT` set and history is kept",
+    "`apply_as_truncates` is supported only for SCD type 1; SCD type 2 does not support truncate",
+    "It works, but only if `apply_as_deletes` is also set",
+    "`apply_as_truncates` works with any SCD type but requires `track_history_column_list`"
+  ],
+  "explanation_en": "The `create_auto_cdc_flow` reference says it directly: «The apply_as_truncates parameter is supported only for SCD type 1» and «SCD type 2 does not support truncate operations». The parameter marks an event to be treated as a full `TRUNCATE` of the target table. Trap A sounds plausible for SCD2 (close the versions), but there is no such behavior — the parameter simply isn't supported for SCD type 2. `apply_as_deletes` (C) is a separate setting for DELETE and does not enable truncate. The default is SCD type 1 («The default is SCD type 1»).\nGuide objective: Implement CDC pipelines using AUTO CDC APIs (formerly APPLY CHANGES) in Lakeflow Declarative Pipelines, including SCD Type 1 and Type 2 via stored_as_scd_type.",
+  "sources": [
+    "https://docs.databricks.com/gcp/dlt-ref/dlt-python-ref-apply-changes"
+  ]
+}

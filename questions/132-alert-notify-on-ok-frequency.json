@@ -1,0 +1,26 @@
+{
+  "id": "132-alert-notify-on-ok-frequency",
+  "topic": "Раздел 4 · Monitoring & Alerting (alerts)",
+  "question": "Алерт Databricks SQL следит за долей отклонённых записей. Дежурные хотят: (1) напоминания, пока проблема не устранена, и (2) отдельное сообщение, когда показатель снова в норме. Сейчас приходит только одно письмо при срабатывании. Что настроить?",
+  "options": [
+    "Создать второй алерт с обратным условием и отдельный job, который каждые 30 минут перезапускает первый",
+    "Задать notification frequency для повторных уведомлений до возврата в `OK` и включить «Notify on OK» в Advanced settings",
+    "Задать Empty result state = `OK`, тогда при восстановлении придёт уведомление",
+    "Переключить destination на webhook: только webhook получает события возврата в `OK`"
+  ],
+  "correct": "B",
+  "explanation": "На странице создания алерта: можно «set a notification frequency to repeat notifications until the alert returns to OK», а опция Notify on OK — «Send a notification when the alert returns as OK»; без неё при `OK` уведомление не отправляется. Ловушка C: Empty result state лишь задаёт статус, когда запрос вернул ноль строк («Set a special status to return when the query returns no results»), это не уведомление о восстановлении. A — лишняя самодельная схема. D: Notify on OK — настройка самого алерта в Advanced settings, а не особенность webhook. Оценки алерта дают `OK`, `TRIGGERED` или `ERROR`.\nЦель гайда: Use Databricks Lakehouse alerts to monitor governed business metrics, data quality and anomaly signals, usage and cost, SQL warehouse/query health, audit and security events, AI agent quality, and Lakeflow Job branching.",
+  "topic_en": "Section 4 · Monitoring & Alerting (alerts)",
+  "question_en": "A Databricks SQL alert watches the share of rejected records. On-call engineers want (1) reminders while the problem persists and (2) a separate message when the metric is back to normal. Today only one email arrives when it triggers. What do you configure?",
+  "options_en": [
+    "Create a second alert with the inverse condition and a job that re-runs the first one every 30 minutes",
+    "Set a notification frequency to repeat notifications until it returns to `OK`, and enable «Notify on OK» in Advanced settings",
+    "Set Empty result state = `OK`, so a notification is sent on recovery",
+    "Switch the destination to a webhook: only webhooks receive return-to-`OK` events"
+  ],
+  "explanation_en": "On the create-alert page you can «set a notification frequency to repeat notifications until the alert returns to OK», and the Notify on OK option is «Send a notification when the alert returns as OK»; without it nothing is sent on `OK`. Trap C: Empty result state only sets the status when the query returns zero rows («Set a special status to return when the query returns no results») — it is not a recovery notification. A is an unnecessary home-grown scheme. D: Notify on OK is a setting of the alert itself in Advanced settings, not a webhook feature. Alert evaluations resolve to `OK`, `TRIGGERED` or `ERROR`.\nGuide objective: Use Databricks Lakehouse alerts to monitor governed business metrics, data quality and anomaly signals, usage and cost, SQL warehouse/query health, audit and security events, AI agent quality, and Lakeflow Job branching.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/sql/user/alerts/create",
+    "https://docs.databricks.com/aws/en/sql/user/alerts/"
+  ]
+}

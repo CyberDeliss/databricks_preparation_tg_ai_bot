@@ -1,0 +1,25 @@
+{
+  "id": "134-abac-mv-refresh-owner-except",
+  "topic": "Раздел 6 · Security & Compliance (ABAC)",
+  "question": "На каталог prod повешена ABAC-политика, маскирующая столбцы с governed tag `pii` для всех, кроме группы `pii_readers`. Пайплайн, запущенный от сервисного принципала `etl_sp` (не входит в `pii_readers`), обновляет materialized view на этих таблицах. Пользователи из `pii_readers` видят в MV замаскированные значения. Что исправит ситуацию?",
+  "options": [
+    "Дать `pii_readers` право SELECT на materialized view",
+    "Снять тег `pii` со столбцов MV — тогда маска перестанет применяться при чтении",
+    "Перезапустить refresh от имени пользователя из `pii_readers` один раз вручную",
+    "Добавить `etl_sp` (run-as identity пайплайна) в `EXCEPT` политик на исходных таблицах; доступ конечных пользователей определяет `TO`"
+  ],
+  "correct": "D",
+  "explanation": "При refresh пайплайн «evaluates policies using the pipeline owner's or run-as identity». Если эта identity подпадает под политику, то MV «permanently contains masked or filtered data» — маскирование уже «запечено» в данных. Рекомендация: «add the pipeline owner or run-as identity to the EXCEPT clause» политик на всех читаемых таблицах, а `TO` задаёт, кто получает маскированные данные. Ловушка A: SELECT не поможет — в самой MV уже лежат замаскированные значения. B: данные в MV остаются замаскированными. C: разовая ручная мера, следующий плановый refresh от `etl_sp` снова замаскирует данные.\nЦель гайда: Apply attribute-based access control (ABAC) policies with governed tags to enforce row filters and column masks at scale.",
+  "topic_en": "Section 6 · Security & Compliance (ABAC)",
+  "question_en": "An ABAC policy on catalog prod masks columns with the governed tag `pii` for everyone except the `pii_readers` group. A pipeline running as the service principal `etl_sp` (not in `pii_readers`) refreshes a materialized view over these tables. Users in `pii_readers` see masked values in the MV. What fixes this?",
+  "options_en": [
+    "Grant `pii_readers` SELECT on the materialized view",
+    "Remove the `pii` tag from the MV columns so the mask no longer applies on read",
+    "Manually re-run the refresh once as a user from `pii_readers`",
+    "Add `etl_sp` (the pipeline's run-as identity) to the `EXCEPT` clause of the policies on the source tables; end users are governed by `TO`"
+  ],
+  "explanation_en": "On refresh the pipeline «evaluates policies using the pipeline owner's or run-as identity». If that identity is subject to the policy, the MV «permanently contains masked or filtered data» — the masking is baked into the data. The recommendation: «add the pipeline owner or run-as identity to the EXCEPT clause» of the policies on all tables read, while `TO` specifies who receives masked data. Trap A: SELECT won't help — the MV itself already holds masked values. B: the data in the MV stays masked. C is a one-off manual step; the next scheduled refresh as `etl_sp` masks the data again.\nGuide objective: Apply attribute-based access control (ABAC) policies with governed tags to enforce row filters and column masks at scale.",
+  "sources": [
+    "https://docs.databricks.com/gcp/en/data-governance/unity-catalog/abac/requirements"
+  ]
+}

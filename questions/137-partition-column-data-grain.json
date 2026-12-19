@@ -1,0 +1,25 @@
+{
+  "id": "137-partition-column-data-grain",
+  "topic": "Раздел 9 · Data Modeling (table layout)",
+  "question": "Таблица событий объёмом ~200 TB растёт на ~400 GB в день, запросы фильтруют по дню. Внешний движок требует, чтобы таблица оставалась партиционированной. Какой столбец партиционирования соответствует рекомендациям Databricks?",
+  "options": [
+    "`event_date` (дата события): низкая, известная кардинальность, в каждой партиции заметно больше 1 GB",
+    "`event_ts` (timestamp с точностью до секунды): максимально точная фильтрация",
+    "`user_id` (десятки миллионов значений): запросы часто ищут конкретного пользователя",
+    "`event_minute` (минута события): больше партиций — больше параллелизма"
+  ],
+  "correct": "A",
+  "explanation": "Гайд по партиционированию: «Partitioning works well only for low or known cardinality fields» (не для высококардинальных, например timestamp), и нужно «verify that each partition contains at least 1 GB of data». Дата при ~400 GB/день даёт крупные партиции и совпадает с гранулярностью фильтров. Ловушка B: timestamp кажется точнее, но даёт огромное число крошечных партиций. C — высокая кардинальность. D: ~400 GB / 1440 минут ≈ 280 MB, меньше 1 GB на партицию. Для таблиц без такого ограничения Databricks рекомендует liquid clustering («Databricks recommends liquid clustering for all managed tables»).\nЦель гайда: Design scalable Delta/Iceberg table layouts for large data assets by mapping partitioning to data grain, aligning clustering to relationship access patterns, and maintaining balanced file sizes through compaction.",
+  "topic_en": "Section 9 · Data Modeling (table layout)",
+  "question_en": "An events table of ~200 TB grows by ~400 GB per day; queries filter by day. An external engine requires the table to stay partitioned. Which partition column follows Databricks guidance?",
+  "options_en": [
+    "`event_date` (the event date): low, known cardinality, each partition well above 1 GB",
+    "`event_ts` (timestamp to the second): the most precise filtering",
+    "`user_id` (tens of millions of values): queries often look up one user",
+    "`event_minute` (the event minute): more partitions mean more parallelism"
+  ],
+  "explanation_en": "The partitioning guide: «Partitioning works well only for low or known cardinality fields» (not high-cardinality ones such as timestamps), and you should «verify that each partition contains at least 1 GB of data». A date at ~400 GB/day yields large partitions and matches the filter grain. Trap B: a timestamp looks more precise but creates a huge number of tiny partitions. C is high cardinality. D: ~400 GB / 1440 minutes ≈ 280 MB, below 1 GB per partition. For tables without such a constraint Databricks recommends liquid clustering («Databricks recommends liquid clustering for all managed tables»).\nGuide objective: Design scalable Delta/Iceberg table layouts for large data assets by mapping partitioning to data grain, aligning clustering to relationship access patterns, and maintaining balanced file sizes through compaction.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/tables/partitions"
+  ]
+}

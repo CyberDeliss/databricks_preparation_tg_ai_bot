@@ -1,0 +1,25 @@
+{
+  "id": "135-uc-tags-no-sensitive-values",
+  "topic": "Раздел 7 · Data Governance (tags)",
+  "question": "Дата-стюард хочет для удобства поиска повесить на таблицы тег `owner_contact` со значением — личным телефоном и email ответственного сотрудника. Что говорит документация Databricks о таком использовании тегов Unity Catalog?",
+  "options": [
+    "Это допустимо: значения тегов шифруются и видны только тем, у кого есть APPLY TAG",
+    "Это допустимо, если тег сделать governed tag — тогда значение скрыто от остальных",
+    "Так делать нельзя: данные тегов хранятся открытым текстом и могут реплицироваться глобально",
+    "Так можно, но только на уровне столбцов — там теги не наследуются и не видны в поиске"
+  ],
+  "correct": "C",
+  "explanation": "Страница о тегах предупреждает: «Tag data is stored as plain text and may be replicated globally» и «Do not use tag names, values, or descriptors that contain personal or sensitive information». Теги — метаданные для поиска и классификации; по ключам и значениям тегов ищут объекты в workspace (нужно точное совпадение терминов). Ловушка B: для governed tag право ASSIGN управляет тем, кто может назначать тег, но значение от этого не становится секретным. A: шифрования значений нет, APPLY TAG — право на назначение тега, а не на чтение.\nЦель гайда: Demonstrate understanding of Unity Catalog tags and comments as mechanisms for adding metadata to securable objects to improve data discoverability.",
+  "topic_en": "Section 7 · Data Governance (tags)",
+  "question_en": "To make search easier, a data steward wants to put a tag `owner_contact` on tables whose value is the responsible employee's personal phone and email. What do the Databricks docs say about using Unity Catalog tags this way?",
+  "options_en": [
+    "It's fine: tag values are encrypted and visible only to holders of APPLY TAG",
+    "It's fine if the tag is made a governed tag — then the value is hidden from others",
+    "Don't do it: tag data is stored as plain text and may be replicated globally",
+    "It's fine, but only at column level — tags there are not inherited and not searchable"
+  ],
+  "explanation_en": "The tags page warns: «Tag data is stored as plain text and may be replicated globally» and «Do not use tag names, values, or descriptors that contain personal or sensitive information». Tags are metadata for search and classification; objects can be found by tag keys and values in the workspace (exact term matching). Trap B: for a governed tag the ASSIGN privilege controls who may assign it, but that doesn't make the value secret. A: values aren't encrypted, and APPLY TAG is the right to assign a tag, not to read it.\nGuide objective: Demonstrate understanding of Unity Catalog tags and comments as mechanisms for adding metadata to securable objects to improve data discoverability.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/database-objects/tags"
+  ]
+}

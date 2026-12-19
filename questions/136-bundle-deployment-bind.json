@@ -1,0 +1,25 @@
+{
+  "id": "136-bundle-deployment-bind",
+  "topic": "Раздел 8 · Debugging & Deploying (Bundles)",
+  "question": "Production-пайплайн и job были созданы вручную в UI. Команда описала их в Declarative Automation Bundle и хочет, чтобы `databricks bundle deploy -t prod` управлял именно существующими ресурсами, без пересоздания пайплайна и потери данных. Что сделать перед деплоем?",
+  "options": [
+    "Ничего: при `bundle deploy` ресурсы с совпадающим именем автоматически подхватываются",
+    "Выполнить `databricks bundle deployment bind <key> <resource_id> -t prod` для каждого ресурса, затем `bundle deploy`",
+    "Удалить существующие ресурсы в UI и задеплоить bundle заново",
+    "Выполнить `databricks bundle deploy --force-lock`, чтобы перезаписать существующие ресурсы"
+  ],
+  "correct": "B",
+  "explanation": "`bundle deployment bind` служит, чтобы «Link bundle-defined resources to existing resources in the Databricks workspace»; после следующего `bundle deploy` «the existing Databricks resource in the workspace is updated based on the configuration». Важно: «Bind does not recreate data» — пайплайн деплоится без потери данных. Ловушка A: без bind «Databricks creates a new resource rather than updating the existing one» — появится дубликат. C теряет историю и данные. D: `--force-lock` лишь снимает блокировку деплоя, связи с ресурсами он не создаёт. ID job'а — число, ID пайплайна — UUID.\nЦель гайда: Deploy Databricks resources using Declarative Automation Bundles (formerly Databricks Asset Bundles).",
+  "topic_en": "Section 8 · Debugging & Deploying (Bundles)",
+  "question_en": "A production pipeline and a job were created manually in the UI. The team described them in a Declarative Automation Bundle and wants `databricks bundle deploy -t prod` to manage exactly those existing resources, without recreating the pipeline and losing data. What do you do before deploying?",
+  "options_en": [
+    "Nothing: `bundle deploy` automatically adopts resources with a matching name",
+    "Run `databricks bundle deployment bind <key> <resource_id> -t prod` for each resource, then `bundle deploy`",
+    "Delete the existing resources in the UI and deploy the bundle fresh",
+    "Run `databricks bundle deploy --force-lock` to overwrite the existing resources"
+  ],
+  "explanation_en": "`bundle deployment bind` is used to «Link bundle-defined resources to existing resources in the Databricks workspace»; after the next `bundle deploy` «the existing Databricks resource in the workspace is updated based on the configuration». Importantly, «Bind does not recreate data» — the pipeline is deployed without losing data. Trap A: without bind «Databricks creates a new resource rather than updating the existing one» — you get a duplicate. C loses history and data. D: `--force-lock` only overrides the deployment lock; it doesn't link resources. A job ID is numeric, a pipeline ID is a UUID.\nGuide objective: Deploy Databricks resources using Declarative Automation Bundles (formerly Databricks Asset Bundles).",
+  "sources": [
+    "https://docs.databricks.com/aws/en/dev-tools/cli/bundle-commands"
+  ]
+}

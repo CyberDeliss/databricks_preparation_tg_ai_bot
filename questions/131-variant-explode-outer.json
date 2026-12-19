@@ -1,0 +1,27 @@
+{
+  "id": "131-variant-explode-outer",
+  "topic": "Раздел 3 · Data Manipulation (VARIANT)",
+  "question": "Таблица orders хранит позиции заказа в VARIANT-столбце `items` (массив). Запрос `SELECT o.order_id, i.value FROM orders o, LATERAL variant_explode(o.items) i` теряет заказы, у которых `items` — NULL или пустой массив, а они нужны в отчёте с NULL вместо позиции. Что сделать?",
+  "options": [
+    "Обернуть `items` в `try_variant_get(items, '$', 'ARRAY<VARIANT>')`",
+    "Заменить `variant_explode` на `explode(items)`",
+    "Использовать `variant_explode_outer`: для NULL/пустого входа он вернёт одну строку из NULL",
+    "Добавить `WHERE items IS NOT NULL`"
+  ],
+  "correct": "C",
+  "explanation": "`variant_explode` возвращает строки со столбцами `pos`, `key`, `value`, но если вход NULL или не массив/объект — «no rows are produced»; пустой массив тоже не даёт строк. `variant_explode_outer` для NULL или массива без элементов: «a single row of NULLs is produced», поэтому заказ сохраняется. Ловушка A: приведение типа не меняет поведения генератора — NULL по-прежнему даст ноль строк. B: аргумент `explode` — «An ARRAY or MAP expression», а не VARIANT. D, наоборот, явно выкидывает нужные заказы.\nЦель гайда: Develop a model and query semi-structured data using the VARIANT data type and related functions (e.g., parse_json, variant_get).",
+  "topic_en": "Section 3 · Data Manipulation (VARIANT)",
+  "question_en": "The orders table stores order lines in a VARIANT column `items` (an array). The query `SELECT o.order_id, i.value FROM orders o, LATERAL variant_explode(o.items) i` loses orders whose `items` is NULL or an empty array, but the report needs them with NULL instead of a line. What do you do?",
+  "options_en": [
+    "Wrap `items` in `try_variant_get(items, '$', 'ARRAY<VARIANT>')`",
+    "Replace `variant_explode` with `explode(items)`",
+    "Use `variant_explode_outer`: for NULL/empty input it returns a single row of NULLs",
+    "Add `WHERE items IS NOT NULL`"
+  ],
+  "explanation_en": "`variant_explode` returns rows with `pos`, `key`, `value` columns, but if the input is NULL or not an array/object, «no rows are produced»; an empty array yields no rows either. For NULL or an array with no elements `variant_explode_outer` behaves differently: «a single row of NULLs is produced», so the order is kept. Trap A: a type cast doesn't change the generator's behavior — NULL still yields zero rows. B: `explode` takes «An ARRAY or MAP expression», not a VARIANT. D explicitly drops the orders you need.\nGuide objective: Develop a model and query semi-structured data using the VARIANT data type and related functions (e.g., parse_json, variant_get).",
+  "sources": [
+    "https://docs.databricks.com/aws/en/sql/language-manual/functions/variant_explode",
+    "https://docs.databricks.com/aws/en/sql/language-manual/functions/variant_explode_outer",
+    "https://docs.databricks.com/aws/en/sql/language-manual/functions/explode"
+  ]
+}

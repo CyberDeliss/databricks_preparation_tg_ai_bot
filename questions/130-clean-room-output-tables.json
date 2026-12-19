@@ -1,0 +1,25 @@
+{
+  "id": "130-clean-room-output-tables",
+  "topic": "Раздел 2 · Data Ingestion & Acquisition (Clean Rooms)",
+  "question": "Аналитик партнёра запустил в Databricks Clean Rooms одобренный notebook, который пишет результат в output table. Через неделю его коллега хочет дописать в эту таблицу строки и сделать её постоянным источником для отчёта. Что верно?",
+  "options": [
+    "Output table только для чтения и истекает через 30 дней после запуска; по умолчанию читать её может только тот, кто запускал notebook — нужно скопировать данные в свою таблицу",
+    "Output table — обычная managed-таблица в каталоге запустившего; коллеге нужно лишь право MODIFY",
+    "Output table хранится бессрочно, но писать в неё может только создатель clean room",
+    "Output table доступна всем участникам clean room на чтение и запись, пока clean room существует"
+  ],
+  "correct": "A",
+  "explanation": "Документация: «Output tables are read-only», «They expire 30 days after the notebook run completes», а читать по умолчанию может только запустивший: «who runs the notebook has default read access to the output table». Другим доступ даётся через привилегии Unity Catalog (SELECT, USE CATALOG, USE SCHEMA), и «Queries on output tables require serverless compute». Ловушка B: это не обычная таблица — записи в неё нет вовсе, MODIFY не поможет. C и D противоречат 30-дневному сроку и read-only.\nЦель гайда: Implement OpenSharing (D2D and Databricks-to-Open) and Clean Rooms for privacy-preserving collaboration.",
+  "topic_en": "Section 2 · Data Ingestion & Acquisition (Clean Rooms)",
+  "question_en": "A partner analyst ran an approved notebook in Databricks Clean Rooms that writes its result to an output table. A week later a colleague wants to append rows to that table and use it as a permanent source for a report. What is true?",
+  "options_en": [
+    "Output tables are read-only and expire 30 days after the run; by default only the notebook runner can read it — copy the data into your own table",
+    "An output table is an ordinary managed table in the runner's catalog; the colleague just needs MODIFY",
+    "An output table persists indefinitely, but only the clean room creator can write to it",
+    "An output table is readable and writable by all clean room collaborators while the clean room exists"
+  ],
+  "explanation_en": "The docs: «Output tables are read-only», «They expire 30 days after the notebook run completes», and by default only the runner can read it: «who runs the notebook has default read access to the output table». Others get access through Unity Catalog privileges (SELECT, USE CATALOG, USE SCHEMA), and «Queries on output tables require serverless compute». Trap B: it is not an ordinary table — there is no write access at all, so MODIFY won't help. C and D contradict the 30-day expiry and read-only nature.\nGuide objective: Implement OpenSharing (D2D and Databricks-to-Open) and Clean Rooms for privacy-preserving collaboration.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/clean-rooms/output-tables"
+  ]
+}

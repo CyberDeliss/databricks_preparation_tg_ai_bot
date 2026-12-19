@@ -1,0 +1,25 @@
+{
+  "id": "129-drop-dup-within-watermark",
+  "topic": "Раздел 1 · Developing Code (Structured Streaming)",
+  "question": "Поток событий из Kafka содержит дубликаты: продюсер при ретраях пересылает событие с тем же `event_id`, но с новым `event_time` (разница — до 10 минут). Нужно убрать такие дубликаты в Structured Streaming, не давая состоянию расти бесконечно. Что выбрать?",
+  "options": [
+    "`dropDuplicates(['event_id'])` без watermark",
+    "`withWatermark('event_time', '10 minutes').dropDuplicates(['event_id', 'event_time'])`",
+    "`dropDuplicatesWithinWatermark(['event_id'])` без `withWatermark`, задержка берётся по умолчанию",
+    "`withWatermark('event_time', '10 minutes').dropDuplicatesWithinWatermark(['event_id'])`"
+  ],
+  "correct": "D",
+  "explanation": "Для `dropDuplicatesWithinWatermark` ключом служат только переданные столбцы: «records with the same id and different event times are duplicates», а «The event-time column doesn't need to be one of them». Состояние по ключу очищается, когда watermark проходит время первой записи плюс задержку, поэтому задержку берут под ожидаемый разрыв между оригиналом и дубликатом. Ловушка B: у `dropDuplicates` каждый столбец входит в ключ, поэтому (id, 10:00) и (id, 10:05) — разные записи, дубликаты с новым временем не удалятся. A: без event-time столбца «State then grows with every new key». C: «You must define a watermark on the stream», иначе запрос не стартует.\nЦель гайда: Apply Structured Streaming stateful-processing semantics, including watermarks, output modes, foreachBatch, and checkpoints for fault-tolerant exactly-once state recovery.",
+  "topic_en": "Section 1 · Developing Code (Structured Streaming)",
+  "question_en": "A Kafka event stream contains duplicates: on retries the producer resends an event with the same `event_id` but a new `event_time` (up to 10 minutes later). You need to remove these duplicates in Structured Streaming without letting state grow forever. What do you choose?",
+  "options_en": [
+    "`dropDuplicates(['event_id'])` without a watermark",
+    "`withWatermark('event_time', '10 minutes').dropDuplicates(['event_id', 'event_time'])`",
+    "`dropDuplicatesWithinWatermark(['event_id'])` without `withWatermark`, using a default delay",
+    "`withWatermark('event_time', '10 minutes').dropDuplicatesWithinWatermark(['event_id'])`"
+  ],
+  "explanation_en": "For `dropDuplicatesWithinWatermark` only the passed columns form the key: «records with the same id and different event times are duplicates», and «The event-time column doesn't need to be one of them». A key's state is evicted when the watermark passes the first record's event time plus the delay, so the delay is set to the expected gap between an original and its duplicate. Trap B: with `dropDuplicates` every column is part of the key, so (id, 10:00) and (id, 10:05) are different records and the re-sent duplicates survive. A: without the event-time column «State then grows with every new key». C: «You must define a watermark on the stream», otherwise the query fails to start.\nGuide objective: Apply Structured Streaming stateful-processing semantics, including watermarks, output modes, foreachBatch, and checkpoints for fault-tolerant exactly-once state recovery.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/structured-streaming/deduplication"
+  ]
+}
