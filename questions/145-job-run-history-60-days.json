@@ -1,0 +1,26 @@
+{
+  "id": "145-job-run-history-60-days",
+  "topic": "Раздел 4 · Monitoring & Alerting (Lakeflow Jobs)",
+  "question": "Руководитель просит отчёт: доля неуспешных запусков каждого production job за последние 6 месяцев. На вкладке Runs и через Jobs API видны только запуски примерно за два последних месяца. Откуда взять данные?",
+  "options": [
+    "На вкладке Runs выбрать фильтр «last 180 days» — по умолчанию UI просто скрывает старые запуски",
+    "Из системной таблицы `system.lakeflow.job_run_timeline`: бесплатное хранение 395 дней; Databricks хранит историю запусков jobs только 60 дней",
+    "Вызвать Jobs API `runs/list` со `start_time_from` шесть месяцев назад — ограничение в 60 дней действует только в UI",
+    "Из `system.lakeflow.jobs`: там одна строка на каждый запуск со статусом"
+  ],
+  "correct": "B",
+  "explanation": "Страница мониторинга jobs: «Databricks retains run history for 60 days for both jobs and pipelines» — ограничение касается самой истории запусков, а не только UI, поэтому A и C (ловушка: кажется, что API «глубже» UI) не помогут. Справочник системных таблиц: у `job_run_timeline` «Free retention period» — 395 дней, так что 6 месяцев там есть — ответ B. D: `system.lakeflow.jobs` — SCD2-таблица определений jobs, а не запусков. Для долгого хранения самих результатов docs советуют «exporting results before they expire».\nЦель гайда: Use Lakeflow Jobs UI and Jobs API to monitor job status and performance metrics.",
+  "topic_en": "Section 4 · Monitoring & Alerting (Lakeflow Jobs)",
+  "question_en": "A manager asks for a report: the failure rate of each production job over the last 6 months. The Runs tab and the Jobs API show only about the last two months of runs. Where do you get the data?",
+  "options_en": [
+    "Pick the «last 180 days» filter on the Runs tab — by default the UI just hides older runs",
+    "From the system table `system.lakeflow.job_run_timeline`: free retention is 395 days, while Databricks keeps job run history for only 60 days",
+    "Call the Jobs API `runs/list` with `start_time_from` six months ago — the 60-day limit applies only to the UI",
+    "From `system.lakeflow.jobs`: it has one row per run with its status"
+  ],
+  "explanation_en": "The jobs monitoring page: «Databricks retains run history for 60 days for both jobs and pipelines» — the limit is on run history itself, not just the UI, so A and C (the trap: the API seems to reach further than the UI) do not help. The system tables reference gives `job_run_timeline` a «Free retention period» of 395 days, so 6 months are there: answer B. D: `system.lakeflow.jobs` is an SCD2 table of job definitions, not runs. To keep run results longer, the docs advise «exporting results before they expire».\nGuide objective: Use Lakeflow Jobs UI and Jobs API to monitor job status and performance metrics.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/jobs/monitor",
+    "https://docs.databricks.com/aws/en/admin/system-tables/jobs"
+  ]
+}

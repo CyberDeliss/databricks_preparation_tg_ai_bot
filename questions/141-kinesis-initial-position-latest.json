@@ -1,0 +1,26 @@
+{
+  "id": "141-kinesis-initial-position-latest",
+  "topic": "Раздел 2 · Data Ingestion & Acquisition (Kinesis)",
+  "question": "Новый streaming-запрос читает Amazon Kinesis (`spark.readStream.format(\"kinesis\")`) с указанием только `streamName` и `region`. В stream хранятся записи за 7 дней, и команда ожидала, что первый запуск загрузит их все, но в таблицу попадают только записи, пришедшие после старта. Что исправить в новом запросе?",
+  "options": [
+    "Указать `.option(\"startingOffsets\", \"earliest\")`",
+    "Указать `.option(\"initialPosition\", \"earliest\")` (или `trim_horizon`): по умолчанию `initialPosition` = `latest`",
+    "Указать `.option(\"failOnDataLoss\", \"false\")`, чтобы источник не пропускал старые записи",
+    "Ничего: Kinesis-источник всегда начинает с последней записи, старые данные можно получить только batch-чтением"
+  ],
+  "correct": "B",
+  "explanation": "Справочник опций Kinesis: `initialPosition` — «Where to start reading from in the stream», значение по умолчанию `latest`, допустимые значения `latest`, `trim_horizon`, `earliest`, `at_timestamp`; «`trim_horizon` is an alias for `earliest`». Поэтому без опции новый запрос стартует с конца stream, а для чтения всех хранимых записей нужен `earliest` — ответ B. Ловушка A: `startingOffsets` — опция Kafka-источника, а у Kinesis стартовую позицию задаёт `initialPosition`. C: `failOnDataLoss` управляет реакцией на потерянные/истёкшие записи, а не стартовой позицией. D опровергается самим наличием `earliest` и `at_timestamp`.\nЦель гайда: Develop data ingestion pipelines to ingest a variety of data formats, including Delta Lake, Parquet, JSON, Iceberg, CSV, and Binary from diverse sources such as message buses (Kafka, Kinesis, Pub/Sub) and cloud storage.",
+  "topic_en": "Section 2 · Data Ingestion & Acquisition (Kinesis)",
+  "question_en": "A new streaming query reads Amazon Kinesis (`spark.readStream.format(\"kinesis\")`) with only `streamName` and `region` set. The stream retains 7 days of records, and the team expected the first run to load all of them, but only records that arrived after the start land in the table. What should be fixed in the new query?",
+  "options_en": [
+    "Set `.option(\"startingOffsets\", \"earliest\")`",
+    "Set `.option(\"initialPosition\", \"earliest\")` (or `trim_horizon`): by default `initialPosition` is `latest`",
+    "Set `.option(\"failOnDataLoss\", \"false\")` so the source does not skip old records",
+    "Nothing: the Kinesis source always starts from the newest record; old data can only be read in batch"
+  ],
+  "explanation_en": "The Kinesis options reference: `initialPosition` is «Where to start reading from in the stream», default `latest`, valid values `latest`, `trim_horizon`, `earliest`, `at_timestamp`; «`trim_horizon` is an alias for `earliest`». So without the option a new query starts at the tip of the stream, and reading all retained records needs `earliest`: answer B. Trap A: `startingOffsets` is a Kafka source option; for Kinesis the start position is set by `initialPosition`. C: `failOnDataLoss` controls the reaction to lost/expired records, not the start position. D is refuted by the very existence of `earliest` and `at_timestamp`.\nGuide objective: Develop data ingestion pipelines to ingest a variety of data formats, including Delta Lake, Parquet, JSON, Iceberg, CSV, and Binary from diverse sources such as message buses (Kafka, Kinesis, Pub/Sub) and cloud storage.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/spark/api-options",
+    "https://docs.databricks.com/aws/en/connect/streaming/kinesis"
+  ]
+}

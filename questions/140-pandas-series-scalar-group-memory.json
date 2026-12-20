@@ -1,0 +1,25 @@
+{
+  "id": "140-pandas-series-scalar-group-memory",
+  "topic": "Раздел 1 · Developing Code (pandas UDF)",
+  "question": "Инженер написал Series to scalar pandas UDF `median_udf` и вызывает `df.groupBy(\"customer_id\").agg(median_udf(\"amount\"))`. На большинстве клиентов всё работает, но один клиент имеет ~400 млн строк, и задача падает с out-of-memory на executor. Какое объяснение верно?",
+  "options": [
+    "Нужно заменить её на обычную row-at-a-time Python UDF: она обрабатывает строки по одной и не держит группу в памяти",
+    "UDF должна возвращать `pd.Series`; при возврате скаляра Spark собирает группу на driver",
+    "Series to scalar UDF не поддерживаются в `groupBy.agg`, только в `select`, поэтому Spark выполняет её неоптимально",
+    "Series to scalar pandas UDF не поддерживает частичную агрегацию: все данные каждой группы загружаются в память"
+  ],
+  "correct": "D",
+  "explanation": "Документация pandas UDF: такой тип UDF «does not support partial aggregation», и «all data for each group is loaded into memory». Группа на 400 млн строк целиком попадает в память одного executor — отсюда OOM, ответ D. Ловушка C: docs прямо перечисляют использование с `select`, `withColumn`, `groupBy.agg` и Window. B: возвращаемый скаляр — это норма («the returned scalar can be either a Python primitive type»). A: обычная Python UDF работает построчно и не является агрегатом; к тому же pandas UDF дают векторные операции, «up to 100x» быстрее row-at-a-time Python UDF.\nЦель гайда: Develop User-Defined Functions (UDFs) using Pandas, Python, and SQL, including Unity Catalog functions for the given constraints.",
+  "topic_en": "Section 1 · Developing Code (pandas UDF)",
+  "question_en": "An engineer wrote a Series to scalar pandas UDF `median_udf` and calls `df.groupBy(\"customer_id\").agg(median_udf(\"amount\"))`. It works for most customers, but one customer has ~400 million rows and the task fails with an executor out-of-memory error. Which explanation is correct?",
+  "options_en": [
+    "Replace it with a regular row-at-a-time Python UDF: it processes rows one by one and does not keep the group in memory",
+    "The UDF must return `pd.Series`; returning a scalar makes Spark collect the group on the driver",
+    "Series to scalar UDFs are not supported in `groupBy.agg`, only in `select`, so Spark runs it inefficiently",
+    "A Series to scalar pandas UDF does not support partial aggregation: all data for each group is loaded into memory"
+  ],
+  "explanation_en": "The pandas UDF docs: this UDF type «does not support partial aggregation», and «all data for each group is loaded into memory». A 400-million-row group lands entirely in one executor's memory, hence the OOM: answer D. Trap C: the docs explicitly list use with `select`, `withColumn`, `groupBy.agg` and Window. B: returning a scalar is expected («the returned scalar can be either a Python primitive type»). A: a regular Python UDF works row by row and is not an aggregate; also pandas UDFs give vectorized operations «up to 100x» faster than row-at-a-time Python UDFs.\nGuide objective: Develop User-Defined Functions (UDFs) using Pandas, Python, and SQL, including Unity Catalog functions for the given constraints.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/udf/pandas"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "139-file-arrival-overwrite-no-run",
+  "topic": "Раздел 1 · Developing Code (Lakeflow Jobs triggers)",
+  "question": "Job с file arrival trigger следит за UC volume (file events не включены). Партнёр каждый день загружает выгрузку под одним и тем же именем `daily_export.csv`, перезаписывая вчерашний файл. Первая загрузка запустила job, а последующие — нет. В чём причина?",
+  "options": [
+    "Перезапись существующего файла файлом с тем же именем не запускает run; партнёру нужно давать файлам уникальные имена (например, с датой)",
+    "File arrival trigger проверяет папку раз в сутки, поэтому загрузки попадают в окно между проверками",
+    "Volume не поддерживается: file arrival trigger работает только с external location",
+    "В папке превышен лимит в 10 000 файлов, и триггер отключился"
+  ],
+  "correct": "A",
+  "explanation": "Страница file arrival triggers: перезапись существующего файла файлом с тем же именем «does not trigger a run» (исключение — когда включены file events и метаданные файла вышли за период хранения; здесь file events нет). Поэтому A: каждая выгрузка должна приходить новым файлом. Ловушка C: подходит «either a volume or an external location configured in Unity Catalog», так что volume допустим. B: триггеры «make a best effort to check for new files every minute», а не раз в сутки. D: лимит без file events — «up to 10,000 files», но здесь в папке один файл.\nЦель гайда: Create and automate ETL workloads using Lakeflow Jobs via the UI, API, and CLI.",
+  "topic_en": "Section 1 · Developing Code (Lakeflow Jobs triggers)",
+  "question_en": "A job with a file arrival trigger monitors a UC volume (file events are not enabled). A partner uploads the daily extract under the same name `daily_export.csv` every day, overwriting yesterday's file. The first upload started the job, later ones did not. What is the cause?",
+  "options_en": [
+    "Overwriting an existing file with a file of the same name does not trigger a run; the partner should use unique file names (for example, with a date)",
+    "A file arrival trigger checks the folder once a day, so uploads fall between checks",
+    "Volumes are not supported: file arrival triggers work only with external locations",
+    "The folder exceeded the 10,000-file limit and the trigger was disabled"
+  ],
+  "explanation_en": "The file arrival triggers page: overwriting an existing file with a file of the same name «does not trigger a run» (the exception is when file events are enabled and the file's metadata is past the retention period; there are no file events here). Hence A: each extract must arrive as a new file. Trap C: the location can be «either a volume or an external location configured in Unity Catalog», so a volume is fine. B: triggers «make a best effort to check for new files every minute», not once a day. D: without file events the limit is «up to 10,000 files», but this folder holds one file.\nGuide objective: Create and automate ETL workloads using Lakeflow Jobs via the UI, API, and CLI.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/jobs/file-arrival-triggers"
+  ]
+}

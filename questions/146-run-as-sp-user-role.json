@@ -1,0 +1,26 @@
+{
+  "id": "146-run-as-sp-user-role",
+  "topic": "Раздел 6 · Security & Compliance (least privilege)",
+  "question": "Инженер создал service principal `sp-etl` (и поэтому имеет на нём роль Service Principal Manager) и имеет CAN MANAGE на production job. Он хочет переключить **Run as** job на `sp-etl`, но не может выбрать этот service principal. Какое минимальное изменение прав нужно?",
+  "options": [
+    "Сделать инженера IS OWNER job: CAN MANAGE не позволяет менять Run as",
+    "Сделать инженера workspace admin",
+    "Выдать инженеру роль Service Principal User на `sp-etl`: роль Manager её не включает",
+    "Выдать `sp-etl` CAN MANAGE на этот job"
+  ],
+  "correct": "C",
+  "explanation": "«Service Principal User allows workspace users to run jobs as the service principal», при этом обладатели роли Service Principal Manager «do not inherit the Service Principal User role». Страница прав jobs: Run as можно поставить на service principal, для которого у вас есть роль Service Principal User. Ответ C. Ловушка A: для смены Run as «you must have the CAN MANAGE or IS OWNER permission» — CAN MANAGE уже достаточно. B избыточен и нарушает least privilege. D: права самого SP на job не дают инженеру права действовать от его имени.\nЦель гайда: Apply least-privilege access control lists (ACLs) to secure Unity Catalog securable objects and workspace resources.",
+  "topic_en": "Section 6 · Security & Compliance (least privilege)",
+  "question_en": "An engineer created the service principal `sp-etl` (and therefore holds the Service Principal Manager role on it) and has CAN MANAGE on a production job. He wants to switch the job's **Run as** to `sp-etl` but cannot select that service principal. What is the minimal permission change?",
+  "options_en": [
+    "Make the engineer IS OWNER of the job: CAN MANAGE does not allow changing Run as",
+    "Make the engineer a workspace admin",
+    "Grant the engineer the Service Principal User role on `sp-etl`: the Manager role does not include it",
+    "Grant `sp-etl` CAN MANAGE on this job"
+  ],
+  "explanation_en": "«Service Principal User allows workspace users to run jobs as the service principal», and holders of the Service Principal Manager role «do not inherit the Service Principal User role». The jobs permissions page: Run as can be set to a service principal on which you hold the Service Principal User role. Answer C. Trap A: to change Run as «you must have the CAN MANAGE or IS OWNER permission» — CAN MANAGE is already enough. B is excessive and violates least privilege. D: the SP's own permissions on the job do not let the engineer act as it.\nGuide objective: Apply least-privilege access control lists (ACLs) to secure Unity Catalog securable objects and workspace resources.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/security/auth/access-control/service-principal-acl",
+    "https://docs.databricks.com/jobs/privileges"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "142-federation-and-predicate-pushdown",
+  "topic": "Раздел 2 · Data Ingestion & Acquisition (Lakehouse Federation)",
+  "question": "Через foreign catalog на MySQL (Lakehouse Federation) выполняется `SELECT * FROM mysql_cat.crm.customers WHERE name ILIKE 'john'`, и в Databricks приходит вся таблица: у `ILIKE` нет подходящего перевода для MySQL. Нужны только записи после 2025-05-01. Как написать запрос, чтобы источник вернул меньше строк, и как это проверить?",
+  "options": [
+    "Любой непереводимый предикат отключает pushdown для всего WHERE, поэтому дату нужно отфильтровать вторым запросом",
+    "Перенести условие по дате в HAVING — оно выполнится в MySQL до передачи данных",
+    "Объединить условия через AND: `WHERE name ILIKE 'john' AND date > '2025-05-01'` — фильтр по дате уйдёт в MySQL, ILIKE выполнится в Databricks; проверить через `EXPLAIN FORMATTED`",
+    "Создать в Databricks view с фильтром по дате над foreign table — view всегда исполняется в источнике"
+  ],
+  "correct": "C",
+  "explanation": "Рекомендации по производительности Lakehouse Federation: «Combine multiple predicates using the AND operator». В примере docs фильтр `ILIKE` не переводится для MySQL («Filtering has to be done using Databricks Runtime»), но при объединении через AND в удалённую базу уходит `WHERE date > '2025-05-01'`, и она возвращает лишь подмножество строк. Проверять, что ушло в источник, предлагается через `EXPLAIN FORMATTED`. Ответ C. Ловушка A: непереводимая часть не блокирует pushdown остальных условий, связанных через AND. B: HAVING — фильтр после агрегации, а не способ pushdown. D: docs не говорят, что view над federated table исполняется в источнике; наоборот, для параллельных чтений советуют «Create the view in the source database instead».\nЦель гайда: Configure Lakehouse Federation with governance across supported source systems, applying UC permissions and connection-level credentials.",
+  "topic_en": "Section 2 · Data Ingestion & Acquisition (Lakehouse Federation)",
+  "question_en": "Through a MySQL foreign catalog (Lakehouse Federation) you run `SELECT * FROM mysql_cat.crm.customers WHERE name ILIKE 'john'`, and the whole table is pulled into Databricks: `ILIKE` has no suitable MySQL translation. You only need records after 2025-05-01. How do you write the query so the source returns fewer rows, and how do you verify it?",
+  "options_en": [
+    "Any non-translatable predicate disables pushdown for the whole WHERE, so the date must be filtered in a second query",
+    "Move the date condition to HAVING so it runs in MySQL before data is transferred",
+    "Combine the conditions with AND: `WHERE name ILIKE 'john' AND date > '2025-05-01'` — the date filter is pushed to MySQL, ILIKE runs in Databricks; verify with `EXPLAIN FORMATTED`",
+    "Create a Databricks view with the date filter over the foreign table — a view always runs in the source"
+  ],
+  "explanation_en": "Lakehouse Federation performance recommendations: «Combine multiple predicates using the AND operator». In the docs example the `ILIKE` filter has no MySQL translation («Filtering has to be done using Databricks Runtime»), but when combined with AND the remote database receives `WHERE date > '2025-05-01'` and returns only a subset of rows. To see what reaches the source, the docs use `EXPLAIN FORMATTED`. Answer C. Trap A: the non-translatable part does not block pushdown of other AND-ed conditions. B: HAVING filters after aggregation; it is not a pushdown mechanism. D: the docs do not say a view over a federated table runs in the source; for parallel reads they even advise «Create the view in the source database instead».\nGuide objective: Configure Lakehouse Federation with governance across supported source systems, applying UC permissions and connection-level credentials.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/query-federation/performance-recommendations"
+  ]
+}

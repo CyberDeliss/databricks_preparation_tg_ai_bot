@@ -1,0 +1,26 @@
+{
+  "id": "144-ai-mask-vs-mask-entities",
+  "topic": "Раздел 3 · Data Manipulation (AI functions)",
+  "question": "В таблице тикетов поддержки поле `body` — свободный текст, в котором встречаются имена и e-mail клиентов. Перед передачей аналитикам их надо заменить, сохранив остальной текст читаемым. Коллега попробовал `mask(body)`, и весь текст превратился в `Xxxxx xxxx…`. Какой вызов решает задачу (запрос выполняется на serverless SQL warehouse)?",
+  "options": [
+    "`ai_classify(body, array('person', 'email'))`",
+    "`mask(body, 'X', 'x', 'n', NULL)` — явно задав символы замены",
+    "Тот же `ai_mask`, но запускать его надо на SQL warehouse Classic: на serverless AI-функции недоступны",
+    "`ai_mask(body, array('person', 'email'))` — модель находит указанные сущности и заменяет их, остальной текст не меняется"
+  ],
+  "correct": "D",
+  "explanation": "`ai_mask` «uses an AI model to mask specified entities in a given text»; синтаксис версии 1.0 — `ai_mask(content, labels [, options])`, и в примере docs имя и e-mail заменяются на `[MASKED]`, а «lives in New York» остаётся. Ответ D. Ловушка B: `mask()` посимвольно заменяет буквы и цифры (по умолчанию `'X'`, `'x'`, `'n'`), не распознавая сущности, — явные аргументы ничего не меняют. A: `ai_classify` присваивает метку, но не маскирует текст. C — наоборот: `ai_mask` «not available on Databricks SQL Classic».\nЦель гайда: Apply AI functions, including ai_query, to perform model inference within data pipelines for enrichment and classification tasks.",
+  "topic_en": "Section 3 · Data Manipulation (AI functions)",
+  "question_en": "In a support-ticket table the `body` column is free text that contains customer names and e-mails. Before handing it to analysts they must be replaced while the rest of the text stays readable. A colleague tried `mask(body)` and the entire text turned into `Xxxxx xxxx…`. Which call solves the task (the query runs on a serverless SQL warehouse)?",
+  "options_en": [
+    "`ai_classify(body, array('person', 'email'))`",
+    "`mask(body, 'X', 'x', 'n', NULL)` — setting the replacement characters explicitly",
+    "The same `ai_mask`, but it must run on a Classic SQL warehouse: AI functions are unavailable on serverless",
+    "`ai_mask(body, array('person', 'email'))` — the model detects the listed entities and replaces them, leaving the rest of the text unchanged"
+  ],
+  "explanation_en": "`ai_mask` «uses an AI model to mask specified entities in a given text»; the version 1.0 syntax is `ai_mask(content, labels [, options])`, and in the docs example the name and e-mail become `[MASKED]` while «lives in New York» stays. Answer D. Trap B: `mask()` substitutes letters and digits character by character (defaults `'X'`, `'x'`, `'n'`) without detecting entities, so explicit arguments change nothing. A: `ai_classify` assigns a label but does not mask text. C is backwards: `ai_mask` is «not available on Databricks SQL Classic».\nGuide objective: Apply AI functions, including ai_query, to perform model inference within data pipelines for enrichment and classification tasks.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_mask",
+    "https://docs.databricks.com/aws/en/sql/language-manual/functions/mask"
+  ]
+}

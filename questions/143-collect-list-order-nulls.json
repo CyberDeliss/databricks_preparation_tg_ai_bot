@@ -1,0 +1,25 @@
+{
+  "id": "143-collect-list-order-nulls",
+  "topic": "Раздел 3 · Data Manipulation (aggregations)",
+  "question": "Аналитик строит пути пользователей: `SELECT user_id, collect_list(page) AS path FROM (SELECT * FROM clicks ORDER BY ts) GROUP BY user_id`. Он замечает две вещи: порядок страниц в `path` отличается между запусками, а `size(path)` у некоторых пользователей меньше, чем `count(*)` их кликов. Какое объяснение верно?",
+  "options": [
+    "Порядок элементов в массиве `collect_list` недетерминирован (ORDER BY в подзапросе его не гарантирует), а значения NULL исключаются из массива",
+    "`collect_list` удаляет дубликаты страниц, поэтому массив короче; порядок меняется из-за AQE",
+    "ORDER BY в подзапросе гарантирует порядок; массив короче, потому что `collect_list` обрезает массивы длиннее 10 000 элементов",
+    "Порядок задаётся физическим расположением файлов; короткие массивы — следствие того, что `count(*)` считает строки дважды при shuffle"
+  ],
+  "correct": "A",
+  "explanation": "Справочник `collect_list`: «The order of elements in the array is non-deterministic» и «`NULL` values are excluded». Значит, сортировка в подзапросе порядок не гарантирует, а клики с `page = NULL` не попадают в массив, тогда как `count(*)` их считает — ответ A. Если нужен порядок, его задают явно уже после сбора. Ловушка B: дубликаты убирает только `DISTINCT` — «collects only unique values», что делает функцию синонимом `collect_set`; без DISTINCT дубликаты сохраняются. C и D — ограничения и механизмы, которых в документации нет.\nЦель гайда: Apply advanced data transformations, including window functions, joins, and aggregations, using Spark SQL and PySpark to process large datasets.",
+  "topic_en": "Section 3 · Data Manipulation (aggregations)",
+  "question_en": "An analyst builds user paths: `SELECT user_id, collect_list(page) AS path FROM (SELECT * FROM clicks ORDER BY ts) GROUP BY user_id`. Two things show up: the page order in `path` differs between runs, and for some users `size(path)` is smaller than `count(*)` of their clicks. Which explanation is correct?",
+  "options_en": [
+    "The element order in a `collect_list` array is non-deterministic (ORDER BY in the subquery does not guarantee it), and NULL values are excluded from the array",
+    "`collect_list` removes duplicate pages, so the array is shorter; the order changes because of AQE",
+    "ORDER BY in the subquery guarantees the order; the array is shorter because `collect_list` truncates arrays longer than 10,000 elements",
+    "The order follows the physical file layout; short arrays happen because `count(*)` double-counts rows during shuffle"
+  ],
+  "explanation_en": "The `collect_list` reference: «The order of elements in the array is non-deterministic» and «`NULL` values are excluded». So sorting in a subquery does not guarantee order, and clicks with `page = NULL` are left out of the array while `count(*)` still counts them: answer A. If order matters, impose it explicitly after collecting. Trap B: only `DISTINCT` removes duplicates — it «collects only unique values», making the function a synonym of `collect_set`; without DISTINCT duplicates are kept. C and D describe limits and mechanisms that the docs do not have.\nGuide objective: Apply advanced data transformations, including window functions, joins, and aggregations, using Spark SQL and PySpark to process large datasets.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/sql/language-manual/functions/collect_list"
+  ]
+}

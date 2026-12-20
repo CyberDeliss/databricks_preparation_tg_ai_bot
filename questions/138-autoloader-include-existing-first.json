@@ -1,0 +1,25 @@
+{
+  "id": "138-autoloader-include-existing-first",
+  "topic": "Раздел 1 · Developing Code (Auto Loader)",
+  "question": "Поток Auto Loader (`cloudFiles`) запустили без опции `cloudFiles.includeExistingFiles`, и он начал разбирать 2 млн исторических файлов из входного пути. Команде нужны только новые файлы. Поток остановили, добавили в `readStream` опцию `.option(\"cloudFiles.includeExistingFiles\", \"false\")` и перезапустили с тем же checkpoint — бэклог продолжает обрабатываться. Почему и что делать?",
+  "options": [
+    "Опция начинает действовать, только если одновременно снизить `cloudFiles.maxFilesPerTrigger` до 1",
+    "По умолчанию опция равна `false`; бэклог — это файлы, прочитанные для вывода схемы, они не попадут в таблицу",
+    "Опция учитывается только при самом первом запуске потока; нужен новый поток (новый checkpoint) с `includeExistingFiles = false`",
+    "Опцию надо указывать в `writeStream`, а не в `readStream`, — тогда она применится к существующему checkpoint"
+  ],
+  "correct": "C",
+  "explanation": "В справочнике опций Auto Loader `cloudFiles.includeExistingFiles` описана как «Whether to include existing files in the stream processing input path» (или обрабатывать только новые файлы), значение по умолчанию `true`. Там же сказано, что опция оценивается только при первом запуске потока, поэтому её изменение после перезапуска с тем же checkpoint ничего не меняет. Отсюда C: чтобы пропустить существующие файлы, запускают новый поток с новым checkpoint. Ловушка B: дефолт не `false`, а `true` — именно поэтому поток и взялся за исторические файлы. A: `maxFilesPerTrigger` лишь ограничивает число новых файлов на micro-batch («The maximum number of new files to be processed in every trigger», по умолчанию 1000), а не выбор файлов. D: это опция источника `cloudFiles`, а не приёмника.\nЦель гайда: Create production-ready data pipelines for streaming data using Lakeflow Declarative Pipelines and Auto Loader.",
+  "topic_en": "Section 1 · Developing Code (Auto Loader)",
+  "question_en": "An Auto Loader (`cloudFiles`) stream was started without `cloudFiles.includeExistingFiles` and began processing 2 million historical files in the input path. The team only wants new files. They stopped the stream, added `.option(\"cloudFiles.includeExistingFiles\", \"false\")` to `readStream` and restarted with the same checkpoint, but the backlog keeps being processed. Why, and what should they do?",
+  "options_en": [
+    "The option only takes effect if `cloudFiles.maxFilesPerTrigger` is also lowered to 1",
+    "The default is `false`; the backlog consists of files read for schema inference and will not land in the table",
+    "The option is evaluated only on the very first start of the stream; start a new stream (new checkpoint) with `includeExistingFiles = false`",
+    "The option belongs in `writeStream`, not `readStream`; then it applies to the existing checkpoint"
+  ],
+  "explanation_en": "The Auto Loader options reference describes `cloudFiles.includeExistingFiles` as «Whether to include existing files in the stream processing input path» (or process only new files), default `true`. The same entry says the option is evaluated only when a stream starts for the first time, so changing it after a restart on the same checkpoint has no effect. Hence C: to skip existing files, start a new stream with a new checkpoint. Trap B: the default is `true`, not `false`, which is exactly why the stream picked up the historical files. A: `maxFilesPerTrigger` only caps new files per micro-batch («The maximum number of new files to be processed in every trigger», default 1000); it does not select files. D: it is a `cloudFiles` source option, not a sink option.\nGuide objective: Create production-ready data pipelines for streaming data using Lakeflow Declarative Pipelines and Auto Loader.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/spark/api-options"
+  ]
+}

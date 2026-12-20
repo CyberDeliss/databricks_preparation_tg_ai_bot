@@ -1,0 +1,25 @@
+{
+  "id": "147-spark-ui-spill-stage",
+  "topic": "Раздел 8 · Debugging & Deploying (Spark UI)",
+  "question": "Долгий stage с большой агрегацией: в Summary Metrics Max duration всего на ~15% больше 75-го перцентиля, а в деталях stage вверху страницы показаны значительные spill-статистики. Какой вывод и следующий шаг соответствуют гайду Databricks по Spark UI?",
+  "options": [
+    "Это spill: Spark не хватает execution memory для shuffle/агрегаций; например, задать `spark.sql.shuffle.partitions=auto`, уменьшить объём данных в памяти или взять инстансы с большей памятью",
+    "Это skew: применить salting ключей группировки",
+    "Stage упирается в I/O; spill-статистики можно игнорировать",
+    "Включить disk cache: spill означает, что данные повторно читаются из облачного хранилища"
+  ],
+  "correct": "A",
+  "explanation": "Гайд по долгим stage: «Spill happens when Spark runs low on execution memory», которая используется для shuffle, join, sort и агрегаций; детали stage «show spill statistics when the stage has spill». Среди средств — `spark.sql.shuffle.partitions=auto`, меньше данных в памяти, инстансы с большей памятью. Ответ A. Ловушка B: признак skew — Max больше 75-го перцентиля на 50% и более, а здесь ~15%. C: на I/O проверяют, только если «no skew or spill». D: disk cache к spill не относится.\nЦель гайда: Identify pertinent diagnostic information using Spark UI, cluster logs, system tables, and query profiles to troubleshoot errors.",
+  "topic_en": "Section 8 · Debugging & Deploying (Spark UI)",
+  "question_en": "A long stage with a large aggregation: in Summary Metrics the Max duration is only ~15% above the 75th percentile, and the stage details at the top of the page show significant spill statistics. Which conclusion and next step match the Databricks Spark UI guide?",
+  "options_en": [
+    "This is spill: Spark is short of execution memory for shuffles/aggregations; for example, set `spark.sql.shuffle.partitions=auto`, reduce data held in memory, or use instances with more memory",
+    "This is skew: salt the grouping keys",
+    "The stage is I/O bound; spill statistics can be ignored",
+    "Enable the disk cache: spill means data is re-read from cloud storage"
+  ],
+  "explanation_en": "The long-stage guide: «Spill happens when Spark runs low on execution memory», which is used for shuffles, joins, sorts and aggregations; the stage details «show spill statistics when the stage has spill». Remedies include `spark.sql.shuffle.partitions=auto`, less data in memory, and instances with more memory. Answer A. Trap B: the skew signal is Max exceeding the 75th percentile by 50% or more, here it is ~15%. C: you check for I/O only if there is «no skew or spill». D: the disk cache has nothing to do with spill.\nGuide objective: Identify pertinent diagnostic information using Spark UI, cluster logs, system tables, and query profiles to troubleshoot errors.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage-page"
+  ]
+}
