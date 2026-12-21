@@ -1,0 +1,25 @@
+{
+  "id": "153-cdf-non-additive-schema-range",
+  "topic": "Раздел 5 · Cost & Performance (CDF)",
+  "question": "На таблице `silver_customers` включён Change Data Feed (column mapping включён). В версии 52 колонку `phone` переименовали в `phone_number`. Batch-задача читает `table_changes('silver_customers', 50, 55)`. Что произойдёт?",
+  "options": [
+    "Чтение успешно; изменения до версии 52 вернутся с `phone_number` = NULL",
+    "Запрос завершится ошибкой: CDF нельзя читать по диапазону, в котором было неаддитивное изменение схемы (rename)",
+    "Чтение успешно; в результате будут обе колонки — `phone` и `phone_number`",
+    "Чтение успешно, потому что column mapping делает rename совместимым с CDF"
+  ],
+  "correct": "B",
+  "explanation": "Страница CDF: CDF нельзя читать для транзакции или «range in which a non-additive schema change occurs». К неаддитивным относятся переименование и удаление колонок, смена типа и nullability. Ответ B: диапазон 50–55 включает версию 52 с rename. Ловушка D: column mapping нужен, чтобы вообще можно было переименовывать колонки, но ограничение CDF для такого диапазона остаётся. Batch-чтение использует схему конечной версии диапазона, но запрос через неаддитивное изменение всё равно падает; читайте диапазоны по разные стороны от изменения.\nЦель гайда: Apply Change Data Feed (CDF) to expose row-level changes (updates/deletes) for efficient incremental downstream processing.",
+  "topic_en": "Section 5 · Cost & Performance (CDF)",
+  "question_en": "Change Data Feed is enabled on `silver_customers` (column mapping is enabled). In version 52 the `phone` column was renamed to `phone_number`. A batch task reads `table_changes('silver_customers', 50, 55)`. What happens?",
+  "options_en": [
+    "The read succeeds; changes before version 52 come back with `phone_number` = NULL",
+    "The query fails: CDF can't be read over a range that contains a non-additive schema change (rename)",
+    "The read succeeds; the result contains both `phone` and `phone_number`",
+    "The read succeeds because column mapping makes renames compatible with CDF"
+  ],
+  "explanation_en": "The CDF page: CDF can't be read for a transaction or «range in which a non-additive schema change occurs». Non-additive changes include renaming or dropping columns and changing data type or nullability. Answer B: range 50–55 includes version 52 with the rename. Trap D: column mapping is what makes renaming columns possible at all, but the CDF restriction for such a range still applies. Batch reads use the schema of the range's end version, yet a query spanning a non-additive change still fails; read ranges on either side of the change.\nGuide objective: Apply Change Data Feed (CDF) to expose row-level changes (updates/deletes) for efficient incremental downstream processing.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/tables/features/change-data-feed"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "152-event-log-publish-view-grant",
+  "topic": "Раздел 4 · Monitoring & Alerting (event log)",
+  "question": "Вы опубликовали event log пайплайна в Unity Catalog (настройка `event_log` с `catalog`, `schema`, `name`) как `ops.pipeline_ops.orders_events`. Группе аналитиков нужен доступ на чтение для дашборда здоровья пайплайна. Как рекомендует сделать Databricks?",
+  "options": [
+    "Выдать группе `SELECT` прямо на опубликованную таблицу event log",
+    "Не публиковать лог, а выдать `SELECT` на скрытую таблицу `event_log_{pipeline_id}`",
+    "Удалить опубликованный лог и переопубликовать его в sandbox-схему аналитиков",
+    "Создать view поверх опубликованной таблицы event log и выдать права на view"
+  ],
+  "correct": "D",
+  "explanation": "Страница Pipeline event log: «Databricks recommends creating a view over the event log table before modifying the privileges», потому что при прямом шаринге таблицы некоторые настройки compute могут дать доступ к метаданным схемы. Ответ D. Ловушка A — грант прямо на таблицу как раз то, от чего предостерегает документация. B: неопубликованный лог по умолчанию читает только run-as пользователь пайплайна. C: «Do not delete the event log or the parent catalog or schema» — удаление может сломать будущие обновления пайплайна.\nЦель гайда: Use Apache Spark Declarative Pipelines event logs to monitor pipeline health and data quality.",
+  "topic_en": "Section 4 · Monitoring & Alerting (event log)",
+  "question_en": "You published a pipeline's event log to Unity Catalog (the `event_log` setting with `catalog`, `schema`, `name`) as `ops.pipeline_ops.orders_events`. An analyst group needs read access for a pipeline health dashboard. What does Databricks recommend?",
+  "options_en": [
+    "Grant the group `SELECT` directly on the published event log table",
+    "Do not publish the log; grant `SELECT` on the hidden `event_log_{pipeline_id}` table",
+    "Delete the published log and re-publish it into the analysts' sandbox schema",
+    "Create a view over the published event log table and grant access on the view"
+  ],
+  "explanation_en": "The Pipeline event log page: «Databricks recommends creating a view over the event log table before modifying the privileges», because sharing the table directly may, with some compute settings, expose schema metadata. Answer D. Trap A — granting directly on the table is exactly what the docs warn against. B: by default only the pipeline's run-as user can query the unpublished log. C: «Do not delete the event log or the parent catalog or schema» — deleting it can break future pipeline updates.\nGuide objective: Use Apache Spark Declarative Pipelines event logs to monitor pipeline health and data quality.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/ldp/monitor-event-logs"
+  ]
+}

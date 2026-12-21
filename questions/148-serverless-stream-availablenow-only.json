@@ -1,0 +1,26 @@
+{
+  "id": "148-serverless-stream-availablenow-only",
+  "topic": "Раздел 1 · Developing Code (serverless jobs)",
+  "question": "Команда переносит Structured Streaming-запрос с классического job-кластера на serverless compute для Lakeflow Jobs. Сейчас в коде `.trigger(processingTime='1 minute')`, задержка до ~15 минут допустима. Что нужно сделать?",
+  "options": [
+    "Ничего: serverless поддерживает все триггеры, включая processingTime",
+    "Перейти на `.trigger(availableNow=True)` и запускать job по расписанию: time-based триггеры на serverless не поддерживаются",
+    "Просто убрать `.trigger(...)`: триггер по умолчанию (processingTime 0) на serverless работает",
+    "Перейти на `Trigger.Continuous`, чтобы снизить задержку"
+  ],
+  "correct": "B",
+  "explanation": "Страница о триггерах: «In serverless notebooks and jobs, only `Trigger.AvailableNow()` and `Trigger.Once()` are supported», причём `Trigger.Once` устарел — «Use `Trigger.AvailableNow` for all incremental batch processing workloads». Страница про streaming на serverless: для задержки в минуты самый экономичный вариант — job по расписанию с `Trigger.AvailableNow()`. Ответ B. Ловушка C: без явного триггера Spark берёт processingTime с интервалом 0, а на serverless такой запрос падает с `INFINITE_STREAMING_TRIGGER_NOT_SUPPORTED`. A неверно: ProcessingTime на serverless недоступен. D: continuous mode Databricks «doesn't support or recommend».\nЦель гайда: Choose appropriate compute and configuration for environments and dependencies — including serverless compute (serverless environments, dependency management, performance mode), high-memory notebook tasks, and auto-optimization settings (e.g., disallowing retries).",
+  "topic_en": "Section 1 · Developing Code (serverless jobs)",
+  "question_en": "A team is moving a Structured Streaming query from a classic job cluster to serverless compute for Lakeflow Jobs. The code currently uses `.trigger(processingTime='1 minute')`, and up to ~15 minutes of latency is acceptable. What should they do?",
+  "options_en": [
+    "Nothing: serverless supports all triggers, including processingTime",
+    "Switch to `.trigger(availableNow=True)` and run the job on a schedule: time-based triggers are not supported on serverless",
+    "Just remove `.trigger(...)`: the default trigger (processingTime 0) works on serverless",
+    "Switch to `Trigger.Continuous` to reduce latency"
+  ],
+  "explanation_en": "The triggers page: «In serverless notebooks and jobs, only `Trigger.AvailableNow()` and `Trigger.Once()` are supported», and `Trigger.Once` is deprecated — «Use `Trigger.AvailableNow` for all incremental batch processing workloads». The serverless streaming page: for minute-level latency the most cost-efficient option is a scheduled job with `Trigger.AvailableNow()`. Answer B. Trap C: with no explicit trigger Spark uses processingTime with a 0 interval, and on serverless such a query fails with `INFINITE_STREAMING_TRIGGER_NOT_SUPPORTED`. A is wrong: ProcessingTime is not available on serverless. D: continuous mode is something Databricks «doesn't support or recommend».\nGuide objective: Choose appropriate compute and configuration for environments and dependencies — including serverless compute (serverless environments, dependency management, performance mode), high-memory notebook tasks, and auto-optimization settings (e.g., disallowing retries).",
+  "sources": [
+    "https://docs.databricks.com/aws/en/structured-streaming/triggers",
+    "https://docs.databricks.com/aws/en/compute/serverless/streaming"
+  ]
+}

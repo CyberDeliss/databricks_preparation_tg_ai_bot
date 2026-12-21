@@ -1,0 +1,25 @@
+{
+  "id": "154-lc-keys-correlated-few",
+  "topic": "Раздел 5 · Cost & Performance (liquid clustering)",
+  "question": "Таблица событий ~3 ТБ переводится на liquid clustering. Чаще всего фильтруют по `event_date` и `customer_id`; иногда по `event_ts` (почти полностью коррелирует с `event_date`). Какой выбор ключей соответствует рекомендациям Databricks?",
+  "options": [
+    "`CLUSTER BY (event_date, customer_id)`: из сильно коррелирующих колонок достаточно одной, а лишние ключи на таблицах < 10 ТБ ухудшают фильтрацию по одной колонке",
+    "`CLUSTER BY (event_date, event_ts, customer_id, event_type)`: чем больше ключей (до четырёх), тем лучше data skipping",
+    "`PARTITIONED BY (event_date)` и `CLUSTER BY (customer_id)` — партиционирование по дате плюс кластеризация",
+    "`CLUSTER BY (customer_id, event_date)` — порядок важен: колонку с наибольшей кардинальностью нужно ставить первой"
+  ],
+  "correct": "A",
+  "explanation": "Документация: «Choose clustering keys based on the columns most commonly used in query filters»; для сильно коррелирующих колонок «you only need to include one of them as a clustering key»; для таблиц меньше 10 ТБ «using more clustering keys can degrade performance when filtering on a single column». Ответ A. Ловушка B: лимит в четыре ключа — это максимум, а не цель. C: «Clustering is not compatible with partitioning or `ZORDER`». D: «You can define clustering keys in any order».\nЦель гайда: Compare Liquid Clustering vs partitioning/ZORDER for a given table size and query pattern.",
+  "topic_en": "Section 5 · Cost & Performance (liquid clustering)",
+  "question_en": "A ~3 TB events table is being moved to liquid clustering. Most filters are on `event_date` and `customer_id`; sometimes on `event_ts` (almost fully correlated with `event_date`). Which key choice matches Databricks recommendations?",
+  "options_en": [
+    "`CLUSTER BY (event_date, customer_id)`: of highly correlated columns one is enough, and extra keys on tables < 10 TB hurt single-column filtering",
+    "`CLUSTER BY (event_date, event_ts, customer_id, event_type)`: the more keys (up to four), the better the data skipping",
+    "`PARTITIONED BY (event_date)` plus `CLUSTER BY (customer_id)` — date partitioning plus clustering",
+    "`CLUSTER BY (customer_id, event_date)` — order matters: the highest-cardinality column must come first"
+  ],
+  "explanation_en": "The docs: «Choose clustering keys based on the columns most commonly used in query filters»; for highly correlated columns «you only need to include one of them as a clustering key»; for tables under 10 TB «using more clustering keys can degrade performance when filtering on a single column». Answer A. Trap B: four keys is a maximum, not a target. C: «Clustering is not compatible with partitioning or `ZORDER`». D: «You can define clustering keys in any order».\nGuide objective: Compare Liquid Clustering vs partitioning/ZORDER for a given table size and query pattern.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/tables/clustering"
+  ]
+}

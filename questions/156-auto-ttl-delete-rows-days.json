@@ -1,0 +1,25 @@
+{
+  "id": "156-auto-ttl-delete-rows-days",
+  "topic": "Раздел 6 · Security & Compliance (GDPR purge)",
+  "question": "Политика хранения требует удалять строки clickstream старше 90 дней по колонке `event_ts`, физически, без самописных cleanup-джобов. Таблица — UC managed Delta, predictive optimization включён, compute на Databricks Runtime 17.3. Что выбрать?",
+  "options": [
+    "`ALTER TABLE clicks SET TBLPROPERTIES ('delta.deletedFileRetentionDuration' = 'interval 90 days')`",
+    "Auto-TTL: `ALTER TABLE clicks DELETE ROWS 90 DAYS AFTER event_ts`; predictive optimization сам выполняет DELETE и VACUUM (и PURGE при deletion vectors)",
+    "`ALTER TABLE clicks SET TBLPROPERTIES ('delta.logRetentionDuration' = 'interval 90 days')`",
+    "Создать materialized view с фильтром `event_ts >= current_date() - 90` и удалить исходную таблицу"
+  ],
+  "correct": "B",
+  "explanation": "«Auto time-to-live (Auto-TTL) automatically deletes rows from Unity Catalog managed tables» по колонке времени: `ALTER TABLE table_name DELETE ROWS <expiration_days> DAYS AFTER <time_column_name>;`. Требуется «You must turn on predictive optimization», Runtime 17.3+ и MODIFY. Затем «predictive optimization asynchronously runs DELETE and VACUUM commands», а при deletion vectors — ещё PURGE перед VACUUM. Ответ B. Ловушка A: `deletedFileRetentionDuration` задаёт, сколько уже удалённые данные доступны для time travel, а не удаляет строки. C тоже не задаёт политику удаления строк по возрасту. D: MV не удаляет данные источника.\nЦель гайда: Implement a data purging strategy that satisfies data retention and deletion policies (e.g., GDPR right-to-erasure, GDPR right-to-be-forgotten deletion) using Delta Lake and Unity Catalog features.",
+  "topic_en": "Section 6 · Security & Compliance (GDPR purge)",
+  "question_en": "A retention policy requires deleting clickstream rows older than 90 days by the `event_ts` column, physically, with no hand-written cleanup jobs. The table is a UC managed Delta table, predictive optimization is enabled, compute runs Databricks Runtime 17.3. What do you choose?",
+  "options_en": [
+    "`ALTER TABLE clicks SET TBLPROPERTIES ('delta.deletedFileRetentionDuration' = 'interval 90 days')`",
+    "Auto-TTL: `ALTER TABLE clicks DELETE ROWS 90 DAYS AFTER event_ts`; predictive optimization itself runs DELETE and VACUUM (and PURGE with deletion vectors)",
+    "`ALTER TABLE clicks SET TBLPROPERTIES ('delta.logRetentionDuration' = 'interval 90 days')`",
+    "Create a materialized view filtered on `event_ts >= current_date() - 90` and drop the source table"
+  ],
+  "explanation_en": "«Auto time-to-live (Auto-TTL) automatically deletes rows from Unity Catalog managed tables» based on a time column: `ALTER TABLE table_name DELETE ROWS <expiration_days> DAYS AFTER <time_column_name>;`. It requires «You must turn on predictive optimization», Runtime 17.3+ and MODIFY. Then «predictive optimization asynchronously runs DELETE and VACUUM commands», plus PURGE before VACUUM when deletion vectors are enabled. Answer B. Trap A: `deletedFileRetentionDuration` sets how long already deleted data stays available for time travel; it does not delete rows. C does not define an age-based row deletion policy either. D: an MV does not delete source data.\nGuide objective: Implement a data purging strategy that satisfies data retention and deletion policies (e.g., GDPR right-to-erasure, GDPR right-to-be-forgotten deletion) using Delta Lake and Unity Catalog features.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/tables/operations/auto-ttl"
+  ]
+}

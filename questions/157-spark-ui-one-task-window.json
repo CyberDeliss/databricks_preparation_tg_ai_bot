@@ -1,0 +1,25 @@
+{
+  "id": "157-spark-ui-one-task-window",
+  "topic": "Раздел 8 · Debugging & Deploying (Spark UI)",
+  "question": "Job считает `row_number() OVER (ORDER BY event_ts)` по всей таблице событий, хотя по бизнес-логике нумерация нужна внутри каждого `customer_id`. В Spark UI долгий stage состоит из одной задачи, остальные executors простаивают. Что рекомендует гайд Databricks по Spark UI?",
+  "options": [
+    "Увеличить `spark.sql.shuffle.partitions`, чтобы появилось больше задач",
+    "Включить AQE skew join handling",
+    "Добавить больше worker-узлов в кластер",
+    "Добавить `PARTITION BY customer_id` в окно: без PARTITION BY окно охватывает весь набор данных и обрабатывается одной задачей"
+  ],
+  "correct": "D",
+  "explanation": "Гайд «Long Spark stage with one task»: без PARTITION BY «the window spans the whole dataset, so one task processes every row». Решение: «Add a PARTITION BY clause if your logic allows it» — здесь логика позволяет. Ответ D. Ловушка A: число shuffle-партиций не помогает, окно без PARTITION BY всё равно собирает все строки в одну задачу. B: это не skew join. C: лишние узлы будут простаивать. Другие причины одной задачи в том же гайде: gzip-файлы, `repartition(1)`/`coalesce(1)`.\nЦель гайда: Use event logs and the Spark UI to debug pipelines and Spark workloads.",
+  "topic_en": "Section 8 · Debugging & Deploying (Spark UI)",
+  "question_en": "A job computes `row_number() OVER (ORDER BY event_ts)` over the whole events table, although business logic only needs numbering within each `customer_id`. In the Spark UI the long stage consists of a single task while other executors sit idle. What does the Databricks Spark UI guide recommend?",
+  "options_en": [
+    "Increase `spark.sql.shuffle.partitions` to get more tasks",
+    "Enable AQE skew join handling",
+    "Add more worker nodes to the cluster",
+    "Add `PARTITION BY customer_id` to the window: without PARTITION BY the window spans the whole dataset and one task processes it"
+  ],
+  "explanation_en": "The «Long Spark stage with one task» guide: without PARTITION BY «the window spans the whole dataset, so one task processes every row». Fix: «Add a PARTITION BY clause if your logic allows it» — here the logic does. Answer D. Trap A: the number of shuffle partitions does not help; a window without PARTITION BY still gathers every row into one task. B: this is not a skew join. C: extra nodes would sit idle. Other one-task causes in the same guide: gzip files, `repartition(1)`/`coalesce(1)`.\nGuide objective: Use event logs and the Spark UI to debug pipelines and Spark workloads.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/one-spark-task"
+  ]
+}

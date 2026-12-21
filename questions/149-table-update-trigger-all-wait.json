@@ -1,0 +1,25 @@
+{
+  "id": "149-table-update-trigger-all-wait",
+  "topic": "Раздел 1 · Developing Code (Lakeflow Jobs triggers)",
+  "question": "Job строит витрину из трёх UC-таблиц `orders`, `payments`, `refunds`. Upstream-процессы пишут в каждую таблицу пачкой из десятков коммитов в течение ~20 минут. Нужно: запускать job только когда обновились все три таблицы, и один раз — после того как пачка коммитов закончилась. Как настроить триггер?",
+  "options": [
+    "Table update trigger с «Any table is updated» и «Minimum time between triggers» = 20 минут",
+    "File arrival trigger на storage location каждой таблицы",
+    "Schedule каждые 20 минут и If/else-задача, которая проверяет версии таблиц",
+    "Table update trigger с «All tables are updated» и «Wait after last change»: каждое новое обновление сбрасывает таймер"
+  ],
+  "correct": "D",
+  "explanation": "Table update trigger: job может быть «triggered when any or all of the tables are updated». Опция «Wait after last change»: «Additional table updates during this period reset the timer» — так job стартует один раз, когда пачка коммитов закончилась. Ответ D. Ловушка A: «Minimum time between triggers» — это «minimum time to wait to trigger a run after a previous run completes», таймер не сбрасывается новыми коммитами; а «Any» запустит job после обновления любой одной таблицы. B: file arrival предназначен для файлов, а не для коммитов в таблицы. C — самодельный polling вместо встроенного триггера.\nЦель гайда: Create and automate ETL workloads using Lakeflow Jobs via the UI, API, and CLI.",
+  "topic_en": "Section 1 · Developing Code (Lakeflow Jobs triggers)",
+  "question_en": "A job builds a mart from three UC tables `orders`, `payments`, `refunds`. Upstream processes write to each table in a burst of dozens of commits over ~20 minutes. Requirement: run the job only when all three tables have been updated, and once — after the burst of commits is over. How do you configure the trigger?",
+  "options_en": [
+    "Table update trigger with «Any table is updated» and «Minimum time between triggers» = 20 minutes",
+    "A file arrival trigger on each table's storage location",
+    "A schedule every 20 minutes plus an If/else task that checks table versions",
+    "Table update trigger with «All tables are updated» and «Wait after last change»: each new update resets the timer"
+  ],
+  "explanation_en": "Table update trigger: a job can be «triggered when any or all of the tables are updated». The «Wait after last change» option: «Additional table updates during this period reset the timer» — so the job starts once, after the burst of commits ends. Answer D. Trap A: «Minimum time between triggers» is the «minimum time to wait to trigger a run after a previous run completes»; new commits do not reset it, and «Any» would start the job after any single table updates. B: file arrival is for files, not table commits. C is hand-made polling instead of the built-in trigger.\nGuide objective: Create and automate ETL workloads using Lakeflow Jobs via the UI, API, and CLI.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/jobs/trigger-table-update"
+  ]
+}

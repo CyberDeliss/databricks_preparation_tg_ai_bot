@@ -1,0 +1,25 @@
+{
+  "id": "151-join-hint-broadcast-over-merge",
+  "topic": "Раздел 3 · Data Manipulation (joins)",
+  "question": "Запрос: `SELECT /*+ MERGE(f), BROADCAST(d) */ ... FROM fact f JOIN dim d ON f.k = d.k`. Таблица `d` весит ~200 МБ (больше порога автоматического broadcast). Какую стратегию join выберет Databricks (если тип join её поддерживает)?",
+  "options": [
+    "Shuffle sort merge join: хинт MERGE указан первым",
+    "Ошибку: противоречащие друг другу хинты в одном запросе",
+    "Broadcast join с broadcast таблицы `d`: BROADCAST приоритетнее MERGE и работает независимо от порога autoBroadcastJoinThreshold",
+    "Хинты игнорируются, так как `d` больше порога; AQE выберет sort merge join"
+  ],
+  "correct": "C",
+  "explanation": "Страница Hints: при разных хинтах на сторонах join приоритет «`BROADCAST` over `MERGE` over `SHUFFLE_HASH` over `SHUFFLE_REPLICATE_NL`». Хинт BROADCAST — «Use broadcast join», помеченная сторона транслируется независимо от `autoBroadcastJoinThreshold`. Ответ C. Ловушка A: порядок записи хинтов не важен, важен приоритет стратегий («leftmost» правило относится к partitioning-хинтам). D: порог касается автоматического выбора, а не явного хинта. Оговорка из документации: стратегия может не поддерживать все типы join, поэтому хинт не гарантирован.\nЦель гайда: Apply advanced data transformations, including window functions, joins, and aggregations, using Spark SQL and PySpark to process large datasets.",
+  "topic_en": "Section 3 · Data Manipulation (joins)",
+  "question_en": "Query: `SELECT /*+ MERGE(f), BROADCAST(d) */ ... FROM fact f JOIN dim d ON f.k = d.k`. Table `d` is ~200 MB (above the automatic broadcast threshold). Which join strategy will Databricks choose (if the join type supports it)?",
+  "options_en": [
+    "Shuffle sort merge join: the MERGE hint is listed first",
+    "An error: conflicting hints in one query",
+    "A broadcast join broadcasting `d`: BROADCAST takes priority over MERGE and applies regardless of autoBroadcastJoinThreshold",
+    "The hints are ignored because `d` exceeds the threshold; AQE picks sort merge join"
+  ],
+  "explanation_en": "The Hints page: with different hints on the two sides of a join, priority is «`BROADCAST` over `MERGE` over `SHUFFLE_HASH` over `SHUFFLE_REPLICATE_NL`». The BROADCAST hint means «Use broadcast join», and the hinted side is broadcast regardless of `autoBroadcastJoinThreshold`. Answer C. Trap A: the order the hints are written in does not matter, strategy priority does (the «leftmost» rule is for partitioning hints). D: the threshold governs automatic choice, not an explicit hint. Caveat from the docs: a strategy may not support all join types, so a hint is not guaranteed.\nGuide objective: Apply advanced data transformations, including window functions, joins, and aggregations, using Spark SQL and PySpark to process large datasets.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-hints"
+  ]
+}

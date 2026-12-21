@@ -1,0 +1,25 @@
+{
+  "id": "155-query-profile-cache-no-profile",
+  "topic": "Раздел 5 · Cost & Performance (query profile)",
+  "question": "Аналитик повторно запускает на SQL warehouse тот же дашбордный запрос (`... LIMIT 1000`), чтобы изучить его join-стратегию и shuffle в query profile. Результат пришёл мгновенно, но query profile для этого запуска недоступен. Почему и что сделать?",
+  "options": [
+    "Нужно право CAN MANAGE на warehouse; запросить его у администратора",
+    "Query profile строится только для запросов дольше 1 минуты; профилировать на большем объёме данных",
+    "Результат взят из query cache, а для таких запросов профиль недоступен; внести тривиальное изменение, например изменить или убрать `LIMIT`",
+    "Включить disk cache на warehouse, чтобы сохранялись метрики операторов"
+  ],
+  "correct": "C",
+  "explanation": "Страница Query profile: «A query profile is not available for queries that run from the query cache». Обход: «make a trivial change to the query, such as changing or removing the LIMIT». Ответ C — мгновенный результат повторного запроса это и подсказывает. Ловушка A: профиль может открыть владелец запроса или пользователь с CAN MONITOR на warehouse; аналитик — владелец, дело не в правах. B: такого порога в документации нет. D: disk cache кэширует данные файлов и не связан с профилем.\nЦель гайда: Use the query profile to identify performance bottlenecks, such as data-skipping inefficiencies, join strategies, and shuffle operations.",
+  "topic_en": "Section 5 · Cost & Performance (query profile)",
+  "question_en": "An analyst re-runs the same dashboard query (`... LIMIT 1000`) on a SQL warehouse to study its join strategy and shuffles in the query profile. The result came back instantly, but no query profile is available for this run. Why, and what should they do?",
+  "options_en": [
+    "CAN MANAGE on the warehouse is required; ask an admin for it",
+    "A query profile is only built for queries longer than 1 minute; profile on more data",
+    "The result came from the query cache, and such queries have no profile; make a trivial change, e.g. change or remove the `LIMIT`",
+    "Enable the disk cache on the warehouse so operator metrics are kept"
+  ],
+  "explanation_en": "The Query profile page: «A query profile is not available for queries that run from the query cache». Workaround: «make a trivial change to the query, such as changing or removing the LIMIT». Answer C — the instant result of a repeated query is the hint. Trap A: the query owner or a user with CAN MONITOR on the warehouse can open a profile; the analyst owns the query, so permissions are not the issue. B: no such threshold exists in the docs. D: the disk cache caches file data and has nothing to do with profiles.\nGuide objective: Use the query profile to identify performance bottlenecks, such as data-skipping inefficiencies, join strategies, and shuffle operations.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/sql/user/queries/query-profile"
+  ]
+}

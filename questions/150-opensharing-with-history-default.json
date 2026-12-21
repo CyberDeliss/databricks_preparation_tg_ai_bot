@@ -1,0 +1,25 @@
+{
+  "id": "150-opensharing-with-history-default",
+  "topic": "Раздел 2 · Data Ingestion & Acquisition (OpenSharing)",
+  "question": "Провайдер добавил таблицу в share командой `ALTER SHARE s ADD TABLE main.sales.orders` с кластера на Databricks Runtime 15.4 LTS. Получатель (Databricks-to-Databricks) жалуется, что не может делать time travel и streaming-чтение этой таблицы. Что исправит ситуацию?",
+  "options": [
+    "Добавить таблицу в share с `WITH HISTORY`: на Runtime ниже 16.2 по умолчанию таблица шарится без истории",
+    "Выдать получателю `SELECT` на исходную таблицу `main.sales.orders`",
+    "Перевести получателя на Databricks-to-Open sharing с bearer-токеном",
+    "Включить Change Data Feed на таблице получателя"
+  ],
+  "correct": "A",
+  "explanation": "`WITH HISTORY` позволяет расшарить таблицу «with full history, allowing recipients to perform time travel queries, streaming reads». При этом «default behavior for table sharing is `WITH HISTORY`» только на Databricks Runtime 16.2 и выше; на более ранних по умолчанию — без истории. Ответ A. Ловушка D: CDF включают на таблице провайдера, и для `table_changes()` «you must enable CDF on the table before you share it `WITH HISTORY`» — на стороне получателя это ничего не даёт. B: получатели читают через share, а не через гранты на исходную таблицу. C не добавляет историю.\nЦель гайда: Implement OpenSharing (D2D and Databricks-to-Open) and Clean Rooms for privacy-preserving collaboration.",
+  "topic_en": "Section 2 · Data Ingestion & Acquisition (OpenSharing)",
+  "question_en": "A provider added a table to a share with `ALTER SHARE s ADD TABLE main.sales.orders` from a cluster on Databricks Runtime 15.4 LTS. The recipient (Databricks-to-Databricks) complains it cannot do time travel or streaming reads on this table. What fixes it?",
+  "options_en": [
+    "Add the table to the share `WITH HISTORY`: below Runtime 16.2 a table is shared without history by default",
+    "Grant the recipient `SELECT` on the source table `main.sales.orders`",
+    "Switch the recipient to Databricks-to-Open sharing with a bearer token",
+    "Enable Change Data Feed on the recipient's table"
+  ],
+  "explanation_en": "`WITH HISTORY` lets you share a table «with full history, allowing recipients to perform time travel queries, streaming reads». The «default behavior for table sharing is `WITH HISTORY`» only on Databricks Runtime 16.2 and above; on earlier runtimes the default is without history. Answer A. Trap D: CDF is enabled on the provider's table, and for `table_changes()` «you must enable CDF on the table before you share it `WITH HISTORY`» — nothing on the recipient side helps. B: recipients read through the share, not through grants on the source table. C adds no history.\nGuide objective: Implement OpenSharing (D2D and Databricks-to-Open) and Clean Rooms for privacy-preserving collaboration.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/opensharing/create-share"
+  ]
+}
