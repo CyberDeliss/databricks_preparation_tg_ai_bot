@@ -1,0 +1,25 @@
+{
+  "id": "163-cache-select-ignored",
+  "topic": "Раздел 5 · Cost & Performance (disk cache)",
+  "question": "Notebook-задача на кластере с Databricks Runtime 15.4 LTS перед дашбордными запросами «прогревает» кэш командой `CACHE SELECT * FROM sales.orders`. Что верно?",
+  "options": [
+    "В SQL warehouses и Databricks Runtime 14.2+ CACHE SELECT игнорируется; вместо этого используется улучшенный алгоритм disk caching",
+    "CACHE SELECT загружает таблицу в память драйвера и ускоряет все последующие запросы",
+    "Без CACHE SELECT disk cache не работает: команда нужна, чтобы включить кэш",
+    "Перед прогревом кэш можно сбросить, выключив spark.databricks.io.cache.enabled: это удалит уже закэшированные данные"
+  ],
+  "correct": "A",
+  "explanation": "Документация по disk cache: в SQL warehouses и Databricks Runtime 14.2+ «the CACHE SELECT command is ignored», и «An enhanced disk caching algorithm is used instead». Ловушка C: disk cache «Enabled by default on certain node types» и не требует CACHE SELECT. D неверен: отключение «does not result in dropping the data that is already in the local storage» — оно лишь прекращает запись в кэш и чтение из него. B: disk cache хранит копии файлов на локальных дисках воркеров, а не в памяти драйвера.\nЦель гайда: Understand how caching (Delta cache) improves query performance for repeated reads of the same data.",
+  "topic_en": "Section 5 · Cost & Performance (disk cache)",
+  "question_en": "A notebook task on a Databricks Runtime 15.4 LTS cluster «warms up» the cache before dashboard queries with `CACHE SELECT * FROM sales.orders`. What is true?",
+  "options_en": [
+    "In SQL warehouses and Databricks Runtime 14.2+ CACHE SELECT is ignored; an enhanced disk caching algorithm is used instead",
+    "CACHE SELECT loads the table into driver memory and speeds up all subsequent queries",
+    "Without CACHE SELECT the disk cache does not work: the command is needed to enable the cache",
+    "Before warming up, you can reset the cache by turning off spark.databricks.io.cache.enabled: this deletes the already cached data"
+  ],
+  "explanation_en": "The disk cache docs: in SQL warehouses and Databricks Runtime 14.2 and above «the CACHE SELECT command is ignored», and «An enhanced disk caching algorithm is used instead». Trap C: the disk cache is «Enabled by default on certain node types» and does not need CACHE SELECT. D is wrong: disabling it «does not result in dropping the data that is already in the local storage» — it only stops writing to and reading from the cache. B: the disk cache keeps file copies on the workers' local disks, not in driver memory.\nGuide objective: Understand how caching (Delta cache) improves query performance for repeated reads of the same data.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/optimizations/disk-cache"
+  ]
+}

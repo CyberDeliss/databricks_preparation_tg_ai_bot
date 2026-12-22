@@ -1,0 +1,25 @@
+{
+  "id": "167-metric-view-yaml-filter",
+  "topic": "Раздел 9 · Data Modeling (metric views)",
+  "question": "Метрика «выручка» определена в Unity Catalog metric view, source — таблица main.sales.orders (так и должно остаться). Тестовые заказы (is_test = true) нужно исключить из всех запросов к metric view — для всех мер и измерений, включая будущие, без изменения исходной таблицы и без договорённостей с потребителями. Как?",
+  "options": [
+    "Попросить каждого потребителя добавлять WHERE is_test = false в свои запросы",
+    "Добавить условие is_test = false в секцию joins",
+    "Задать в YAML верхнеуровневое поле `filter: is_test = false`",
+    "Повесить row filter на таблицу main.sales.orders"
+  ],
+  "correct": "C",
+  "explanation": "В YAML metric view поле filter — «A SQL boolean expression that applies to all queries.»; такой фильтр «applies to all queries that reference the metric view», то есть ко всем мерам и измерениям, в том числе будущим. Ловушка D: row filter меняет исходную таблицу и действует на всех её пользователей, а не только на metric view — это нарушает условие. A не управляемо централизованно, а joins описывает «Star schema and snowflake schema joins», а не фильтрацию строк.\nЦель гайда: Design dimensional models for analytical workloads, leveraging Materialized Views for pre-computed aggregation and Unity Catalog Metric Views for governed, reusable metric definitions, to ensure efficient querying and aggregation.",
+  "topic_en": "Section 9 · Data Modeling (metric views)",
+  "question_en": "A 'revenue' metric is defined in a Unity Catalog metric view with source = table main.sales.orders (it must stay that way). Test orders (is_test = true) must be excluded from all queries against the metric view — for all measures and dimensions, including future ones, without changing the source table and without relying on consumers. How?",
+  "options_en": [
+    "Ask every consumer to add WHERE is_test = false to their queries",
+    "Add the condition is_test = false to the joins section",
+    "Set the top-level YAML field `filter: is_test = false`",
+    "Attach a row filter to the table main.sales.orders"
+  ],
+  "explanation_en": "In metric view YAML, filter is «A SQL boolean expression that applies to all queries.»; such a filter «applies to all queries that reference the metric view», i.e. to all measures and dimensions, including future ones. Trap D: a row filter changes the source table and affects all its users, not only the metric view — that breaks the requirement. A is not centrally governed, and joins describes «Star schema and snowflake schema joins», not row filtering.\nGuide objective: Design dimensional models for analytical workloads, leveraging Materialized Views for pre-computed aggregation and Unity Catalog Metric Views for governed, reusable metric definitions, to ensure efficient querying and aggregation.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/uc-semantics/metric-views/yaml-reference"
+  ]
+}

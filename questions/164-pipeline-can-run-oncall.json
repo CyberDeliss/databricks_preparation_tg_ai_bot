@@ -1,0 +1,26 @@
+{
+  "id": "164-pipeline-can-run-oncall",
+  "topic": "Раздел 6 · Security & Compliance (least privilege)",
+  "question": "Группа on-call должна запускать и останавливать обновления пайплайна Lakeflow, смотреть Spark UI и driver-логи, но не менять настройки пайплайна и не удалять его. Какое минимальное разрешение на пайплайн выдать группе?",
+  "options": [
+    "CAN VIEW",
+    "CAN MANAGE",
+    "CAN RUN",
+    "CAN VIEW плюс SELECT на все исходные таблицы пайплайна"
+  ],
+  "correct": "C",
+  "explanation": "По таблице ACL пайплайнов CAN VIEW даёт просмотр деталей, Spark UI и driver-логов, но не запуск. «Pipeline updates can be run by any user or service principal with CAN RUN» (и выше); CAN RUN также может останавливать обновление. Редактирование настроек — только CAN EDIT/CAN MANAGE/IS OWNER, удаление и смена прав — только CAN MANAGE/IS OWNER, так что CAN MANAGE избыточен. Ловушка D: права на данные не дают запуска, а сами обновления идут под run-as: «Pipelines process updates using the identity of the run-as user».\nЦель гайда: Apply least-privilege access control lists (ACLs) to secure Unity Catalog securable objects and workspace resources.",
+  "topic_en": "Section 6 · Security & Compliance (least privilege)",
+  "question_en": "An on-call group must be able to start and stop updates of a Lakeflow pipeline and look at the Spark UI and driver logs, but not change pipeline settings or delete it. What is the minimum pipeline permission to grant the group?",
+  "options_en": [
+    "CAN VIEW",
+    "CAN MANAGE",
+    "CAN RUN",
+    "CAN VIEW plus SELECT on all of the pipeline's source tables"
+  ],
+  "explanation_en": "Per the pipeline ACL table, CAN VIEW lets you see details, the Spark UI and driver logs, but not start updates. «Pipeline updates can be run by any user or service principal with CAN RUN» (and higher); CAN RUN can also stop an update. Editing settings needs CAN EDIT/CAN MANAGE/IS OWNER, and deleting or changing permissions needs CAN MANAGE/IS OWNER, so CAN MANAGE is excessive. Trap D: data privileges don't allow starting updates, and updates run as the run-as identity: «Pipelines process updates using the identity of the run-as user».\nGuide objective: Apply least-privilege access control lists (ACLs) to secure Unity Catalog securable objects and workspace resources.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/security/auth/access-control/",
+    "https://docs.databricks.com/aws/en/ldp/privileges"
+  ]
+}

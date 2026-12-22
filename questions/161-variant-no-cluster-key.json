@@ -1,0 +1,25 @@
+{
+  "id": "161-variant-no-cluster-key",
+  "topic": "Раздел 3 · Data Manipulation (VARIANT)",
+  "question": "Таблица events хранит поле payload типа VARIANT. Чтобы ускорить фильтрацию, инженер предлагает `ALTER TABLE events CLUSTER BY (payload)`. Что верно?",
+  "options": [
+    "Сработает: data skipping будет использовать min/max-статистику по VARIANT-колонке",
+    "CLUSTER BY не сработает, но PARTITIONED BY (payload) поддерживается",
+    "Сработает только в новых версиях Databricks Runtime, где лимит значения VARIANT поднят до 128 MiB",
+    "Нельзя: VARIANT-колонка не может быть ключом кластеризации или колонкой партиционирования, и min/max-статистики по ней нет; ключом должна быть обычная (не VARIANT) колонка"
+  ],
+  "correct": "D",
+  "explanation": "Ограничения VARIANT в документации: «A variant column can't be a clustering key for a table» и «You can't use variant columns to partition a table». Ловушка A: «Variant columns don't support minValues or maxValues statistics», так что min/max data skipping по ним не работает. B противоречит запрету на партиционирование. C смешивает два разных факта: лимит 128 MiB касается размера значения, а запрет на ключ кластеризации указан без оговорок о версии.\nЦель гайда: Develop a model and query semi-structured data using the VARIANT data type and related functions (e.g., parse_json, variant_get).",
+  "topic_en": "Section 3 · Data Manipulation (VARIANT)",
+  "question_en": "Table events stores a payload field of type VARIANT. To speed up filtering, an engineer proposes `ALTER TABLE events CLUSTER BY (payload)`. What is true?",
+  "options_en": [
+    "It works: data skipping will use min/max statistics on the VARIANT column",
+    "CLUSTER BY won't work, but PARTITIONED BY (payload) is supported",
+    "It works only in newer Databricks Runtime versions where the VARIANT value limit was raised to 128 MiB",
+    "Not possible: a VARIANT column can't be a clustering key or a partition column, and it has no min/max statistics; the key must be a regular (non-VARIANT) column"
+  ],
+  "explanation_en": "The documented VARIANT limitations: «A variant column can't be a clustering key for a table» and «You can't use variant columns to partition a table». Trap A: «Variant columns don't support minValues or maxValues statistics», so min/max data skipping does not work on them. B contradicts the partitioning restriction. C mixes up two facts: the 128 MiB limit is about value size, while the clustering-key restriction is stated with no version caveat.\nGuide objective: Develop a model and query semi-structured data using the VARIANT data type and related functions (e.g., parse_json, variant_get).",
+  "sources": [
+    "https://docs.databricks.com/aws/en/delta/variant"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "160-json-multiline-option",
+  "topic": "Раздел 2 · Data Ingestion & Acquisition (JSON)",
+  "question": "Партнёр выгружает в volume JSON-файлы: каждый файл — один объект, отформатированный с отступами на много строк. `spark.read.format(\"json\").load(path)` возвращает некорректный результат. Что нужно сделать?",
+  "options": [
+    "Ничего: Spark сам распознаёт многострочный JSON, проблема в другом",
+    "Включить multi-line mode: `.option(\"multiline\", \"true\")` (в read_files — `multiLine => true`)",
+    "Задать `.option(\"charset\", \"UTF-16\")`: многострочные файлы требуют явной кодировки",
+    "Положиться на rescued data column: она соберёт многострочные записи в одну"
+  ],
+  "correct": "B",
+  "explanation": "Документация: «In single-line mode (the default), each line ... contains one complete JSON object», а «In multi-line mode, a single JSON object can span multiple lines». Нужно «Enable multi-line mode» — в примерах `.option(\"multiline\", \"true\")`, а в read_files — `multiLine => true`. Ловушка A: по умолчанию включён именно single-line mode. C неверен: «By default, the charset of input files is detected automatically». D: rescued data column сохраняет данные, не попавшие в схему, но не включает многострочный режим.\nЦель гайда: Develop data ingestion pipelines to ingest a variety of data formats, including Delta Lake, Parquet, JSON, Iceberg, CSV, and Binary from diverse sources such as message buses (Kafka, Kinesis, Pub/Sub) and cloud storage.",
+  "topic_en": "Section 2 · Data Ingestion & Acquisition (JSON)",
+  "question_en": "A partner drops JSON files into a volume: each file is a single object, pretty-printed across many lines. `spark.read.format(\"json\").load(path)` returns an incorrect result. What should you do?",
+  "options_en": [
+    "Nothing: Spark detects multi-line JSON by itself, the problem is elsewhere",
+    "Enable multi-line mode: `.option(\"multiline\", \"true\")` (in read_files — `multiLine => true`)",
+    "Set `.option(\"charset\", \"UTF-16\")`: multi-line files need an explicit encoding",
+    "Rely on the rescued data column: it will merge multi-line records into one"
+  ],
+  "explanation_en": "The docs: «In single-line mode (the default), each line ... contains one complete JSON object», while «In multi-line mode, a single JSON object can span multiple lines». You need to «Enable multi-line mode» — the examples use `.option(\"multiline\", \"true\")`, and read_files uses `multiLine => true`. Trap A: single-line mode is the default. C is wrong: «By default, the charset of input files is detected automatically». D: the rescued data column keeps data that didn't fit the schema, but it does not turn on multi-line mode.\nGuide objective: Develop data ingestion pipelines to ingest a variety of data formats, including Delta Lake, Parquet, JSON, Iceberg, CSV, and Binary from diverse sources such as message buses (Kafka, Kinesis, Pub/Sub) and cloud storage.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/query/formats/json"
+  ]
+}

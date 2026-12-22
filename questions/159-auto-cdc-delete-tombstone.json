@@ -1,0 +1,26 @@
+{
+  "id": "159-auto-cdc-delete-tombstone",
+  "topic": "Раздел 1 · Developing Code (AUTO CDC)",
+  "question": "В Lakeflow Declarative Pipelines таблица customers ведётся через `dp.create_auto_cdc_flow()` с `stored_as_scd_type=1` и `apply_as_deletes=expr(\"op = 'DELETE'\")`. Что происходит с удалённой строкой при событии DELETE?",
+  "options": [
+    "Она временно хранится как tombstone в базовой Delta-таблице, а view в metastore её отфильтровывает; по умолчанию 2 дня, настраивается свойством pipelines.cdc.tombstoneGCThresholdInSeconds",
+    "Она физически удаляется из файлов данных сразу в том же обновлении, не оставляя следов",
+    "Она остаётся навсегда с флагом удаления, пока вручную не выполнить VACUUM",
+    "Событие трактуется как TRUNCATE всей целевой таблицы — именно для этого нужен apply_as_deletes"
+  ],
+  "correct": "A",
+  "explanation": "apply_as_deletes «Specifies when a CDC event should be treated as a DELETE» вместо upsert. При этом строка «temporarily retained as a tombstone in the underlying Delta table», и «a view is created in the metastore that filters out these tombstones». «The retention interval defaults to two days», его меняют table property pipelines.cdc.tombstoneGCThresholdInSeconds. Ловушка B: удаление не мгновенное физически — tombstone какое-то время остаётся. C неверен: хранение ограничено интервалом. D путает с apply_as_truncates — он трактует событие как «a full table TRUNCATE» и поддерживается только для SCD type 1.\nЦель гайда: Implement CDC pipelines using AUTO CDC APIs (formerly APPLY CHANGES) in Lakeflow Declarative Pipelines, including SCD Type 1 and Type 2 via stored_as_scd_type.",
+  "topic_en": "Section 1 · Developing Code (AUTO CDC)",
+  "question_en": "In Lakeflow Declarative Pipelines the customers table is maintained with `dp.create_auto_cdc_flow()` with `stored_as_scd_type=1` and `apply_as_deletes=expr(\"op = 'DELETE'\")`. What happens to the deleted row on a DELETE event?",
+  "options_en": [
+    "It is temporarily kept as a tombstone in the underlying Delta table, and a view in the metastore filters it out; 2 days by default, configurable with the pipelines.cdc.tombstoneGCThresholdInSeconds property",
+    "It is physically removed from the data files right away in the same update, leaving no trace",
+    "It stays forever with a deletion flag until you run VACUUM manually",
+    "The event is treated as a TRUNCATE of the whole target table — that is what apply_as_deletes is for"
+  ],
+  "explanation_en": "apply_as_deletes «Specifies when a CDC event should be treated as a DELETE» rather than an upsert. The row is «temporarily retained as a tombstone in the underlying Delta table», and «a view is created in the metastore that filters out these tombstones». «The retention interval defaults to two days»; change it with the pipelines.cdc.tombstoneGCThresholdInSeconds table property. Trap B: the delete is not immediately physical — the tombstone stays for a while. C is wrong: retention is bounded by the interval. D confuses it with apply_as_truncates, which treats the event as «a full table TRUNCATE» and is supported only for SCD type 1.\nGuide objective: Implement CDC pipelines using AUTO CDC APIs (formerly APPLY CHANGES) in Lakeflow Declarative Pipelines, including SCD Type 1 and Type 2 via stored_as_scd_type.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/ldp/developer/ldp-python-ref-apply-changes",
+    "https://docs.databricks.com/aws/en/ldp/cdc"
+  ]
+}

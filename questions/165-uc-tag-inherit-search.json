@@ -1,0 +1,25 @@
+{
+  "id": "165-uc-tag-inherit-search",
+  "topic": "Раздел 7 · Data Governance (tags)",
+  "question": "Дата-стюард поставил тег `domain = finance` на каталог finance (на таблицы теги напрямую не ставились). Аналитики ищут ресурсы по этому тегу через поиск workspace. Что верно?",
+  "options": [
+    "Поиск найдёт только сам каталог: теги не наследуются, их нужно ставить на каждую таблицу",
+    "Найдутся таблицы каталога, и тег также автоматически появится на всех их колонках",
+    "Поиск сработает и по частичному значению, например `fin`",
+    "Поиск вернёт и объекты с тегом, и объекты, унаследовавшие его от каталога; нужно точное совпадение терма; на уровень колонок тег не наследуется"
+  ],
+  "correct": "D",
+  "explanation": "Теги, поставленные на одном уровне, «automatically apply to all objects beneath it», но «tags don't inherit to the column level». Поиск по тегу «returns both assets with the tag applied directly and assets that inherit the tag», и «Tag search requires exact term matching». Ловушка A: наследование есть, ставить тег на каждую таблицу не нужно. B неверен из-за колонок, C — из-за точного совпадения.\nЦель гайда: Demonstrate understanding of Unity Catalog tags and comments as mechanisms for adding metadata to securable objects to improve data discoverability.",
+  "topic_en": "Section 7 · Data Governance (tags)",
+  "question_en": "A data steward put the tag `domain = finance` on the catalog finance (no tags were set directly on tables). Analysts search for assets by this tag in workspace search. What is true?",
+  "options_en": [
+    "Search finds only the catalog itself: tags are not inherited, you must tag each table",
+    "The catalog's tables are found, and the tag also appears automatically on all their columns",
+    "Search also works on a partial value, for example `fin`",
+    "Search returns both assets with the tag and assets that inherit it from the catalog; exact term matching is required; the tag does not inherit to columns"
+  ],
+  "explanation_en": "Tags applied at one level «automatically apply to all objects beneath it», but «tags don't inherit to the column level». A tag search «returns both assets with the tag applied directly and assets that inherit the tag», and «Tag search requires exact term matching». Trap A: inheritance exists, you don't need to tag every table. B is wrong because of columns, C because of exact matching.\nGuide objective: Demonstrate understanding of Unity Catalog tags and comments as mechanisms for adding metadata to securable objects to improve data discoverability.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/database-objects/tags"
+  ]
+}

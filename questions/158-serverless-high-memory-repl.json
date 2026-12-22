@@ -1,0 +1,25 @@
+{
+  "id": "158-serverless-high-memory-repl",
+  "topic": "Раздел 1 · Developing Code (serverless compute)",
+  "question": "Ноутбук на serverless compute собирает результат в pandas (`toPandas()`) и обучает модель Python-кодом на драйвере. Ячейка падает с out-of-memory, хотя Spark-стадии проходят успешно. Как исправить это согласно документации?",
+  "options": [
+    "Выключить Performance optimized: в Standard-режиме serverless выделяет больше памяти",
+    "Выбрать High memory в панели Environment: это увеличивает память Spark-сессии (executors), а стоимость не меняется",
+    "В боковой панели Environment выбрать Memory → High (32 GB вместо 16 GB у Standard): растёт память REPL ноутбука, но DBU-расход выше",
+    "Вынести код в отдельную job-задачу: настройка памяти serverless действует только для задач джоба, не для ноутбуков"
+  ],
+  "correct": "C",
+  "explanation": "Для OOM в ноутбуке документация советует «configure the notebook to use a higher memory size». Варианты: «Standard: 16 GB total memory» и «High: 32 GB total memory»; настройка «increases the size of the REPL memory» — а pandas/Python-код на драйвере работает именно в REPL. Ловушка B: «It doesn't affect the memory size of the Spark session», и «Serverless usage with high memory has a higher DBU emission rate». D неверен: настройка задаётся для ноутбука и применяется также к notebook job tasks (изменение влияет на следующий запуск). A — переключатель режима производительности, а средство от OOM в документации — именно Memory.\nЦель гайда: Choose appropriate compute and configuration for environments and dependencies — including serverless compute (serverless environments, dependency management, performance mode), high-memory notebook tasks, and auto-optimization settings (e.g., disallowing retries).",
+  "topic_en": "Section 1 · Developing Code (serverless compute)",
+  "question_en": "A notebook on serverless compute collects a result into pandas (`toPandas()`) and trains a model with Python code on the driver. The cell fails with out-of-memory, although the Spark stages succeed. How do you fix this according to the docs?",
+  "options_en": [
+    "Turn off Performance optimized: in Standard mode serverless allocates more memory",
+    "Select High memory in the Environment pane: it increases the Spark session (executor) memory and the cost does not change",
+    "In the Environment side pane select Memory → High (32 GB instead of 16 GB for Standard): the notebook's REPL memory grows, but the DBU rate is higher",
+    "Move the code into a separate job task: the serverless memory setting applies only to job tasks, not to notebooks"
+  ],
+  "explanation_en": "For OOM in a notebook the docs say «configure the notebook to use a higher memory size». The options are «Standard: 16 GB total memory» and «High: 32 GB total memory»; the setting «increases the size of the REPL memory» — and pandas/Python code on the driver runs in the REPL. Trap B: «It doesn't affect the memory size of the Spark session», and «Serverless usage with high memory has a higher DBU emission rate». D is wrong: the setting is configured on the notebook and also applies to notebook job tasks (a change affects the next run). A is a performance-mode switch; the documented remedy for OOM is the Memory setting.\nGuide objective: Choose appropriate compute and configuration for environments and dependencies — including serverless compute (serverless environments, dependency management, performance mode), high-memory notebook tasks, and auto-optimization settings (e.g., disallowing retries).",
+  "sources": [
+    "https://docs.databricks.com/aws/en/compute/serverless/dependencies"
+  ]
+}

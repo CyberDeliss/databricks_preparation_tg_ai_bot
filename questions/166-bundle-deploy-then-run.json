@@ -1,0 +1,25 @@
+{
+  "id": "166-bundle-deploy-then-run",
+  "topic": "Раздел 8 · Debugging & Deploying (Bundles)",
+  "question": "CI-скрипт выполняет `databricks bundle deploy -t prod` и ожидает, что джоб nightly_etl из бандла сразу отработает с job-параметром run_date. Деплой успешен, но запуска нет. Что нужно сделать?",
+  "options": [
+    "Добавить флаг --auto-approve: без него deploy не запускает джобы",
+    "После deploy выполнить отдельную команду `databricks bundle run -t prod --params run_date=2026-12-21 nightly_etl`",
+    "Выполнить `databricks bundle validate -t prod`: она проверяет конфигурацию и запускает джоб",
+    "Передать `--params run_date=...` в `bundle deploy`: с параметрами deploy запускает джоб"
+  ],
+  "correct": "B",
+  "explanation": "Команды разделены: deploy — «Deploy a bundle to the remote workspace.», а run — «Run a job, pipeline, app, or script.». Для job-параметров «the --params option is the recommended method for passing job parameters», пример: `databricks bundle run --params message=HelloWorld hello_job`. Ловушка A: --auto-approve только пропускает подтверждения. C: validate проверяет корректность конфигурации, ничего не запуская. D: --params относится к bundle run.\nЦель гайда: Deploy Databricks resources using Declarative Automation Bundles (formerly Databricks Asset Bundles).",
+  "topic_en": "Section 8 · Debugging & Deploying (Bundles)",
+  "question_en": "A CI script runs `databricks bundle deploy -t prod` and expects the bundle's nightly_etl job to run right away with the job parameter run_date. The deploy succeeds, but nothing runs. What should you do?",
+  "options_en": [
+    "Add the --auto-approve flag: without it deploy does not run jobs",
+    "After deploy, run a separate command `databricks bundle run -t prod --params run_date=2026-12-21 nightly_etl`",
+    "Run `databricks bundle validate -t prod`: it checks the configuration and runs the job",
+    "Pass `--params run_date=...` to `bundle deploy`: with parameters deploy runs the job"
+  ],
+  "explanation_en": "These are separate commands: deploy — «Deploy a bundle to the remote workspace.», and run — «Run a job, pipeline, app, or script.». For job parameters «the --params option is the recommended method for passing job parameters», e.g. `databricks bundle run --params message=HelloWorld hello_job`. Trap A: --auto-approve only skips approval prompts. C: validate checks that the configuration is valid without running anything. D: --params belongs to bundle run.\nGuide objective: Deploy Databricks resources using Declarative Automation Bundles (formerly Databricks Asset Bundles).",
+  "sources": [
+    "https://docs.databricks.com/aws/en/dev-tools/cli/bundle-commands"
+  ]
+}

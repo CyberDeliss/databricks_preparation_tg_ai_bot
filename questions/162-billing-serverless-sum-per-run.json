@@ -1,0 +1,25 @@
+{
+  "id": "162-billing-serverless-sum-per-run",
+  "topic": "Раздел 4 · Monitoring & Alerting (system tables)",
+  "question": "FinOps просит посчитать DBU по каждому запуску serverless-джобов за прошлый месяц по system.billing.usage. Для одного job_run_id в одном часе видно несколько записей. Как посчитать правильно?",
+  "options": [
+    "Брать одну последнюю запись на job_run_id: остальные — дубликаты из-за ретраев",
+    "Отфильтровать product_features.is_serverless и usage_unit = 'DBU', сгруппировать по usage_metadata.job_id и usage_metadata.job_run_id и взять SUM(usage_quantity)",
+    "Группировать по usage_metadata.job_name: имя стабильно, а ID меняются при переименовании джоба",
+    "Serverless-джобы не попадают в system.billing.usage; использовать system.compute.node_timeline"
+  ],
+  "correct": "B",
+  "explanation": "Документация: «you might see multiple records associated with a given serverless compute workload» за период, и «The sum of these DBUs represents the hourly DBU consumption» запуска. Атрибуция — через usage_metadata.job_id / job_run_id; официальный пример фильтрует product_features.is_serverless и usage_unit = 'DBU' и суммирует usage_quantity. Ловушка A: записи не дубликаты, их нужно суммировать. C наоборот: «These IDs are immutable and can be used even if the job name ... changes». D неверен: serverless-использование есть в billing usage (а compute-таблицы как раз не содержат serverless).\nЦель гайда: Use Databricks system tables (billing, compute, access, lakeflow) for cost analysis, auditing, and workload monitoring.",
+  "topic_en": "Section 4 · Monitoring & Alerting (system tables)",
+  "question_en": "FinOps asks for DBUs per serverless job run for last month from system.billing.usage. For one job_run_id there are several records within one hour. How do you calculate it correctly?",
+  "options_en": [
+    "Take one latest record per job_run_id: the rest are duplicates caused by retries",
+    "Filter product_features.is_serverless and usage_unit = 'DBU', group by usage_metadata.job_id and usage_metadata.job_run_id, and take SUM(usage_quantity)",
+    "Group by usage_metadata.job_name: the name is stable, while IDs change when a job is renamed",
+    "Serverless jobs are not in system.billing.usage; use system.compute.node_timeline"
+  ],
+  "explanation_en": "The docs: «you might see multiple records associated with a given serverless compute workload» in a timeframe, and «The sum of these DBUs represents the hourly DBU consumption» of the run. Attribution is via usage_metadata.job_id / job_run_id; the official example filters product_features.is_serverless and usage_unit = 'DBU' and sums usage_quantity. Trap A: the records are not duplicates, you sum them. C is the reverse: «These IDs are immutable and can be used even if the job name ... changes». D is wrong: serverless usage is in billing usage (it is the compute tables that lack serverless).\nGuide objective: Use Databricks system tables (billing, compute, access, lakeflow) for cost analysis, auditing, and workload monitoring.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/admin/system-tables/serverless-billing"
+  ]
+}
