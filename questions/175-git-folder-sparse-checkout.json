@@ -1,0 +1,25 @@
+{
+  "id": "175-git-folder-sparse-checkout",
+  "topic": "Раздел 8 · Debugging & Deploying (Git folders)",
+  "question": "CI-процесс создаёт и обновляет production Git folder. Репозиторий — монорепо примерно на 6 ГБ; клонирование в Git folder завершается ошибкой, хотя job-ам нужны только каталоги src/ и jobs/. Что рекомендует документация Databricks?",
+  "options": [
+    "Попросить администратора увеличить лимит размера репозитория для workspace",
+    "Включить коммит outputs ноутбуков, чтобы уменьшить объём клона",
+    "Хранить временные файлы job-ов внутри Git folder, чтобы клон шёл частями",
+    "Использовать sparse checkout, чтобы клонировать только нужные каталоги (или разделить монорепо): каждая Git-операция ограничена 2 GB памяти и 4 GB записи на диск"
+  ],
+  "correct": "D",
+  "explanation": "Limits & FAQ для Git folders: «Each Git operation supports up to 2 GB of memory and 4 GB of disk writes», а для монорепо — «consider splitting it or using sparse checkout». Ловушка A: «Databricks doesn't enforce a limit on repository size» — ограничение действует на одну операцию, поэтому клон 5 ГБ падает, а увеличивать «лимит репозитория» нечего. C наоборот вредит: временные файлы советуют держать в $TEMPDIR, чтобы не превысить лимит ветки 1 GB. B к размеру клона не относится.\nЦель гайда: Configure Git-based CI/CD workflows using Databricks Git folders (formerly Repos) to deploy notebooks and code.",
+  "topic_en": "Section 8 · Debugging & Deploying (Git folders)",
+  "question_en": "A CI process creates and updates a production Git folder. The repository is a ~6 GB monorepo; cloning it into the Git folder fails, although the jobs only need the src/ and jobs/ directories. What do the Databricks docs recommend?",
+  "options_en": [
+    "Ask an admin to raise the workspace repository size limit",
+    "Enable committing notebook outputs to shrink the clone",
+    "Keep the jobs' temporary files inside the Git folder so the clone goes in parts",
+    "Use sparse checkout to clone only the needed directories (or split the monorepo): each Git operation is limited to 2 GB of memory and 4 GB of disk writes"
+  ],
+  "explanation_en": "Git folders Limits & FAQ: «Each Git operation supports up to 2 GB of memory and 4 GB of disk writes», and for monorepos, «consider splitting it or using sparse checkout». Trap A: «Databricks doesn't enforce a limit on repository size» — the limit applies per operation, so a 5 GB clone fails, and there is no «repository limit» to raise. C actually hurts: temporary files should go to $TEMPDIR to avoid exceeding the 1 GB working branch limit. B is unrelated to clone size.\nGuide objective: Configure Git-based CI/CD workflows using Databricks Git folders (formerly Repos) to deploy notebooks and code.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/repos/limits"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "168-for-each-no-nested-for-each",
+  "topic": "Раздел 1 · Developing Code (Lakeflow Jobs For each)",
+  "question": "Нужно загрузить 6 таблиц для каждого из 4 регионов. Инженер хочет сделать задачу For each по регионам, внутри неё — ещё одну For each по таблицам, а downstream-задачу report сделать зависимой напрямую от вложенной notebook-задачи. Какая конструкция поддерживается в Lakeflow Jobs?",
+  "options": [
+    "For each по регионам, у которой вложенная задача — For each по таблицам",
+    "For each с вложенной notebook-задачей; report зависит напрямую от вложенной задачи",
+    "Одна For each: Inputs — плоский JSON-массив пар [{\"region\":\"EU\",\"table\":\"sales\"}, ...], во вложенной notebook-задаче параметры {{input.region}} и {{input.table}}; report зависит от самой For each",
+    "Две независимые For each (по регионам и по таблицам); report зависит от вложенных задач обеих"
+  ],
+  "correct": "C",
+  "explanation": "Документация: «You cannot add another For each task as the nested task» — поэтому вложенный цикл (A) невозможен. Также «A downstream task cannot set the nested task as a dependency directly», так что B и D неверны: report зависит от самой задачи For each. Для списка объектов поля текущего элемента берутся через «{{input.<key>}} to reference individual object fields», поэтому комбинации регион×таблица передаются одним плоским массивом (C). Ловушка A: вложенные циклы выглядят естественно, но вложенной задачей может быть только стандартный тип задачи, не For each.\nЦель гайда: Create Lakeflow Jobs that use control-flow operators such as If/Else conditions and For Each loops.",
+  "topic_en": "Section 1 · Developing Code (Lakeflow Jobs For each)",
+  "question_en": "You need to load 6 tables for each of 4 regions. An engineer wants a For each task over regions with another For each over tables inside it, and wants the downstream task report to depend directly on the nested notebook task. Which design is supported in Lakeflow Jobs?",
+  "options_en": [
+    "A For each over regions whose nested task is a For each over tables",
+    "A For each with a nested notebook task; report depends directly on the nested task",
+    "One For each: Inputs is a flat JSON array of pairs [{\"region\":\"EU\",\"table\":\"sales\"}, ...], the nested notebook task gets parameters {{input.region}} and {{input.table}}; report depends on the For each task itself",
+    "Two independent For each tasks (regions and tables); report depends on the nested tasks of both"
+  ],
+  "explanation_en": "The docs: «You cannot add another For each task as the nested task» — so a nested loop (A) is impossible. Also «A downstream task cannot set the nested task as a dependency directly», so B and D are wrong: report depends on the For each task itself. For a list of objects, fields of the current element are read with «{{input.<key>}} to reference individual object fields», so region×table combinations are passed as one flat array (C). Trap A: nested loops look natural, but the nested task can only be a standard task type, not a For each.\nGuide objective: Create Lakeflow Jobs that use control-flow operators such as If/Else conditions and For Each loops.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/jobs/tasks/for-each"
+  ]
+}

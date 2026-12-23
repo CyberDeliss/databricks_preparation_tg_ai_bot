@@ -1,0 +1,25 @@
+{
+  "id": "171-validation-table-no-gate",
+  "topic": "Раздел 3 · Expectations",
+  "question": "В triggered Lakeflow-пайплайне таблица orders_validation проверяет полноту загрузки через EXPECT … ON VIOLATION FAIL UPDATE. Gold-таблицы в том же пайплайне читают из silver. Требование: если валидация не прошла, gold не должен обновляться. Что верно?",
+  "options": [
+    "FAIL UPDATE на validation-таблице останавливает обновление всего пайплайна, так что требование уже выполнено",
+    "Validation-таблица не блокирует downstream-таблицы: вынести валидацию и downstream-логику в отдельные пайплайны и связать их задачами в Lakeflow Job",
+    "Заменить FAIL UPDATE на DROP ROW — тогда gold не обновится",
+    "Достаточно сделать gold зависимой от orders_validation через JOIN на одну строку"
+  ],
+  "correct": "B",
+  "explanation": "В «Expectation recommendations and advanced patterns»: «A validation table doesn't gate its downstream tables»; рекомендация — «split the validation logic and the downstream work into separate pipelines» и оркестрировать их job-ом. Ловушка A: в triggered-пайплайне сбой expectation откатывает «only that flow's update; other flows in the same pipeline continue to update independently» — gold всё равно обновится. C только отбрасывает строки и ничего не останавливает. D — самодельный обход, а документация прямо советует разносить логику по пайплайнам.\nЦель гайда: Implement data quality expectations in Lakeflow Declarative Pipelines to quarantine, drop, or fail on bad records.",
+  "topic_en": "Section 3 · Expectations",
+  "question_en": "In a triggered Lakeflow pipeline, the table orders_validation checks load completeness with EXPECT … ON VIOLATION FAIL UPDATE. Gold tables in the same pipeline read from silver. Requirement: if validation fails, gold must not be updated. What is true?",
+  "options_en": [
+    "FAIL UPDATE on the validation table stops the whole pipeline update, so the requirement is already met",
+    "A validation table doesn't gate downstream tables: split validation and downstream logic into separate pipelines and link them as tasks in a Lakeflow Job",
+    "Replace FAIL UPDATE with DROP ROW — then gold won't update",
+    "Just make gold depend on orders_validation via a JOIN to a single row"
+  ],
+  "explanation_en": "«Expectation recommendations and advanced patterns»: «A validation table doesn't gate its downstream tables»; the recommendation is to «split the validation logic and the downstream work into separate pipelines» and orchestrate them with a job. Trap A: in a triggered pipeline an expectation failure rolls back «only that flow's update; other flows in the same pipeline continue to update independently» — gold still updates. C only drops rows and stops nothing. D is a homemade workaround, while the docs explicitly recommend splitting the logic into pipelines.\nGuide objective: Implement data quality expectations in Lakeflow Declarative Pipelines to quarantine, drop, or fail on bad records.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/ldp/expectation-patterns"
+  ]
+}

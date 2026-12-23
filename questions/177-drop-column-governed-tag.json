@@ -1,0 +1,25 @@
+{
+  "id": "177-drop-column-governed-tag",
+  "topic": "Раздел 7 · Data Governance (tags)",
+  "question": "На колонке main.crm.customers.phone стоит governed tag pii. Колонку решили удалить, но ALTER TABLE main.crm.customers DROP COLUMN phone завершается ошибкой. Как поступить согласно документации?",
+  "options": [
+    "Выдать себе MODIFY на таблицу и повторить DROP COLUMN",
+    "Снять тег pii с таблицы customers: колонка наследует теги таблицы",
+    "Сначала снять все governed tags с колонки (UNSET TAG ON COLUMN main.crm.customers.phone pii), затем выполнить DROP COLUMN",
+    "Удалить governed tag pii на уровне аккаунта — это единственный способ"
+  ],
+  "correct": "C",
+  "explanation": "Страница «Apply tags to Unity Catalog securable objects»: «When you drop a column that has one or more governed tags assigned, the drop operation fails»; «you must first remove all governed tags from it» — UNSET TAG ON COLUMN, затем DROP COLUMN (это предотвращает возможные утечки данных). Ловушка B: тег стоит на колонке, а «tags don't inherit to the column level», так что снятие тега с таблицы ничего не даст. D — избыточно и затронет все объекты с этим тегом. Учтите: чтобы удалить данные колонки окончательно, нужны отдельные шаги, иначе «time travel might expose the data».\nЦель гайда: Demonstrate understanding of Unity Catalog tags and comments as mechanisms for adding metadata to securable objects to improve data discoverability.",
+  "topic_en": "Section 7 · Data Governance (tags)",
+  "question_en": "The column main.crm.customers.phone has the governed tag pii. The team decided to drop the column, but ALTER TABLE main.crm.customers DROP COLUMN phone fails. What do the docs say to do?",
+  "options_en": [
+    "Grant yourself MODIFY on the table and retry DROP COLUMN",
+    "Remove the pii tag from the customers table: the column inherits table tags",
+    "First remove all governed tags from the column (UNSET TAG ON COLUMN main.crm.customers.phone pii), then run DROP COLUMN",
+    "Delete the pii governed tag at the account level — it is the only way"
+  ],
+  "explanation_en": "The «Apply tags to Unity Catalog securable objects» page: «When you drop a column that has one or more governed tags assigned, the drop operation fails»; «you must first remove all governed tags from it» — UNSET TAG ON COLUMN, then DROP COLUMN (this prevents potential data leaks). Trap B: the tag is on the column, and «tags don't inherit to the column level», so removing a table tag changes nothing. D is excessive and affects every object with that tag. Note: to permanently delete the column's data, separate steps are needed, otherwise «time travel might expose the data».\nGuide objective: Demonstrate understanding of Unity Catalog tags and comments as mechanisms for adding metadata to securable objects to improve data discoverability.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/database-objects/tags"
+  ]
+}

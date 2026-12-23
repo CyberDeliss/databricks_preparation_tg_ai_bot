@@ -1,0 +1,25 @@
+{
+  "id": "169-sql-udf-most-efficient",
+  "topic": "Раздел 1 · Developing Code (UDF)",
+  "question": "Логику нормализации кода страны (TRIM, UPPER и CASE на десяток значений) нужно переиспользовать в SQL-запросах и пайплайнах как функцию в Unity Catalog. Логика полностью выражается на SQL, главное требование — производительность на больших таблицах. Что выбрать по рекомендациям Databricks?",
+  "options": [
+    "SQL UDF: CREATE FUNCTION main.utils.norm_country(c STRING) RETURNS STRING LANGUAGE SQL RETURN CASE ...",
+    "Python UDF в Unity Catalog (LANGUAGE PYTHON) — Python гибче",
+    "pandas UDF — она быстрее всех, потому что использует Apache Arrow",
+    "Scala UDF — Scala UDF быстрее Python UDF, значит это самый быстрый вариант"
+  ],
+  "correct": "A",
+  "explanation": "На странице про UDF: «Built-in functions and SQL UDFs are the most efficient options». Python- и pandas UDF медленнее, потому что «they must serialize data and move it out of the JVM to the Python interpreter». Ловушка C: pandas UDF действительно «up to 100x faster than Python UDFs» благодаря Arrow, но это сравнение с Python UDF, а не с SQL UDF — сериализация всё равно остаётся. D: «Scala UDFs are generally faster than Python UDFs», но самыми эффективными названы встроенные функции и SQL UDF.\nЦель гайда: Develop User-Defined Functions (UDFs) using Pandas, Python, and SQL, including Unity Catalog functions for the given constraints.",
+  "topic_en": "Section 1 · Developing Code (UDF)",
+  "question_en": "Country-code normalization logic (TRIM, UPPER and a CASE over a dozen values) must be reused in SQL queries and pipelines as a Unity Catalog function. The logic is fully expressible in SQL; the key requirement is performance on large tables. What do Databricks recommendations point to?",
+  "options_en": [
+    "A SQL UDF: CREATE FUNCTION main.utils.norm_country(c STRING) RETURNS STRING LANGUAGE SQL RETURN CASE ...",
+    "A Unity Catalog Python UDF (LANGUAGE PYTHON) — Python is more flexible",
+    "A pandas UDF — it is the fastest because it uses Apache Arrow",
+    "A Scala UDF — Scala UDFs are faster than Python UDFs, so it is the fastest option"
+  ],
+  "explanation_en": "The UDF page: «Built-in functions and SQL UDFs are the most efficient options». Python and pandas UDFs are slower because «they must serialize data and move it out of the JVM to the Python interpreter». Trap C: pandas UDFs are indeed «up to 100x faster than Python UDFs» thanks to Arrow, but that compares them to Python UDFs, not SQL UDFs — serialization still happens. D: «Scala UDFs are generally faster than Python UDFs», but the most efficient options named are built-in functions and SQL UDFs.\nGuide objective: Develop User-Defined Functions (UDFs) using Pandas, Python, and SQL, including Unity Catalog functions for the given constraints.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/udf/"
+  ]
+}

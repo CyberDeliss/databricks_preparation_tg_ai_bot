@@ -1,0 +1,25 @@
+{
+  "id": "172-job-timeline-duration-zero",
+  "topic": "Раздел 4 · Monitoring & Alerting (system tables)",
+  "question": "Отчёт о длительности запусков строится по system.lakeflow.job_run_timeline через SUM(run_duration_seconds). Для мультизадачных job-ов, созданных в UI, в колонке стабильно 0, хотя запуски шли часами. Как получить корректные длительности?",
+  "options": [
+    "Подождать: колонки длительности заполняются через сутки после завершения запуска",
+    "Использовать execution_duration_seconds вместо run_duration_seconds",
+    "Колонки *_duration_seconds заполняются только для однозадачных job-ов, созданных через legacy Jobs API; для остальных брать длительности по задачам из job_task_run_timeline (или суммировать period_end_time − period_start_time)",
+    "Пересоздать job-ы через Jobs API 2.2 — тогда колонки начнут заполняться"
+  ],
+  "correct": "C",
+  "explanation": "Справочник jobs system tables: колонки длительности «are only populated for single-task jobs that were created using the legacy Jobs APIs», а «For non-legacy or multi-task job runs, these columns log a value of 0». Рекомендация — job_task_run_timeline, «which reports durations per task run»; в примерах длительность запуска считают как сумму period_end_time − period_start_time по run_id. Ловушка B: execution_duration_seconds — одна из тех же колонок, для мультизадачных запусков там тоже 0. D: новый API как раз не legacy.\nЦель гайда: Use Databricks system tables (billing, compute, access, lakeflow) for cost analysis, auditing, and workload monitoring.",
+  "topic_en": "Section 4 · Monitoring & Alerting (system tables)",
+  "question_en": "A run-duration report is built on system.lakeflow.job_run_timeline with SUM(run_duration_seconds). For multi-task jobs created in the UI the column is always 0, although the runs took hours. How do you get correct durations?",
+  "options_en": [
+    "Wait: the duration columns are filled in a day after the run ends",
+    "Use execution_duration_seconds instead of run_duration_seconds",
+    "The *_duration_seconds columns are populated only for single-task jobs created with the legacy Jobs APIs; for others, take per-task durations from job_task_run_timeline (or sum period_end_time − period_start_time)",
+    "Recreate the jobs through Jobs API 2.2 — then the columns will be populated"
+  ],
+  "explanation_en": "The jobs system tables reference: duration columns «are only populated for single-task jobs that were created using the legacy Jobs APIs», and «For non-legacy or multi-task job runs, these columns log a value of 0». The recommendation is job_task_run_timeline, «which reports durations per task run»; the examples compute run duration as the sum of period_end_time − period_start_time per run_id. Trap B: execution_duration_seconds is one of the same columns and is also 0 for multi-task runs. D: the newer API is exactly the non-legacy case.\nGuide objective: Use Databricks system tables (billing, compute, access, lakeflow) for cost analysis, auditing, and workload monitoring.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/admin/system-tables/jobs"
+  ]
+}

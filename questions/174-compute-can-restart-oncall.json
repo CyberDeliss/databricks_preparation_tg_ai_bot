@@ -1,0 +1,25 @@
+{
+  "id": "174-compute-can-restart-oncall",
+  "topic": "Раздел 6 · Security & Compliance (least privilege)",
+  "question": "Дежурные инженеры должны уметь запускать остановленный all-purpose кластер, перезапускать и останавливать его, подключать к нему ноутбуки и смотреть Spark UI — но не менять размер, конфигурацию и права кластера. Какое минимальное право на compute выдать группе?",
+  "options": [
+    "CAN ATTACH TO",
+    "CAN RESTART",
+    "CAN MANAGE",
+    "CAN RUN"
+  ],
+  "correct": "B",
+  "explanation": "Права compute: CAN RESTART «Allows you to start, restart, and terminate compute» и «Also includes CAN ATTACH TO permissions» (подключение ноутбуков, метрики и Spark UI). Ловушка A: CAN ATTACH TO даёт только подключение и просмотр Spark UI, но не запуск остановленного кластера. C избыточно: CAN MANAGE позволяет «edit compute details, permissions, and size». D: у compute четыре уровня (NO PERMISSIONS, CAN ATTACH TO, CAN RESTART, CAN MANAGE) — CAN RUN среди них нет.\nЦель гайда: Apply least-privilege access control lists (ACLs) to secure Unity Catalog securable objects and workspace resources.",
+  "topic_en": "Section 6 · Security & Compliance (least privilege)",
+  "question_en": "On-call engineers must be able to start a terminated all-purpose cluster, restart and terminate it, attach notebooks to it and view the Spark UI — but not change the cluster's size, configuration or permissions. What is the minimum compute permission to grant the group?",
+  "options_en": [
+    "CAN ATTACH TO",
+    "CAN RESTART",
+    "CAN MANAGE",
+    "CAN RUN"
+  ],
+  "explanation_en": "Compute permissions: CAN RESTART «Allows you to start, restart, and terminate compute» and «Also includes CAN ATTACH TO permissions» (attaching notebooks, metrics and the Spark UI). Trap A: CAN ATTACH TO only allows attaching and viewing the Spark UI, not starting a terminated cluster. C is excessive: CAN MANAGE allows you to «edit compute details, permissions, and size». D: compute has four levels (NO PERMISSIONS, CAN ATTACH TO, CAN RESTART, CAN MANAGE) — CAN RUN isn't one of them.\nGuide objective: Apply least-privilege access control lists (ACLs) to secure Unity Catalog securable objects and workspace resources.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/compute/use-compute"
+  ]
+}

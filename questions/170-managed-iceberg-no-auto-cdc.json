@@ -1,0 +1,25 @@
+{
+  "id": "170-managed-iceberg-no-auto-cdc",
+  "topic": "Раздел 2 · Data Ingestion & Acquisition (Iceberg)",
+  "question": "Lakeflow-пайплайн публикует в Unity Catalog. CDC-поток заказов нужно применять к целевой таблице как SCD Type 1 через AUTO CDC, причём цель должна быть managed Iceberg-таблицей (`USING ICEBERG`), партиционированной по order_date. Что верно?",
+  "options": [
+    "Всё поддерживается: USING ICEBERG + AUTO CDC + PARTITIONED BY (order_date)",
+    "Создать цель как Delta, а позже переключить параметр format на \"iceberg\" без пересоздания таблицы",
+    "Managed Iceberg-таблицы поддерживают AUTO CDC, но только с stored_as_scd_type = 2",
+    "Managed Iceberg-таблицы в пайплайнах не поддерживают ни AUTO CDC, ни partition columns: цель AUTO CDC оставить в Delta, а для Iceberg-таблиц использовать liquid clustering вместо партиций"
+  ],
+  "correct": "D",
+  "explanation": "Страница managed Iceberg в пайплайнах: «Managed Iceberg tables in pipelines don't support AUTO CDC» (а также REPLACE WHERE / REPLACE USING) и «don't support partition columns»; вместо партиций — «use liquid clustering (CLUSTER BY or cluster_by)». Значит, A и C неверны: ограничение не зависит от типа SCD. Ловушка B: формат нельзя сменить потом — «The format is set when the table is created».\nЦель гайда: Configure incremental CDC pipelines using Lakeflow Pipelines with Delta or Iceberg as the target table format.",
+  "topic_en": "Section 2 · Data Ingestion & Acquisition (Iceberg)",
+  "question_en": "A Lakeflow pipeline publishes to Unity Catalog. An orders CDC feed must be applied to a target table as SCD Type 1 with AUTO CDC, and the target must be a managed Iceberg table (`USING ICEBERG`) partitioned by order_date. What is true?",
+  "options_en": [
+    "Everything is supported: USING ICEBERG + AUTO CDC + PARTITIONED BY (order_date)",
+    "Create the target as Delta and later switch the format parameter to \"iceberg\" without recreating the table",
+    "Managed Iceberg tables support AUTO CDC, but only with stored_as_scd_type = 2",
+    "Managed Iceberg tables in pipelines support neither AUTO CDC nor partition columns: keep the AUTO CDC target in Delta, and use liquid clustering instead of partitions for Iceberg tables"
+  ],
+  "explanation_en": "The managed Iceberg pipelines page: «Managed Iceberg tables in pipelines don't support AUTO CDC» (nor REPLACE WHERE / REPLACE USING) and «don't support partition columns»; instead of partitions, «use liquid clustering (CLUSTER BY or cluster_by)». So A and C are wrong: the restriction doesn't depend on the SCD type. Trap B: the format can't be changed later — «The format is set when the table is created».\nGuide objective: Configure incremental CDC pipelines using Lakeflow Pipelines with Delta or Iceberg as the target table format.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/ldp/managed-iceberg"
+  ]
+}

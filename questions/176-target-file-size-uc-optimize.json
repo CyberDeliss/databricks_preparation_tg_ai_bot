@@ -1,0 +1,25 @@
+{
+  "id": "176-target-file-size-uc-optimize",
+  "topic": "Раздел 9 · Data Modeling (file sizes)",
+  "question": "Для Unity Catalog managed таблицы (DBR 15.4 LTS) инженер задал delta.targetFileSize = 512mb и ожидает, что все записи — INSERT, MERGE, стриминговые append — будут сразу создавать файлы около 512 MB. Что верно?",
+  "options": [
+    "Для UC managed таблиц на SQL warehouses и DBR 11.3 LTS+ targetFileSize учитывают только команды OPTIMIZE; ручная настройка размера файлов к managed таблицам в целом не относится — у них автоматический тюнинг",
+    "Все операции записи и оптимизации layout гарантированно создают файлы ровно 512 MB",
+    "Свойство игнорируется всегда: managed таблицы всегда используют файлы 1 GB",
+    "Свойство работает, только если таблица ещё и партиционирована"
+  ],
+  "correct": "A",
+  "explanation": "Страница «Control data file size»: для UC managed таблиц на SQL warehouses или DBR 11.3 LTS+ «only OPTIMIZE commands respect the targetFileSize setting», а «Manual tuning recommendations don't apply to Unity Catalog managed tables, which use automatic file size tuning». Ловушка B: даже в общем случае это «best-effort attempt», а не гарантия, и не для всех операций. C неверно: автотюнинг зависит от размера таблицы — «For tables smaller than 2.56 TB, the autotuned target file size is 256 MB», 1 GB — только для очень больших таблиц.\nЦель гайда: Design scalable Delta/Iceberg table layouts for large data assets by mapping partitioning to data grain, aligning clustering to relationship access patterns, and maintaining balanced file sizes through compaction.",
+  "topic_en": "Section 9 · Data Modeling (file sizes)",
+  "question_en": "For a Unity Catalog managed table (DBR 15.4 LTS) an engineer set delta.targetFileSize = 512mb and expects every write — INSERT, MERGE, streaming appends — to produce ~512 MB files right away. What is true?",
+  "options_en": [
+    "For UC managed tables on SQL warehouses and DBR 11.3 LTS+, only OPTIMIZE commands respect targetFileSize; manual file-size tuning generally doesn't apply to managed tables — they use automatic tuning",
+    "All write and layout-optimization operations are guaranteed to produce exactly 512 MB files",
+    "The property is always ignored: managed tables always use 1 GB files",
+    "The property only works if the table is also partitioned"
+  ],
+  "explanation_en": "The «Control data file size» page: for UC managed tables on SQL warehouses or DBR 11.3 LTS+, «only OPTIMIZE commands respect the targetFileSize setting», and «Manual tuning recommendations don't apply to Unity Catalog managed tables, which use automatic file size tuning». Trap B: even in general it is a «best-effort attempt», not a guarantee, and not for every operation. C is wrong: autotuning depends on table size — «For tables smaller than 2.56 TB, the autotuned target file size is 256 MB»; 1 GB is only for very large tables.\nGuide objective: Design scalable Delta/Iceberg table layouts for large data assets by mapping partitioning to data grain, aligning clustering to relationship access patterns, and maintaining balanced file sizes through compaction.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/tables/tune-file-size"
+  ]
+}

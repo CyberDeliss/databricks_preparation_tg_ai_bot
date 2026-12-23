@@ -1,0 +1,25 @@
+{
+  "id": "173-dv-off-no-row-concurrency",
+  "topic": "Раздел 5 · Cost & Performance (deletion vectors)",
+  "question": "В таблицу events с liquid clustering постоянно пишут MERGE несколько job-ов, параллельно идут clustering-операции (OPTIMIZE). Инженер предлагает выключить deletion vectors (delta.enableDeletionVectors = false) «для простоты». Какое последствие описывает документация по liquid clustering?",
+  "options": [
+    "Отключится row-level concurrency, которая разрешает конфликты между записями и clustering-операциями; DELETE, MERGE и UPDATE могут работать медленнее",
+    "Liquid clustering перестанет работать, и таблицу придётся партиционировать",
+    "Ничего не изменится: deletion vectors влияют только на совместимость с внешними клиентами",
+    "Каждый OPTIMIZE начнёт переписывать всю таблицу, как OPTIMIZE FULL"
+  ],
+  "correct": "A",
+  "explanation": "Страница liquid clustering: «Turning off deletion vectors also turns off row-level concurrency», а DELETE, MERGE и UPDATE при выключенных DV «might run slower». Row-level concurrency — то, что разрешает конфликты между записями и clustering-операциями (без неё, как сказано про row tracking, такие конфликты вероятнее). Ловушка C: совместимость с клиентами — реальный аспект DV, но не единственный; для конкурентных MERGE на clustered-таблице DV важны. B и D документация не утверждает.\nЦель гайда: Choose the appropriate Delta optimization technique (deletion vectors, Liquid Clustering, CLUSTER BY AUTO) for a given table access pattern.",
+  "topic_en": "Section 5 · Cost & Performance (deletion vectors)",
+  "question_en": "Several jobs constantly MERGE into the liquid-clustered table events while clustering operations (OPTIMIZE) run in parallel. An engineer proposes turning off deletion vectors (delta.enableDeletionVectors = false) «for simplicity». What consequence does the liquid clustering documentation describe?",
+  "options_en": [
+    "Row-level concurrency, which resolves conflicts between writes and clustering operations, is turned off; DELETE, MERGE and UPDATE might run slower",
+    "Liquid clustering stops working and the table has to be partitioned",
+    "Nothing changes: deletion vectors only affect compatibility with external clients",
+    "Every OPTIMIZE starts rewriting the whole table, like OPTIMIZE FULL"
+  ],
+  "explanation_en": "The liquid clustering page: «Turning off deletion vectors also turns off row-level concurrency», and with DV off, DELETE, MERGE and UPDATE «might run slower». Row-level concurrency is what resolves conflicts between writes and clustering operations (without it, as the page says about row tracking, such conflicts are more likely). Trap C: client compatibility is a real DV concern, but not the only one; for concurrent MERGEs on a clustered table DVs matter. The docs don't state B or D.\nGuide objective: Choose the appropriate Delta optimization technique (deletion vectors, Liquid Clustering, CLUSTER BY AUTO) for a given table access pattern.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/tables/clustering"
+  ]
+}
