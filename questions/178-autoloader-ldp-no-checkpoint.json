@@ -1,0 +1,25 @@
+{
+  "id": "178-autoloader-ldp-no-checkpoint",
+  "topic": "Раздел 1 · Developing Code (Auto Loader + Lakeflow pipelines)",
+  "question": "Команда переносит Structured Streaming-джоб с Auto Loader (.option(\"cloudFiles.schemaLocation\", ...) и .option(\"checkpointLocation\", ...)) в streaming table внутри Lakeflow Spark Declarative Pipelines. Что делать с путями к схеме и checkpoint по документации?",
+  "options": [
+    "Оставить оба пути: pipeline требует явных путей в volume для каждой таблицы",
+    "Оставить только checkpointLocation — схему pipeline выводит сам",
+    "Не задавать ни схему, ни checkpoint location: pipeline управляет ими автоматически",
+    "Задать один общий schemaLocation в настройках pipeline для всех таблиц"
+  ],
+  "correct": "C",
+  "explanation": "Страница «What is Auto Loader?»: в Lakeflow pipelines «You do not need to provide a schema or checkpoint location» — pipeline «automatically manage these settings». Поэтому C. Ловушка B: checkpoint тоже управляется самим pipeline, вручную его не задают; это отличие от «голого» Structured Streaming, где checkpointLocation обязателен. A и D придумывают требования, которых в доках нет. Databricks также рекомендует Auto Loader в Lakeflow pipelines для инкрементальной загрузки.\nЦель гайда: Create production-ready data pipelines for streaming data using Lakeflow Declarative Pipelines and Auto Loader.",
+  "topic_en": "Section 1 · Developing Code (Auto Loader + Lakeflow pipelines)",
+  "question_en": "A team is moving a Structured Streaming job with Auto Loader (.option(\"cloudFiles.schemaLocation\", ...) and .option(\"checkpointLocation\", ...)) into a streaming table in Lakeflow Spark Declarative Pipelines. What do the docs say to do with the schema and checkpoint paths?",
+  "options_en": [
+    "Keep both paths: the pipeline requires explicit volume paths for every table",
+    "Keep only checkpointLocation — the pipeline infers the schema itself",
+    "Specify neither the schema nor the checkpoint location: the pipeline manages them automatically",
+    "Set one shared schemaLocation in the pipeline settings for all tables"
+  ],
+  "explanation_en": "The «What is Auto Loader?» page: in Lakeflow pipelines «You do not need to provide a schema or checkpoint location» — the pipelines «automatically manage these settings». Hence C. Trap B: the checkpoint is also managed by the pipeline and isn't set by hand; that's the difference from plain Structured Streaming, where checkpointLocation is required. A and D invent requirements that the docs don't have. Databricks also recommends Auto Loader in Lakeflow pipelines for incremental ingestion.\nGuide objective: Create production-ready data pipelines for streaming data using Lakeflow Declarative Pipelines and Auto Loader.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/"
+  ]
+}

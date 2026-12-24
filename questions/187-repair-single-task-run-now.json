@@ -1,0 +1,25 @@
+{
+  "id": "187-repair-single-task-run-now",
+  "topic": "Раздел 8 · Debugging & Deploying (job repair)",
+  "question": "Job из одной notebook-задачи упал из-за временной ошибки источника. Инженер хочет перезапустить его через Repair run. Что верно по документации?",
+  "options": [
+    "Repair перезапустит задачу с начала с исходными настройками запуска",
+    "Добавить в job вторую «пустую» задачу и затем выполнить repair",
+    "Ограничение есть только в UI; через REST API repair одиночного job работает",
+    "Repair поддерживается только для jobs с двумя и более задачами — одиночный job перезапускают через Run now"
+  ],
+  "correct": "D",
+  "explanation": "Страница «Troubleshoot and repair job failures»: «Repair is supported only with jobs that orchestrate two or more tasks»; для одиночной задачи — Run now. Ловушка B: перед repair «The job's task graph must match the original run» — задачи нельзя добавлять или удалять. A неверен дважды: для одной задачи repair недоступен, а вообще неуспешные задачи перезапускаются «with the current job and task settings». C — в доках ограничение не привязано к UI. Помните: Lakeflow Jobs не делает задачи идемпотентными.\nЦель гайда: Analyze the errors and remediate the failed job runs with job repairs and parameter overrides.",
+  "topic_en": "Section 8 · Debugging & Deploying (job repair)",
+  "question_en": "A job with a single notebook task failed because of a transient source error. The engineer wants to re-run it with Repair run. What do the docs say?",
+  "options_en": [
+    "Repair re-runs the task from the beginning with the original run settings",
+    "Add a second «empty» task to the job and then run repair",
+    "The limitation is UI-only; repairing a single-task job works through the REST API",
+    "Repair is supported only for jobs with two or more tasks — a single-task job is re-run with Run now"
+  ],
+  "explanation_en": "The «Troubleshoot and repair job failures» page: «Repair is supported only with jobs that orchestrate two or more tasks»; for a single task — Run now. Trap B: before a repair «The job's task graph must match the original run» — tasks can't be added or removed. A is wrong twice: repair isn't available for one task, and in general unsuccessful tasks re-run «with the current job and task settings». C — the docs don't tie the limitation to the UI. Remember: Lakeflow Jobs doesn't make tasks idempotent.\nGuide objective: Analyze the errors and remediate the failed job runs with job repairs and parameter overrides.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/jobs/repair-job-failures"
+  ]
+}

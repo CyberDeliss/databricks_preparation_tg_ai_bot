@@ -1,0 +1,25 @@
+{
+  "id": "181-postgres-toast-replica-identity",
+  "topic": "Раздел 2 · Data Ingestion & Acquisition (Lakeflow Connect PostgreSQL)",
+  "question": "Готовится PostgreSQL к ingestion через Lakeflow Connect. Таблица public.articles имеет primary key id и большую колонку body TEXT (TOASTable). Режим partial row update не включается. Какой REPLICA IDENTITY задать для этой таблицы по документации?",
+  "options": [
+    "DEFAULT — primary key достаточно для любых таблиц",
+    "NOTHING — Lakeflow Connect сам читает полные строки из snapshot",
+    "FULL — он нужен таблицам без primary key или с TOASTable-колонками",
+    "USING INDEX по primary key — это рекомендованный режим для таблиц с PK"
+  ],
+  "correct": "C",
+  "explanation": "Страница настройки PostgreSQL для Lakeflow Connect: FULL — «required for tables without primary keys or with TOASTable columns». Таблица делится на три случая: PK без TOASTable-колонок → DEFAULT; PK с большими переменными колонками (TEXT, BYTEA, большие VARCHAR) → FULL; без PK → FULL. Команда: ALTER TABLE public.articles REPLICA IDENTITY FULL. Ловушка A: DEFAULT подходит только при PK без TOASTable-колонок (или если включён partial row update mode в integrated CDC pipeline — здесь его нет). B и D в доках не рекомендуются.\nЦель гайда: Configure CDC ingestion pipelines from relational database sources, including SQL Server, MySQL, and PostgreSQL, using Lakeflow Connect.",
+  "topic_en": "Section 2 · Data Ingestion & Acquisition (Lakeflow Connect PostgreSQL)",
+  "question_en": "PostgreSQL is being prepared for ingestion with Lakeflow Connect. Table public.articles has primary key id and a large body TEXT column (TOASTable). Partial row update mode will not be enabled. Which REPLICA IDENTITY should this table get according to the docs?",
+  "options_en": [
+    "DEFAULT — a primary key is enough for any table",
+    "NOTHING — Lakeflow Connect reads full rows from the snapshot itself",
+    "FULL — it is needed for tables without a primary key or with TOASTable columns",
+    "USING INDEX on the primary key — the recommended mode for tables with a PK"
+  ],
+  "explanation_en": "The PostgreSQL source setup page for Lakeflow Connect: FULL is «required for tables without primary keys or with TOASTable columns». The page has three cases: PK without TOASTable columns → DEFAULT; PK with large variable-length columns (TEXT, BYTEA, large VARCHAR) → FULL; no PK → FULL. Command: ALTER TABLE public.articles REPLICA IDENTITY FULL. Trap A: DEFAULT fits only a PK without TOASTable columns (or when partial row update mode is enabled on an integrated CDC pipeline — not the case here). B and D aren't recommended in the docs.\nGuide objective: Configure CDC ingestion pipelines from relational database sources, including SQL Server, MySQL, and PostgreSQL, using Lakeflow Connect.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/postgresql-source-setup"
+  ]
+}

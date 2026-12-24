@@ -1,0 +1,25 @@
+{
+  "id": "180-uc-python-udf-environment-version",
+  "topic": "Раздел 1 · Developing Code (UDF, Unity Catalog)",
+  "question": "Для Unity Catalog Python UDF нужен пакет из PyPI. Инженер пишет: CREATE FUNCTION main.etl.to_json_str(data STRING) RETURNS STRING LANGUAGE PYTHON ENVIRONMENT (dependencies = '[\"simplejson==3.19.3\"]') AS $$ ... $$. Функция будет вызываться из serverless notebooks. Чего не хватает в определении согласно документации?",
+  "options": [
+    "Поля environment_version в ENVIRONMENT (например, environment_version = '6') — оно обязательно, если ENVIRONMENT указан",
+    "Ничего; но вызывающим нужно выдать READ VOLUME, чтобы установить зависимость",
+    "Ничего в определении: нужно выполнить %pip install simplejson в notebook перед вызовом UDF",
+    "Python UDF в Unity Catalog не поддерживают сторонние пакеты — нужно переписать на SQL UDF"
+  ],
+  "correct": "A",
+  "explanation": "Страница «SQL and Python user-defined functions (UDFs) in Unity Catalog»: про environment_version — «This field is required whenever the ENVIRONMENT clause is present»; в примере доков стоит environment_version = '6'. Поле dependencies — список зависимостей в формате pip requirements (PyPI, файлы в volumes, публичные URL). Ловушка B: READ VOLUME нужен создателю функции и только для зависимости из volume; здесь пакет из PyPI. C неверен: зависимости UDF объявляются в ENVIRONMENT, а Python UDF «run in a secure, isolated environment». D противоречит самой возможности ENVIRONMENT.\nЦель гайда: Develop User-Defined Functions (UDFs) using Pandas, Python, and SQL, including Unity Catalog functions for the given constraints.",
+  "topic_en": "Section 1 · Developing Code (UDF, Unity Catalog)",
+  "question_en": "A Unity Catalog Python UDF needs a PyPI package. The engineer writes: CREATE FUNCTION main.etl.to_json_str(data STRING) RETURNS STRING LANGUAGE PYTHON ENVIRONMENT (dependencies = '[\"simplejson==3.19.3\"]') AS $$ ... $$. The function will be called from serverless notebooks. According to the docs, what is missing from the definition?",
+  "options_en": [
+    "The environment_version field in ENVIRONMENT (e.g., environment_version = '6') — it is required whenever ENVIRONMENT is present",
+    "Nothing; but callers must be granted READ VOLUME to install the dependency",
+    "Nothing in the definition: run %pip install simplejson in the notebook before calling the UDF",
+    "Unity Catalog Python UDFs don't support third-party packages — rewrite it as a SQL UDF"
+  ],
+  "explanation_en": "The «SQL and Python user-defined functions (UDFs) in Unity Catalog» page on environment_version: «This field is required whenever the ENVIRONMENT clause is present»; the docs example uses environment_version = '6'. The dependencies field is a list in pip requirements format (PyPI, files in volumes, public URLs). Trap B: READ VOLUME is needed by the function creator and only for a dependency from a volume; here the package comes from PyPI. C is wrong: UDF dependencies are declared in ENVIRONMENT, and Python UDFs «run in a secure, isolated environment». D contradicts the very existence of ENVIRONMENT.\nGuide objective: Develop User-Defined Functions (UDFs) using Pandas, Python, and SQL, including Unity Catalog functions for the given constraints.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/udf/unity-catalog"
+  ]
+}

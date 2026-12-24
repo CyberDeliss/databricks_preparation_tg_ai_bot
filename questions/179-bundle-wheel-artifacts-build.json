@@ -1,0 +1,25 @@
+{
+  "id": "179-bundle-wheel-artifacts-build",
+  "topic": "Раздел 1 · Developing Code (Bundles, Python wheel)",
+  "question": "В bundle есть job с python_wheel_task (package_name: my_package, entry_point: main) и libraries: - whl: ./dist/*.whl. Код пакета лежит рядом с databricks.yml (pyproject.toml на Poetry). Маппинга artifacts нет. В CI на чистом checkout запускают databricks bundle deploy, но в папке dist/ нет wheel. Как штатно сделать, чтобы deploy сам собирал wheel?",
+  "options": [
+    "Заменить python_wheel_task на notebook task с %pip install . в первой ячейке",
+    "Указать в python_wheel_task путь к pyproject.toml — задача соберёт wheel при запуске",
+    "Перенести пакет в папку resources/ и подключить её через include",
+    "Добавить artifacts с type: whl, build: poetry build и path: . — тогда bundle deploy соберёт wheel"
+  ],
+  "correct": "D",
+  "explanation": "Страница «Build a Python wheel file using Declarative Automation Bundles»: маппинг artifacts (type: whl, build: poetry build, path: .) «runs the poetry build command», а на шаге deploy: «This builds the Python wheel file». Без artifacts CLI «will then assume that the Python wheel file is already built» и просто деплоит файлы из libraries → whl. Ловушка B: python_wheel_task лишь называет package_name и entry_point уже собранного пакета; сборку он не делает. C к сборке wheel отношения не имеет. A ломает структуру проекта и не решает задачу сборки.\nЦель гайда: Implement scalable Python project structures for Declarative Automation Bundles (formerly Databricks Asset Bundles / DABs) to support modular development and CI/CD integration.",
+  "topic_en": "Section 1 · Developing Code (Bundles, Python wheel)",
+  "question_en": "A bundle has a job with python_wheel_task (package_name: my_package, entry_point: main) and libraries: - whl: ./dist/*.whl. The package code sits next to databricks.yml (Poetry pyproject.toml). There is no artifacts mapping. CI runs databricks bundle deploy on a clean checkout, but dist/ contains no wheel. What is the standard way to make deploy build the wheel itself?",
+  "options_en": [
+    "Replace python_wheel_task with a notebook task that runs %pip install . in the first cell",
+    "Point python_wheel_task to pyproject.toml — the task builds the wheel at run time",
+    "Move the package into resources/ and add that folder via include",
+    "Add artifacts with type: whl, build: poetry build and path: . — then bundle deploy builds the wheel"
+  ],
+  "explanation_en": "The «Build a Python wheel file using Declarative Automation Bundles» page: the artifacts mapping (type: whl, build: poetry build, path: .) «runs the poetry build command», and at the deploy step: «This builds the Python wheel file». Without artifacts the CLI «will then assume that the Python wheel file is already built» and just deploys the files from libraries → whl. Trap B: python_wheel_task only names the package_name and entry_point of an already-built package; it doesn't build anything. C has nothing to do with building the wheel. A breaks the project structure and doesn't solve the build.\nGuide objective: Implement scalable Python project structures for Declarative Automation Bundles (formerly Databricks Asset Bundles / DABs) to support modular development and CI/CD integration.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/dev-tools/bundles/python-wheel"
+  ]
+}

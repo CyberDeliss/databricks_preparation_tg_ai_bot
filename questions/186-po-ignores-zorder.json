@@ -1,0 +1,25 @@
+{
+  "id": "186-po-ignores-zorder",
+  "topic": "Раздел 5 · Cost & Performance (Predictive Optimization)",
+  "question": "Для Unity Catalog managed таблицы включена predictive optimization. Раньше ночной job выполнял OPTIMIZE ... ZORDER BY (customer_id). Команда отключает этот job, рассчитывая, что predictive optimization будет поддерживать Z-order сама. Что произойдёт по документации?",
+  "options": [
+    "Predictive optimization продолжит OPTIMIZE ZORDER BY по колонкам из истории таблицы",
+    "OPTIMIZE от predictive optimization не выполняет ZORDER и игнорирует Z-ordered файлы; для автоматического обслуживания layout переходят на liquid clustering",
+    "Predictive optimization автоматически переведёт таблицу на liquid clustering с ключом customer_id",
+    "Нужно включить predictive optimization на уровне таблицы: наследование с уровня аккаунта не действует для Z-ordered таблиц"
+  ],
+  "correct": "B",
+  "explanation": "Страница «Predictive optimization for Unity Catalog managed tables»: «OPTIMIZE does not run ZORDER when executed by predictive optimization» и «On tables that use Z-order, predictive optimization ignores Z-ordered files». При этом OPTIMIZE от PO «Triggers incremental clustering for enabled tables» — то есть для таблиц с liquid clustering обслуживание layout автоматическое. Ловушка A — ZORDER PO не выполняет. C в доках не описан. D неверен: все managed таблицы «inherit the account value by default», исключений для Z-order нет.\nЦель гайда: Explain how Unity Catalog managed tables, Predictive Optimization, and Liquid Clustering reduce operational and maintenance overhead for a given workload.",
+  "topic_en": "Section 5 · Cost & Performance (Predictive Optimization)",
+  "question_en": "Predictive optimization is enabled for a Unity Catalog managed table. A nightly job used to run OPTIMIZE ... ZORDER BY (customer_id). The team disables that job, expecting predictive optimization to maintain the Z-order itself. What happens according to the docs?",
+  "options_en": [
+    "Predictive optimization keeps running OPTIMIZE ZORDER BY on the columns from the table history",
+    "OPTIMIZE run by predictive optimization doesn't run ZORDER and ignores Z-ordered files; for automatic layout maintenance, move to liquid clustering",
+    "Predictive optimization automatically converts the table to liquid clustering with customer_id as the key",
+    "Predictive optimization must be enabled at the table level: account-level inheritance doesn't apply to Z-ordered tables"
+  ],
+  "explanation_en": "The «Predictive optimization for Unity Catalog managed tables» page: «OPTIMIZE does not run ZORDER when executed by predictive optimization» and «On tables that use Z-order, predictive optimization ignores Z-ordered files». Meanwhile, OPTIMIZE run by PO «Triggers incremental clustering for enabled tables» — so for liquid clustering tables layout maintenance is automatic. Trap A — PO does not run ZORDER. C isn't described in the docs. D is wrong: all managed tables «inherit the account value by default», with no Z-order exception.\nGuide objective: Explain how Unity Catalog managed tables, Predictive Optimization, and Liquid Clustering reduce operational and maintenance overhead for a given workload.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/optimizations/predictive-optimization"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "185-disk-cache-auto-invalidation",
+  "topic": "Раздел 5 · Cost & Performance (disk cache)",
+  "question": "Аналитики многократно читают Delta-таблицу на кластере с SSD-воркерами и включённым disk cache. Другой job каждый час выполняет MERGE в эту таблицу. Аналитик предлагает после каждой записи принудительно чистить кэш, «чтобы не читать устаревшие данные». Что верно по документации?",
+  "options": [
+    "Да, после каждой записи нужно очищать кэш или перезапускать кластер",
+    "Кэш не нужен: disk cache работает только для CSV и JSON, Delta-таблицы он не кэширует",
+    "Ничего делать не нужно: disk cache сам замечает изменённые файлы, устаревшие записи автоматически инвалидируются",
+    "После каждого MERGE нужно выполнять CACHE SELECT, чтобы обновить кэш"
+  ],
+  "correct": "C",
+  "explanation": "Страница о disk cache («disk cache»): disk cache «automatically detects when data files are created, deleted, modified, or overwritten», можно писать и удалять данные «with no need to explicitly invalidate cached data», а «Any stale entries are automatically invalidated and evicted from the cache». Ловушка A — ручная инвалидация не нужна. B неверен: «The cache works for all Parquet data files, including Delta Lake tables». D: на SQL warehouses и в DBR 14.2+ «the CACHE SELECT command is ignored».\nЦель гайда: Understand how caching (Delta cache) improves query performance for repeated reads of the same data.",
+  "topic_en": "Section 5 · Cost & Performance (disk cache)",
+  "question_en": "Analysts repeatedly read a Delta table on a cluster with SSD workers and the disk cache enabled. Another job runs a MERGE into this table every hour. An analyst proposes clearing the cache after every write «so we don't read stale data». What do the docs say?",
+  "options_en": [
+    "Yes, the cache must be cleared or the cluster restarted after each write",
+    "Caching doesn't matter: the disk cache works only for CSV and JSON and doesn't cache Delta tables",
+    "Nothing needs to be done: the disk cache detects changed files itself, and stale entries are invalidated automatically",
+    "Run CACHE SELECT after every MERGE to refresh the cache"
+  ],
+  "explanation_en": "The disk cache page: the disk cache «automatically detects when data files are created, deleted, modified, or overwritten», you can write and delete data «with no need to explicitly invalidate cached data», and «Any stale entries are automatically invalidated and evicted from the cache». Trap A — manual invalidation isn't needed. B is wrong: «The cache works for all Parquet data files, including Delta Lake tables». D: on SQL warehouses and in DBR 14.2+ «the CACHE SELECT command is ignored».\nGuide objective: Understand how caching (Delta cache) improves query performance for repeated reads of the same data.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/optimizations/disk-cache"
+  ]
+}

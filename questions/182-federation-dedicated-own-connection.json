@@ -1,0 +1,25 @@
+{
+  "id": "182-federation-dedicated-own-connection",
+  "topic": "Раздел 2 · Data Ingestion & Acquisition (Lakehouse Federation)",
+  "question": "Аналитику выданы USE CATALOG, USE SCHEMA и SELECT на таблицу pg_sales.public.orders в foreign catalog (connection принадлежит админу). Запрос работает на serverless SQL warehouse, но падает на all-purpose кластере в dedicated access mode, назначенном аналитику. В чём причина по документации?",
+  "options": [
+    "Foreign catalogs можно читать только с SQL warehouses",
+    "На dedicated access mode compute для чтения foreign catalog нужно быть владельцем connection; на standard и serverless действуют обычные привилегии",
+    "Нужна привилегия CREATE FOREIGN CATALOG на connection — она даёт право читать на любом compute",
+    "На dedicated compute требуется MODIFY на таблицу, потому что federation кэширует данные локально"
+  ],
+  "correct": "B",
+  "explanation": "Страница «Manage and work with foreign catalogs»: на dedicated access mode compute «you must own the underlying connection to query data in the foreign catalog». Ловушка C: «The CREATE FOREIGN CATALOG privilege on the connection isn't sufficient». А «On standard access mode and serverless compute, standard catalog privileges apply» — поэтому на SQL warehouse запрос и работает. Решение — запускать на standard/serverless compute (или владеть connection). A неверен: запросы с кластеров тоже возможны. D: федеративные запросы read-only, MODIFY ни при чём.\nЦель гайда: Configure Lakehouse Federation with governance across supported source systems, applying UC permissions and connection-level credentials.",
+  "topic_en": "Section 2 · Data Ingestion & Acquisition (Lakehouse Federation)",
+  "question_en": "An analyst has USE CATALOG, USE SCHEMA and SELECT on pg_sales.public.orders in a foreign catalog (the connection is owned by an admin). The query works on a serverless SQL warehouse but fails on an all-purpose cluster in dedicated access mode assigned to the analyst. What is the cause according to the docs?",
+  "options_en": [
+    "Foreign catalogs can be read only from SQL warehouses",
+    "On dedicated access mode compute you must own the connection to read a foreign catalog; on standard and serverless, normal privileges apply",
+    "CREATE FOREIGN CATALOG on the connection is needed — it grants read access on any compute",
+    "Dedicated compute requires MODIFY on the table because federation caches data locally"
+  ],
+  "explanation_en": "The «Manage and work with foreign catalogs» page: on dedicated access mode compute «you must own the underlying connection to query data in the foreign catalog». Trap C: «The CREATE FOREIGN CATALOG privilege on the connection isn't sufficient». And «On standard access mode and serverless compute, standard catalog privileges apply» — which is why the query works on the SQL warehouse. Fix: run on standard/serverless compute (or own the connection). A is wrong: queries from clusters are possible too. D: federated queries are read-only, MODIFY is irrelevant.\nGuide objective: Configure Lakehouse Federation with governance across supported source systems, applying UC permissions and connection-level credentials.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/query-federation/foreign-catalogs"
+  ]
+}

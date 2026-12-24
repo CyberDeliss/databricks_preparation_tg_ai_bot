@@ -1,0 +1,25 @@
+{
+  "id": "184-jobs-runs-list-start-time-ms",
+  "topic": "Раздел 4 · Monitoring & Alerting (Jobs API)",
+  "question": "Скрипт мониторинга вызывает GET /api/2.2/jobs/runs/list?job_id=123&completed_only=true&start_time_from=1798027200, чтобы получить запуски за последние сутки (значение — epoch в секундах). В ответ приходят и запуски, начавшиеся намного раньше. В чём ошибка?",
+  "options": [
+    "start_time_from должен быть UTC timestamp в миллисекундах; значение в секундах указывает на январь 1970 года",
+    "completed_only игнорирует start_time_from — нужно добавить ещё active_only=true",
+    "start_time_from работает только вместе с run_type=SUBMIT_RUN",
+    "Фильтр по времени применяется только при limit=100 и выше"
+  ],
+  "correct": "A",
+  "explanation": "Справка Jobs API «List job runs»: для start_time_from и start_time_to «The value must be a UTC timestamp in milliseconds». 1798027200 мс — это около 21 дней после 1 января 1970, поэтому фильтр почти ничего не отсекает. Нужно умножить на 1000. Ловушка B: active_only «cannot be true when completed_only is true». C неверен: run_type — независимый фильтр (JOB_RUN, WORKFLOW_RUN, SUBMIT_RUN). D: limit — размер страницы от 1 до 25 (по умолчанию 20), с фильтром не связан.\nЦель гайда: Use Databricks REST APIs / CLI and SDK for monitoring and analyzing jobs and pipelines.",
+  "topic_en": "Section 4 · Monitoring & Alerting (Jobs API)",
+  "question_en": "A monitoring script calls GET /api/2.2/jobs/runs/list?job_id=123&completed_only=true&start_time_from=1798027200 to get the runs of the last 24 hours (the value is epoch seconds). The response also contains runs that started much earlier. What is the mistake?",
+  "options_en": [
+    "start_time_from must be a UTC timestamp in milliseconds; a value in seconds points to January 1970",
+    "completed_only ignores start_time_from — active_only=true must be added as well",
+    "start_time_from only works together with run_type=SUBMIT_RUN",
+    "The time filter is applied only with limit=100 or higher"
+  ],
+  "explanation_en": "The Jobs API «List job runs» reference: for start_time_from and start_time_to «The value must be a UTC timestamp in milliseconds». 1798027200 ms is about 21 days after 1 January 1970, so the filter excludes almost nothing. Multiply by 1000. Trap B: active_only «cannot be true when completed_only is true». C is wrong: run_type is an independent filter (JOB_RUN, WORKFLOW_RUN, SUBMIT_RUN). D: limit is the page size from 1 to 25 (default 20), unrelated to the filter.\nGuide objective: Use Databricks REST APIs / CLI and SDK for monitoring and analyzing jobs and pipelines.",
+  "sources": [
+    "https://docs.databricks.com/api/jobs/v2/list-runs.md"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "183-ai-query-response-format",
+  "topic": "Раздел 3 · Data Manipulation (AI functions)",
+  "question": "Pipeline на Databricks Runtime 15.4 LTS через ai_query обращается к chat foundation model endpoint и извлекает из тикетов поля category и urgency. Нужно, чтобы модель гарантированно отвечала в структуре STRUCT<category STRING, urgency STRING>. Какой параметр ai_query использовать?",
+  "options": [
+    "returnType => 'STRUCT<category STRING, urgency STRING>'",
+    "modelParameters => named_struct('temperature', 0.0)",
+    "failOnError => false — тогда результат становится STRUCT",
+    "responseFormat => 'STRUCT<category STRING, urgency STRING>'"
+  ],
+  "correct": "D",
+  "explanation": "Справка ai_query: responseFormat — «Specify the response format you want the chat foundation model to follow», «Requires Databricks Runtime 15.4 LTS or above», «Only available for querying chat foundation models». Принимает DDL-строку (STRUCT<...>) или JSON-строку (text, json_object, json_schema). Ловушка A: returnType — ожидаемый тип ответа endpoint (как schema у from_json), нужен для custom model endpoints, а не управляет форматом ответа chat-модели. B меняет параметры генерации. C даёт STRUCT из ответа и текста ошибки, а не нужные поля.\nЦель гайда: Apply AI functions, including ai_query, to perform model inference within data pipelines for enrichment and classification tasks.",
+  "topic_en": "Section 3 · Data Manipulation (AI functions)",
+  "question_en": "A pipeline on Databricks Runtime 15.4 LTS uses ai_query against a chat foundation model endpoint to extract category and urgency from tickets. The model must reliably answer in the structure STRUCT<category STRING, urgency STRING>. Which ai_query parameter should be used?",
+  "options_en": [
+    "returnType => 'STRUCT<category STRING, urgency STRING>'",
+    "modelParameters => named_struct('temperature', 0.0)",
+    "failOnError => false — then the result becomes a STRUCT",
+    "responseFormat => 'STRUCT<category STRING, urgency STRING>'"
+  ],
+  "explanation_en": "The ai_query reference: responseFormat — «Specify the response format you want the chat foundation model to follow», «Requires Databricks Runtime 15.4 LTS or above», «Only available for querying chat foundation models». It accepts a DDL string (STRUCT<...>) or a JSON string (text, json_object, json_schema). Trap A: returnType is the expected return type of the endpoint (like from_json's schema), used for custom model endpoints; it doesn't control a chat model's response format. B changes generation parameters. C yields a STRUCT of the response and the error message, not the needed fields.\nGuide objective: Apply AI functions, including ai_query, to perform model inference within data pipelines for enrichment and classification tasks.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_query"
+  ]
+}
