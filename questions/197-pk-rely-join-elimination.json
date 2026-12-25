@@ -1,0 +1,25 @@
+{
+  "id": "197-pk-rely-join-elimination",
+  "topic": "Раздел 9 · Data Modeling",
+  "question": "Звёздная схема: факт sales и измерение customer с PRIMARY KEY. BI-запросы делают LEFT JOIN с customer, но агрегируют только колонки факта. Нужно, чтобы оптимизатор убирал лишний join. Что верно?",
+  "options": [
+    "Объявить PK с RELY: тогда оптимизатор может устранить join; Databricks не проверяет ключи, поэтому их уникальность должен гарантировать ETL",
+    "PK проверяется при записи: дубликаты отклоняются, поэтому оптимизация работает автоматически и без RELY",
+    "Нужен FOREIGN KEY ... ENFORCED: Databricks проверит ссылочную целостность и удалит join",
+    "Оптимизация с RELY работает только на classic SQL warehouses"
+  ],
+  "correct": "A",
+  "explanation": "Страница «Query optimization using primary key constraints»: RELY «allows Databricks to exploit the constraint to rewrite queries» — например, убрать LEFT JOIN к измерению, если используются только колонки факта и join идёт по ключу измерения. Ловушка B: «Databricks does not enforce key constraints», проверка — задача пайплайна, а «Relying on a constraint that is not satisfied can lead to incorrect query results». C по той же причине неверен. D наоборот: такие оптимизации требуют pro или serverless SQL warehouse либо serverless compute и «aren't supported on classic SQL warehouses».\nЦель гайда: Design dimensional models for analytical workloads, leveraging Materialized Views for pre-computed aggregation and Unity Catalog Metric Views for governed, reusable metric definitions, to ensure efficient querying and aggregation.",
+  "topic_en": "Section 9 · Data Modeling",
+  "question_en": "A star schema: fact sales and dimension customer with a PRIMARY KEY. BI queries LEFT JOIN customer but aggregate only fact columns. You want the optimizer to drop the unnecessary join. What is right?",
+  "options_en": [
+    "Declare the PK with RELY: then the optimizer can eliminate the join; Databricks doesn't check keys, so ETL must guarantee uniqueness",
+    "The PK is checked on write: duplicates are rejected, so the optimization works automatically even without RELY",
+    "You need FOREIGN KEY ... ENFORCED: Databricks checks referential integrity and removes the join",
+    "RELY optimization works only on classic SQL warehouses"
+  ],
+  "explanation_en": "The «Query optimization using primary key constraints» page: RELY «allows Databricks to exploit the constraint to rewrite queries» — for example, dropping a LEFT JOIN to a dimension when only fact columns are used and the join is on the dimension's key. Trap B: «Databricks does not enforce key constraints»; checking them is the pipeline's job, and «Relying on a constraint that is not satisfied can lead to incorrect query results». C is wrong for the same reason. D is the opposite: these optimizations require pro or serverless SQL warehouses or serverless compute and «aren't supported on classic SQL warehouses».\nGuide objective: Design dimensional models for analytical workloads, leveraging Materialized Views for pre-computed aggregation and Unity Catalog Metric Views for governed, reusable metric definitions, to ensure efficient querying and aggregation.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/sql/user/queries/query-optimization-constraints"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "190-clean-room-ten-collaborators",
+  "topic": "Раздел 2 · Data Ingestion & Acquisition (Clean Rooms)",
+  "question": "Ритейлер хочет создать одну Databricks Clean Room и пригласить в неё 12 брендов-партнёров (все работают на Databricks), чтобы совместно считать пересечение аудиторий. Что верно по документации?",
+  "options": [
+    "Так нельзя: одна clean room ограничена десятью участниками, партнёров придётся разделить на несколько clean rooms",
+    "Число участников не ограничено; лимит есть только на количество notebooks в clean room",
+    "Партнёры смогут видеть сырые строки таблиц друг друга, если владелец выдаст им SELECT",
+    "Serverless не требуется: clean room может работать на classic compute любого участника"
+  ],
+  "correct": "A",
+  "explanation": "Страница «What is Databricks Clean Rooms?»: «Each clean room is limited to ten collaborators». 12 партнёров плюс сам ритейлер в одну комнату не поместятся. Ловушка C: «Collaborators cannot see the data in other collaborators’ tables, views, or volumes» (видны только имена и типы колонок). D неверен: среди требований — «A workspace that is enabled for serverless compute», а также Unity Catalog и OpenSharing на metastore. Ещё одно требование: «Every collaborator, including the creator, must use Databricks».\nЦель гайда: Implement OpenSharing (D2D and Databricks-to-Open) and Clean Rooms for privacy-preserving collaboration.",
+  "topic_en": "Section 2 · Data Ingestion & Acquisition (Clean Rooms)",
+  "question_en": "A retailer wants to create a single Databricks Clean Room and invite 12 brand partners (all on Databricks) to compute audience overlap together. What do the docs say?",
+  "options_en": [
+    "Not possible: a clean room is limited to ten collaborators, so the partners must be split across several clean rooms",
+    "The number of collaborators is unlimited; the only limit is on the number of notebooks in a clean room",
+    "Partners can see each other's raw table rows if the owner grants them SELECT",
+    "Serverless is not required: a clean room can run on any collaborator's classic compute"
+  ],
+  "explanation_en": "The «What is Databricks Clean Rooms?» page: «Each clean room is limited to ten collaborators». 12 partners plus the retailer won't fit in one room. Trap C: «Collaborators cannot see the data in other collaborators’ tables, views, or volumes» (only column names and types are visible). D is wrong: the requirements include «A workspace that is enabled for serverless compute», plus Unity Catalog and OpenSharing on the metastore. Another requirement: «Every collaborator, including the creator, must use Databricks».\nGuide objective: Implement OpenSharing (D2D and Databricks-to-Open) and Clean Rooms for privacy-preserving collaboration.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/clean-rooms/"
+  ]
+}

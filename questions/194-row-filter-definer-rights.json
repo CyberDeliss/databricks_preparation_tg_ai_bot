@@ -1,0 +1,25 @@
+{
+  "id": "194-row-filter-definer-rights",
+  "topic": "Раздел 6 · Security & Compliance",
+  "question": "На таблицу sales повешен row filter: функция сверяет регион строки с mapping-таблицей acl.region_map по SESSION_USER(). Аналитики не должны видеть содержимое acl.region_map. Что верно по документации?",
+  "options": [
+    "Аналитикам нужен SELECT на acl.region_map, потому что функция фильтра целиком выполняется от имени вызывающего",
+    "Фильтр целиком выполняется с правами definer, поэтому SESSION_USER() вернёт владельца функции и все увидят одинаковые строки",
+    "SELECT на acl.region_map аналитикам не нужен: фильтр работает с правами definer, а SESSION_USER и IS_ACCOUNT_GROUP_MEMBER вычисляются от имени вызывающего",
+    "Так нельзя: row filter не может обращаться к другим таблицам, для этого нужен только ABAC"
+  ],
+  "correct": "C",
+  "explanation": "Страница «Manually apply row filters and column masks»: «All filters run with definer's rights except for functions that check user context» — например SESSION_USER и IS_ACCOUNT_GROUP_MEMBER, они «run as the invoker». Значит, mapping-таблицу можно не открывать аналитикам — это и есть least privilege. Ловушка B забывает про это исключение. A неверен: definer’s rights распространяются на сам фильтр. D противоречит докам: для row-level security там прямо советуют «defining a mapping table (or access-control list)».\nЦель гайда: Apply least-privilege access control lists (ACLs) to secure Unity Catalog securable objects and workspace resources.",
+  "topic_en": "Section 6 · Security & Compliance",
+  "question_en": "A row filter is set on the sales table: the function checks the row's region against the mapping table acl.region_map by SESSION_USER(). Analysts must not see the contents of acl.region_map. What do the docs say?",
+  "options_en": [
+    "Analysts need SELECT on acl.region_map, because the filter function runs entirely as the invoker",
+    "The filter runs entirely with definer's rights, so SESSION_USER() returns the function owner and everyone sees the same rows",
+    "Analysts don't need SELECT on acl.region_map: the filter runs with definer's rights, while SESSION_USER and IS_ACCOUNT_GROUP_MEMBER are evaluated as the invoker",
+    "Not possible: a row filter can't reference other tables; only ABAC can do that"
+  ],
+  "explanation_en": "The «Manually apply row filters and column masks» page: «All filters run with definer's rights except for functions that check user context» — such as SESSION_USER and IS_ACCOUNT_GROUP_MEMBER, which «run as the invoker». So the mapping table doesn't need to be opened to analysts — that's least privilege. Trap B forgets this exception. A is wrong: definer's rights apply to the filter itself. D contradicts the docs, which recommend «defining a mapping table (or access-control list)» for row-level security.\nGuide objective: Apply least-privilege access control lists (ACLs) to secure Unity Catalog securable objects and workspace resources.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/manually-apply"
+  ]
+}

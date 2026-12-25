@@ -1,0 +1,25 @@
+{
+  "id": "189-ldp-reset-allowed-false",
+  "topic": "Раздел 1 · Developing Code (Lakeflow Declarative Pipelines)",
+  "question": "Bronze-таблица (streaming table) в пайплайне Lakeflow Declarative Pipelines читает Kafka-топик с хранением 7 дней, а в таблице лежит история за 2 года. Команда боится, что кто-нибудь запустит full refresh и потеряет старые данные. Как защитить именно эту таблицу?",
+  "options": [
+    "Включить deletion vectors на таблице, чтобы full refresh удалял строки только логически",
+    "Перевести пайплайн из continuous в triggered режим",
+    "Ничего не нужно: full refresh обрабатывает только новые записи и сохраняет уже загруженные",
+    "Задать свойство таблицы pipelines.reset.allowed = false"
+  ],
+  "correct": "D",
+  "explanation": "Страница «Run a pipeline update»: чтобы запретить full refresh для таблицы или view, «set the table property `pipelines.reset.allowed` to `false`». Ловушка C: full refresh для streaming table «Clears data from streaming tables, clears checkpoints from flows» и перечитывает источник, поэтому он «can result in dropped records if input data is no longer available». Пример из доков: «Records no longer present in the Kafka source are dropped from the target table». Документация называет способом защиты именно это свойство, а не режим запуска или deletion vectors. Databricks рекомендует делать full refresh «only when necessary».\nЦель гайда: Create production-ready data pipelines for streaming data using Lakeflow Declarative Pipelines and Auto Loader.",
+  "topic_en": "Section 1 · Developing Code (Lakeflow Declarative Pipelines)",
+  "question_en": "A bronze streaming table in a Lakeflow Declarative Pipelines pipeline reads a Kafka topic with 7-day retention, while the table holds 2 years of history. The team fears someone will run a full refresh and lose the old data. How do you protect this specific table?",
+  "options_en": [
+    "Enable deletion vectors on the table so a full refresh only removes rows logically",
+    "Switch the pipeline from continuous to triggered mode",
+    "Nothing is needed: a full refresh processes only new records and keeps what was loaded",
+    "Set the table property pipelines.reset.allowed = false"
+  ],
+  "explanation_en": "The «Run a pipeline update» page: to prevent full refreshes on a table or view, «set the table property `pipelines.reset.allowed` to `false`». Trap C: for a streaming table a full refresh «Clears data from streaming tables, clears checkpoints from flows» and re-reads the source, so it «can result in dropped records if input data is no longer available». The docs' example: «Records no longer present in the Kafka source are dropped from the target table». The docs name exactly this property as the protection, not the run mode or deletion vectors. Databricks recommends full refreshes «only when necessary».\nGuide objective: Create production-ready data pipelines for streaming data using Lakeflow Declarative Pipelines and Auto Loader.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/ldp/updates"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "191-expectations-on-view-metrics",
+  "topic": "Раздел 3 · Expectations",
+  "question": "В пайплайне expectations (warn) заданы на temporary view v_clean, который читают три downstream materialized view. В UI метрики качества для v_clean ведут себя странно: иногда их нет, иногда видно несколько наборов. Как это объясняет документация?",
+  "options": [
+    "Expectations на views не поддерживаются и игнорируются; видимые метрики — от downstream MV",
+    "Для views метрики пишутся в event log только при действии FAIL UPDATE",
+    "View вычисляется только при запросе, поэтому метрик может не быть, а view, который читают несколько datasets, может иметь несколько наборов метрик",
+    "Нужно перенести правила в expect_all: только групповые expectations дают одну сводную метрику для view"
+  ],
+  "correct": "C",
+  "explanation": "Страница «Manage data quality with pipeline expectations», раздел Limitations: «Because views are only calculated when queried, data quality metrics might not be available for a defined view» и «a view that is queried in multiple downstream datasets might have multiple sets of data quality metrics». Ловушка A: temporary views как раз поддерживают expectations — «only streaming tables, materialized views, and temporary views support expectations». B неверен: при fail метрики, наоборот, не записываются, так как update останавливается. D: expect_all лишь группирует правила с общим действием и не меняет способ вычисления view.\nЦель гайда: Implement data quality expectations in Lakeflow Declarative Pipelines to quarantine, drop, or fail on bad records.",
+  "topic_en": "Section 3 · Expectations",
+  "question_en": "In a pipeline, expectations (warn) are defined on a temporary view v_clean, which three downstream materialized views read. In the UI the data quality metrics for v_clean look odd: sometimes missing, sometimes several sets. How do the docs explain this?",
+  "options_en": [
+    "Expectations on views are not supported and are ignored; the visible metrics come from the downstream MVs",
+    "For views, metrics are written to the event log only with the FAIL UPDATE action",
+    "A view is computed only when queried, so metrics can be missing, and a view read by several datasets can have several sets of metrics",
+    "Move the rules into expect_all: only grouped expectations give one combined metric for a view"
+  ],
+  "explanation_en": "The «Manage data quality with pipeline expectations» page, Limitations: «Because views are only calculated when queried, data quality metrics might not be available for a defined view» and «a view that is queried in multiple downstream datasets might have multiple sets of data quality metrics». Trap A: temporary views do support expectations — «only streaming tables, materialized views, and temporary views support expectations». B is wrong: with fail, metrics are actually not recorded, because the update stops. D: expect_all only groups rules under a shared action and doesn't change how a view is computed.\nGuide objective: Implement data quality expectations in Lakeflow Declarative Pipelines to quarantine, drop, or fail on bad records.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/ldp/expectations"
+  ]
+}

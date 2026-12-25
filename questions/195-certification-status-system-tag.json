@@ -1,0 +1,25 @@
+{
+  "id": "195-certification-status-system-tag",
+  "topic": "Раздел 7 · Data Governance",
+  "question": "Data steward хочет, чтобы рядом с проверенными gold-таблицами в workspace показывался значок «certified», а устаревшие таблицы были помечены предупреждающим значком. Как это сделать штатно?",
+  "options": [
+    "Создать обычный тег quality = certified и назначить его через APPLY TAG",
+    "Назначить governed-тег system.certification_status со значением certified или deprecated (нужны ASSIGN на тег и APPLY TAG или владение объектом)",
+    "Написать «CERTIFIED» или «DEPRECATED» в COMMENT таблицы",
+    "Отозвать SELECT на устаревших таблицах — Catalog Explorer пометит их как deprecated"
+  ],
+  "correct": "B",
+  "explanation": "Страница «Flag data as certified or deprecated»: используется тег system.certification_status со значениями certified и deprecated; certified означает, что объект «has met internal standards for accuracy, completeness, and trust», deprecated — «should not be used in new workflows». Значок показывается рядом с именем объекта: check mark для certified и restricted-иконка для deprecated. Нужно право ASSIGN на этот governed-тег, а на объект — владение или APPLY TAG плюс USE SCHEMA/USE CATALOG. Ловушка A: самодельный тег — просто метаданные, значок даёт именно системный тег. C — только текст, D убирает доступ, а не помечает объект.\nЦель гайда: Demonstrate understanding of Unity Catalog tags and comments as mechanisms for adding metadata to securable objects to improve data discoverability.",
+  "topic_en": "Section 7 · Data Governance",
+  "question_en": "A data steward wants verified gold tables to show a «certified» badge in the workspace, and outdated tables to be flagged with a warning badge. What is the built-in way to do this?",
+  "options_en": [
+    "Create a regular tag quality = certified and assign it with APPLY TAG",
+    "Assign the governed tag system.certification_status with the value certified or deprecated (needs ASSIGN on the tag and APPLY TAG or object ownership)",
+    "Write «CERTIFIED» or «DEPRECATED» in the table COMMENT",
+    "Revoke SELECT on outdated tables — Catalog Explorer will flag them as deprecated"
+  ],
+  "explanation_en": "The «Flag data as certified or deprecated» page: you use the tag system.certification_status with the values certified and deprecated; certified means the object «has met internal standards for accuracy, completeness, and trust», deprecated means it «should not be used in new workflows». The badge appears next to the object name: a check mark for certified, a restricted icon for deprecated. You need ASSIGN on this governed tag, and on the object ownership or APPLY TAG plus USE SCHEMA/USE CATALOG. Trap A: a home-made tag is just metadata; the badge comes from the system tag. C is only text, and D removes access instead of flagging the object.\nGuide objective: Demonstrate understanding of Unity Catalog tags and comments as mechanisms for adding metadata to securable objects to improve data discoverability.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/data-governance/unity-catalog/certify-deprecate-data"
+  ]
+}

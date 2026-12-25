@@ -1,0 +1,25 @@
+{
+  "id": "196-bundle-generate-existing-job",
+  "topic": "Раздел 8 · Debugging & Deploying (bundles)",
+  "question": "Job из двух notebook-задач создан вручную в UI. Команда хочет управлять им через Declarative Automation Bundle и не писать YAML-конфигурацию с нуля. С какой команды начать?",
+  "options": [
+    "databricks bundle deployment bind <key> <job_id> — она сама создаст YAML для job",
+    "databricks jobs get <job_id> и вставить полученный JSON как есть в databricks.yml",
+    "databricks bundle init — шаблон по умолчанию сам импортирует существующие jobs workspace",
+    "databricks bundle generate job --existing-job-id <job_id>, затем связать ресурс через bundle deployment bind"
+  ],
+  "correct": "D",
+  "explanation": "Страница «Migrate existing resources to a bundle»: команда bundle generate job --existing-job-id «creates a bundle configuration file for the resource in the bundle's `resources` folder» и «downloads any referenced artifacts to the `src` folder». Затем bundle deployment bind нужен, чтобы «bind a resource in your bundle to the corresponding resource in the workspace». Ловушка A: bind только связывает уже описанный в бандле ресурс с существующим, конфигурацию он не создаёт. B и C документацией не описаны как способ миграции.\nЦель гайда: Deploy Databricks resources using Declarative Automation Bundles (formerly Databricks Asset Bundles).",
+  "topic_en": "Section 8 · Debugging & Deploying (bundles)",
+  "question_en": "A job with two notebook tasks was created manually in the UI. The team wants to manage it through a Declarative Automation Bundle without writing the YAML configuration from scratch. Which command do you start with?",
+  "options_en": [
+    "databricks bundle deployment bind <key> <job_id> — it creates the job's YAML itself",
+    "databricks jobs get <job_id> and paste the returned JSON as is into databricks.yml",
+    "databricks bundle init — the default template imports the workspace's existing jobs by itself",
+    "databricks bundle generate job --existing-job-id <job_id>, then link the resource with bundle deployment bind"
+  ],
+  "explanation_en": "The «Migrate existing resources to a bundle» page: bundle generate job --existing-job-id «creates a bundle configuration file for the resource in the bundle's `resources` folder» and «downloads any referenced artifacts to the `src` folder». Then bundle deployment bind is used to «bind a resource in your bundle to the corresponding resource in the workspace». Trap A: bind only links a resource already defined in the bundle to an existing one; it doesn't create configuration. B and C aren't described in the docs as the migration path.\nGuide objective: Deploy Databricks resources using Declarative Automation Bundles (formerly Databricks Asset Bundles).",
+  "sources": [
+    "https://docs.databricks.com/aws/en/dev-tools/bundles/migrate-resources"
+  ]
+}

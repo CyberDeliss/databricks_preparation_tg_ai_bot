@@ -1,0 +1,25 @@
+{
+  "id": "193-qp-aggregated-task-time",
+  "topic": "Раздел 5 · Cost & Performance (query profile)",
+  "question": "В query profile запроса wall-clock duration — 2 минуты, а aggregated task time — 45 минут. Младший инженер считает, что профиль сломан. Что верно и где искать узкое место?",
+  "options": [
+    "Это нормально: при параллельном выполнении задач aggregated task time может быть намного больше wall-clock; самые дорогие операторы показывает панель Top operators",
+    "Разница в 43 минуты — время ожидания в очереди warehouse, его надо уменьшать масштабированием",
+    "Профиль некорректен; для анализа годится только wall-clock duration",
+    "Разница — это время планирования и file pruning из разбивки wall-clock duration"
+  ],
+  "correct": "A",
+  "explanation": "Страница «Query profile»: aggregated task time «can be significantly longer than the wall-clock duration if multiple tasks are executed in parallel». Для поиска узкого места панель Top operators «shows the most expensive operators used in your query», а в графе есть метрики Time spent, Memory peak и Rows. Ловушка D: разбивка на «scheduling, query optimization and file pruning, and execution time» — это составляющие самой wall-clock duration, они не объясняют 43 «лишние» минуты. B и C документацией не подтверждаются.\nЦель гайда: Use the query profile to identify performance bottlenecks, such as data-skipping inefficiencies, join strategies, and shuffle operations.",
+  "topic_en": "Section 5 · Cost & Performance (query profile)",
+  "question_en": "In a query's query profile the wall-clock duration is 2 minutes, while aggregated task time is 45 minutes. A junior engineer thinks the profile is broken. What is right, and where do you look for the bottleneck?",
+  "options_en": [
+    "This is normal: with tasks running in parallel, aggregated task time can be far longer than wall-clock; the Top operators panel shows the most expensive operators",
+    "The 43-minute difference is warehouse queue time and must be reduced by scaling",
+    "The profile is wrong; only wall-clock duration is useful for analysis",
+    "The difference is scheduling and file pruning time from the wall-clock duration breakdown"
+  ],
+  "explanation_en": "The «Query profile» page: aggregated task time «can be significantly longer than the wall-clock duration if multiple tasks are executed in parallel». To find the bottleneck, the Top operators panel «shows the most expensive operators used in your query», and the graph shows Time spent, Memory peak and Rows. Trap D: the breakdown into «scheduling, query optimization and file pruning, and execution time» is a breakdown of the wall-clock duration itself, so it doesn't explain the 43 «extra» minutes. B and C aren't supported by the docs.\nGuide objective: Use the query profile to identify performance bottlenecks, such as data-skipping inefficiencies, join strategies, and shuffle operations.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/sql/user/queries/query-profile"
+  ]
+}

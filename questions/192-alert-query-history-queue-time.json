@@ -1,0 +1,25 @@
+{
+  "id": "192-alert-query-history-queue-time",
+  "topic": "Раздел 4 · Monitoring & Alerting",
+  "question": "Платформенная команда хочет Databricks SQL alert, который срабатывает, когда запросы на SQL warehouse слишком долго ждут в очереди свободной мощности. Какой источник и колонку взять для запроса алерта?",
+  "options": [
+    "system.billing.usage, колонка usage_quantity",
+    "system.query.history, колонка total_duration_ms",
+    "system.query.history: искать слово QUEUED в statement_text",
+    "system.query.history, колонка waiting_at_capacity_duration_ms"
+  ],
+  "correct": "D",
+  "explanation": "Справочник «Query history system table»: waiting_at_capacity_duration_ms — «Time spent waiting in queue for available compute capacity in milliseconds». Таблица содержит «records for queries run using SQL warehouses». Ловушка B: total_duration_ms — «Total execution time of the statement», это не очередь как таковая. C: statement_text — текст SQL, причём он по умолчанию «<REDACTED>» для всех, кроме account admin. A — метрика стоимости, а не здоровья запросов. Учтите: по умолчанию к таблице есть доступ только у account admins, а записи появляются «typically available within one hour».\nЦель гайда: Use Databricks Lakehouse alerts to monitor governed business metrics, data quality and anomaly signals, usage and cost, SQL warehouse/query health, audit and security events, AI agent quality, and Lakeflow Job branching.",
+  "topic_en": "Section 4 · Monitoring & Alerting",
+  "question_en": "The platform team wants a Databricks SQL alert that fires when queries on a SQL warehouse wait too long in the queue for available capacity. Which source and column should the alert's query use?",
+  "options_en": [
+    "system.billing.usage, the usage_quantity column",
+    "system.query.history, the total_duration_ms column",
+    "system.query.history: search statement_text for the word QUEUED",
+    "system.query.history, the waiting_at_capacity_duration_ms column"
+  ],
+  "explanation_en": "The «Query history system table» reference: waiting_at_capacity_duration_ms is «Time spent waiting in queue for available compute capacity in milliseconds». The table includes «records for queries run using SQL warehouses». Trap B: total_duration_ms is «Total execution time of the statement», not queueing as such. C: statement_text is the SQL text, and by default it is «<REDACTED>» for everyone except account admins. A is a cost metric, not query health. Note: by default only account admins can access the table, and records are «typically available within one hour».\nGuide objective: Use Databricks Lakehouse alerts to monitor governed business metrics, data quality and anomaly signals, usage and cost, SQL warehouse/query health, audit and security events, AI agent quality, and Lakeflow Job branching.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/admin/system-tables/query-history"
+  ]
+}

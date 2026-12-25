@@ -1,0 +1,25 @@
+{
+  "id": "188-multiple-watermark-policy-min",
+  "topic": "Раздел 1 · Developing Code (Structured Streaming)",
+  "question": "Запрос Structured Streaming объединяет два входных потока, у каждого свой withWatermark. Поток clicks приходит почти без задержки, а impressions отстаёт примерно на час. Результаты появляются поздно, а состояние растёт. Что верно по документации?",
+  "options": [
+    "Глобального watermark нет: каждый вход очищает своё состояние независимо от другого",
+    "По умолчанию глобальный watermark — минимум, поэтому медленный поток тормозит запрос; spark.sql.streaming.multipleWatermarkPolicy = max снижает задержку, но отбрасывает данные медленного потока",
+    "По умолчанию политика max, поэтому поздние данные impressions уже теряются; чтобы их сохранить, нужно установить min",
+    "Глобальный watermark — среднее значение watermark всех входов, его нельзя настроить"
+  ],
+  "correct": "B",
+  "explanation": "Страница «Apply watermarks…»: «By default, Structured Streaming uses the minimum as the global watermark». Поэтому отстающий impressions сдерживает весь запрос. Политику можно сменить на max (по умолчанию min), чтобы брать watermark самого быстрого потока, но «this configuration drops data from the slowest streams», и Databricks советует применять её «with caution». Ловушка C: она переворачивает значения по умолчанию — default именно min. A и D противоречат документации: глобальный watermark есть, и он настраивается.\nЦель гайда: Apply Structured Streaming stateful-processing semantics, including watermarks, output modes, foreachBatch, and checkpoints for fault-tolerant exactly-once state recovery.",
+  "topic_en": "Section 1 · Developing Code (Structured Streaming)",
+  "question_en": "A Structured Streaming query combines two input streams, each with its own withWatermark. The clicks stream arrives almost without delay, while impressions lags by about an hour. Results show up late and state keeps growing. What do the docs say?",
+  "options_en": [
+    "There is no global watermark: each input cleans up its state independently of the other",
+    "By default the global watermark is the minimum, so the slow stream holds the query back; spark.sql.streaming.multipleWatermarkPolicy = max lowers latency but drops data from the slow stream",
+    "The default policy is max, so late impressions data is already being lost; set min to keep it",
+    "The global watermark is the average of all input watermarks and cannot be configured"
+  ],
+  "explanation_en": "The «Apply watermarks…» page: «By default, Structured Streaming uses the minimum as the global watermark». So the lagging impressions stream holds back the whole query. You can switch the policy to max (default is min) to use the fastest stream's watermark, but «this configuration drops data from the slowest streams», and Databricks advises applying it «with caution». Trap C flips the defaults: the default is min. A and D contradict the docs: a global watermark exists and can be configured.\nGuide objective: Apply Structured Streaming stateful-processing semantics, including watermarks, output modes, foreachBatch, and checkpoints for fault-tolerant exactly-once state recovery.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/structured-streaming/watermarks"
+  ]
+}
