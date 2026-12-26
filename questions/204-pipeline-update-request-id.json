@@ -1,0 +1,25 @@
+{
+  "id": "204-pipeline-update-request-id",
+  "topic": "Раздел 4 · Monitoring & Alerting (system tables)",
+  "question": "По `system.lakeflow.pipeline_update_timeline` нужно понять, сколько раз каждое обновление пайплайна приходилось перезапускать. Инженер считает `COUNT(*)` строк по `update_id`, но получает завышенные числа для долгих обновлений. Что использовать?",
+  "options": [
+    "Колонку `trigger_type`: значение ONETIME_RETRY отмечает каждый перезапуск",
+    "Колонку `update_type`: перезапуски записываются как FULL_REFRESH",
+    "Колонку `request_id` в разрезе `update_id`; одна строка — до часа работы, поэтому COUNT(*) считает часы",
+    "Таблицу `system.lakeflow.pipelines` — она SCD2 и хранит строку на каждый перезапуск"
+  ],
+  "correct": "C",
+  "explanation": "Страница о системных таблицах Lakeflow: request_id «Helps to understand how many times an update had to be retried/restarted». А «Runs that last longer than 1 hour are recorded over multiple rows», поэтому COUNT(*) по update_id растёт с длительностью, а не с числом перезапусков. Ловушка A: ONETIME_RETRY документирован только для job_run_timeline и jobs, в pipeline_update_timeline такого значения нет. B: update_type — FULL_REFRESH/REFRESH/VALIDATE. D: pipelines — SCD2 по изменениям настроек пайплайна, не по обновлениям.\nЦель гайда: Use Databricks system tables (billing, compute, access, lakeflow) for cost analysis, auditing, and workload monitoring.",
+  "topic_en": "Section 4 · Monitoring & Alerting (system tables)",
+  "question_en": "Using `system.lakeflow.pipeline_update_timeline` you need to know how many times each pipeline update had to be restarted. An engineer counts `COUNT(*)` rows per `update_id`, but gets inflated numbers for long updates. What should be used?",
+  "options_en": [
+    "The `trigger_type` column: the ONETIME_RETRY value marks each restart",
+    "The `update_type` column: restarts are recorded as FULL_REFRESH",
+    "The `request_id` column per `update_id`; one row covers up to an hour, so COUNT(*) counts hours",
+    "The `system.lakeflow.pipelines` table — it's SCD2 and stores a row per restart"
+  ],
+  "explanation_en": "Lakeflow system tables page: request_id «Helps to understand how many times an update had to be retried/restarted». And «Runs that last longer than 1 hour are recorded over multiple rows», so COUNT(*) per update_id grows with duration, not restarts. Trap A: ONETIME_RETRY is documented only for job_run_timeline and jobs; pipeline_update_timeline has no such value. B: update_type is FULL_REFRESH/REFRESH/VALIDATE. D: pipelines is SCD2 over pipeline definition changes, not updates.\nGuide objective: Use Databricks system tables (billing, compute, access, lakeflow) for cost analysis, auditing, and workload monitoring.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/admin/system-tables/jobs"
+  ]
+}

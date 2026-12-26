@@ -1,0 +1,25 @@
+{
+  "id": "199-pytest-test-prefix-discovery",
+  "topic": "Раздел 1 · Developing Code (testing)",
+  "question": "Функции преобразований вынесены в `transforms.py`, а тесты — в файл `checks_transforms.py` с функциями `check_add_tax()`, внутри которых вызывается `assertDataFrameEqual`. Из notebook запускают `pytest.main([\".\", \"-v\", \"-p\", \"no:cacheprovider\"])`, но pytest не находит ни одного теста. Что исправить?",
+  "options": [
+    "Переименовать файл в `test_transforms.py` и функции в `test_add_tax()` — по умолчанию pytest ищет префикс `test_`",
+    "Перенести тесты в notebook и подключить их через `%run ./checks_transforms`",
+    "Заменить `assertDataFrameEqual` на `assert df1.collect() == df2.collect()` — pytest не распознаёт pyspark.testing",
+    "Добавить `-p databricks` в аргументы pytest.main, чтобы включить поиск тестов в workspace files"
+  ],
+  "correct": "A",
+  "explanation": "Страница «Unit testing for notebooks»: «By default, `pytest` looks for `.py` files whose names start with `test_`» (или оканчиваются на `_test`), а внутри них ищет функции, «whose names start with `test_` to test». Сама структура верна: «Databricks recommends storing functions and their unit tests outside of notebooks» (для Python и R). Ловушка B: %run — это подход для Scala-notebook и не решает поиск pytest. C и D документацией не подтверждаются: проблема только в именах.\nЦель гайда: Develop unit and integration tests using assertDataFrameEqual, assertSchemaEqual, DataFrame.transform, and testing frameworks to ensure code correctness.",
+  "topic_en": "Section 1 · Developing Code (testing)",
+  "question_en": "Transformation functions are in `transforms.py`, and tests are in `checks_transforms.py` with functions `check_add_tax()` that call `assertDataFrameEqual`. A notebook runs `pytest.main([\".\", \"-v\", \"-p\", \"no:cacheprovider\"])`, but pytest finds no tests. What should be fixed?",
+  "options_en": [
+    "Rename the file to `test_transforms.py` and the functions to `test_add_tax()` — by default pytest looks for the `test_` prefix",
+    "Move the tests into a notebook and include them via `%run ./checks_transforms`",
+    "Replace `assertDataFrameEqual` with `assert df1.collect() == df2.collect()` — pytest doesn't recognize pyspark.testing",
+    "Add `-p databricks` to the pytest.main arguments to enable test discovery in workspace files"
+  ],
+  "explanation_en": "«Unit testing for notebooks» page: «By default, `pytest` looks for `.py` files whose names start with `test_`» (or end with `_test`), and inside them looks for functions «whose names start with `test_` to test». The layout itself is right: «Databricks recommends storing functions and their unit tests outside of notebooks» (for Python and R). Trap B: %run is the approach for Scala notebooks and doesn't fix pytest discovery. C and D aren't supported by the docs: the issue is only the naming.\nGuide objective: Develop unit and integration tests using assertDataFrameEqual, assertSchemaEqual, DataFrame.transform, and testing frameworks to ensure code correctness.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/notebooks/testing"
+  ]
+}

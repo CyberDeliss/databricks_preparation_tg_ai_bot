@@ -1,0 +1,25 @@
+{
+  "id": "198-ldp-env-no-restart-python",
+  "topic": "Раздел 1 · Developing Code (dependencies, Lakeflow pipelines)",
+  "question": "Код из notebook перенесли в исходники serverless Lakeflow-пайплайна. В начале файла остались `%pip install simplejson==3.19.*` и `dbutils.library.restartPython()`, и обновление пайплайна падает. Как правильно подключить библиотеку?",
+  "options": [
+    "Перенести установку в cluster-scoped init script и указать его в настройках serverless-пайплайна",
+    "Оставить %pip, но убрать restartPython() и вызвать его в отдельной job-задаче перед пайплайном",
+    "Установить библиотеку как JVM/Maven-библиотеку пайплайна — она загрузится до старта Python",
+    "Добавить simplejson==3.19.* в Settings → Pipeline environment → Add dependency (зависимости объявляются в Environment)"
+  ],
+  "correct": "D",
+  "explanation": "Страница о внешних зависимостях пайплайнов: «Pipelines do not support manually restarting the Python process with» dbutils.library.restartPython(); Python-зависимости объявляются в Settings → Pipeline environment → Add dependency (с фиксацией версии), wheel можно указать путём в UC volume. Ловушка A: «serverless Lakeflow pipelines does not support init scripts», и вообще «Databricks recommends using the Environment settings rather than init scripts». C неверно: «Because JVM libraries are not supported in pipelines». B: перезапуск Python отдельной задачей не меняет окружение пайплайна.\nЦель гайда: Apply troubleshooting techniques to dependency conflicts and installation failures for external libraries (PyPI, local wheels, source archives) across serverless, pipeline, and bundle-deployed environments.",
+  "topic_en": "Section 1 · Developing Code (dependencies, Lakeflow pipelines)",
+  "question_en": "Code from a notebook was moved into the source of a serverless Lakeflow pipeline. The file still starts with `%pip install simplejson==3.19.*` and `dbutils.library.restartPython()`, and the pipeline update fails. How should the library be provided?",
+  "options_en": [
+    "Move the install into a cluster-scoped init script and set it in the serverless pipeline settings",
+    "Keep %pip but remove restartPython() and call it in a separate job task before the pipeline",
+    "Install it as a JVM/Maven library of the pipeline — it loads before Python starts",
+    "Add simplejson==3.19.* under Settings → Pipeline environment → Add dependency (dependencies are declared in Environment)"
+  ],
+  "explanation_en": "Pipeline external dependencies page: «Pipelines do not support manually restarting the Python process with» dbutils.library.restartPython(); Python dependencies are declared under Settings → Pipeline environment → Add dependency (with pinned versions); a wheel can be given as a UC volume path. Trap A: «serverless Lakeflow pipelines does not support init scripts», and «Databricks recommends using the Environment settings rather than init scripts». C is wrong: «Because JVM libraries are not supported in pipelines». B: restarting Python in another task doesn't change the pipeline's environment.\nGuide objective: Apply troubleshooting techniques to dependency conflicts and installation failures for external libraries (PyPI, local wheels, source archives) across serverless, pipeline, and bundle-deployed environments.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/ldp/developer/external-dependencies"
+  ]
+}

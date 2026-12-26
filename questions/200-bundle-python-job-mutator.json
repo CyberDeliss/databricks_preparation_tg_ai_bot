@@ -1,0 +1,25 @@
+{
+  "id": "200-bundle-python-job-mutator",
+  "topic": "Раздел 1 · Developing Code (Bundles, Python)",
+  "question": "В Declarative Automation Bundle ~30 jobs описаны на Python (секция `python:` с `venv_path` и `resources: ['resources:load_resources']`). Нужно, чтобы каждый job получал email-уведомление при сбое, без правки каждого определения. Какой подход описан в документации?",
+  "options": [
+    "Добавить в `include:` glob `resources/*.yml` с общим блоком email_notifications",
+    "Задать переменную `${var.alert_email}` в `targets` — она автоматически применится к email_notifications всех jobs",
+    "Написать функцию с декоратором `@job_mutator` и указать её в `python: mutators:` в databricks.yml",
+    "Добавить email_notifications в `load_resources_from_current_package_module()` через аргумент defaults"
+  ],
+  "correct": "C",
+  "explanation": "Страница «Bundle configuration in Python»: мутатор — функция с @job_mutator вида add_email_notifications(bundle, job) -> Job. «Mutator functions have to be specified in `databricks.yml`» (секция python.mutators) и выполняются по порядку. «Job mutators are executed for every job defined in a bundle». Ловушка A: include лишь подключает дополнительные файлы конфигурации, он не дописывает поля в каждый job. B: переменная сама ничего не подставляет, пока её не сослались в каждом job. D такого аргумента в документации нет.\nЦель гайда: Implement scalable Python project structures for Declarative Automation Bundles (formerly Databricks Asset Bundles / DABs) to support modular development and CI/CD integration.",
+  "topic_en": "Section 1 · Developing Code (Bundles, Python)",
+  "question_en": "In a Declarative Automation Bundle, ~30 jobs are defined in Python (a `python:` section with `venv_path` and `resources: ['resources:load_resources']`). Every job must get a failure email notification without editing each definition. Which approach is documented?",
+  "options_en": [
+    "Add a `resources/*.yml` glob to `include:` with a shared email_notifications block",
+    "Define a `${var.alert_email}` variable in `targets` — it applies automatically to every job's email_notifications",
+    "Write a function decorated with `@job_mutator` and list it under `python: mutators:` in databricks.yml",
+    "Pass email_notifications to `load_resources_from_current_package_module()` through a defaults argument"
+  ],
+  "explanation_en": "«Bundle configuration in Python» page: a mutator is a @job_mutator function such as add_email_notifications(bundle, job) -> Job. «Mutator functions have to be specified in `databricks.yml`» (python.mutators) and run in order. «Job mutators are executed for every job defined in a bundle». Trap A: include only pulls in extra config files; it doesn't add fields to every job. B: a variable substitutes nothing unless each job references it. D: no such argument is documented.\nGuide objective: Implement scalable Python project structures for Declarative Automation Bundles (formerly Databricks Asset Bundles / DABs) to support modular development and CI/CD integration.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/dev-tools/bundles/python"
+  ]
+}

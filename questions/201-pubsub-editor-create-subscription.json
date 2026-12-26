@@ -1,0 +1,25 @@
+{
+  "id": "201-pubsub-editor-create-subscription",
+  "topic": "Раздел 2 · Data Ingestion & Acquisition (Pub/Sub)",
+  "question": "Стрим читает Google Pub/Sub: `spark.readStream.format(\"pubsub\")` с `subscriptionId=\"orders-dbx\"`, `topicId`, `projectId` и ключами service account из secrets. Подписки `orders-dbx` ещё нет; у service account есть только `roles/pubsub.viewer` и `roles/pubsub.subscriber`. Что нужно, чтобы стрим стартовал?",
+  "options": [
+    "Убрать subscriptionId — коннектор читает прямо из топика без подписки",
+    "Создать подписку заранее или выдать `roles/pubsub.editor` (или `roles/editor`): с ней стрим сам создаёт подписку",
+    "Выдать `roles/pubsub.publisher` — он нужен для подтверждения (ack) сообщений",
+    "Указать `.option(\"startingOffsets\", \"earliest\")`, чтобы коннектор создал подписку с начала топика"
+  ],
+  "correct": "B",
+  "explanation": "Страница «Subscribe to Google Pub/Sub»: обязательны viewer (проверить и получить подписку) и subscriber (читать данные), а необязательная роль pubsub.editor/editor «Enables creation of a subscription if one doesn't exist» (и включает deleteSubscriptionOnStreamStop). Пример кода тоже отмечает, что подписка создаётся, если её с таким ID ещё нет. Ловушка C: publisher среди нужных ролей не указан. A и D: чтение идёт через подписку, а startingOffsets — опция Kafka, а не Pub/Sub.\nЦель гайда: Develop data ingestion pipelines to ingest a variety of data formats, including Delta Lake, Parquet, JSON, Iceberg, CSV, and Binary from diverse sources such as message buses (Kafka, Kinesis, Pub/Sub) and cloud storage.",
+  "topic_en": "Section 2 · Data Ingestion & Acquisition (Pub/Sub)",
+  "question_en": "A stream reads Google Pub/Sub: `spark.readStream.format(\"pubsub\")` with `subscriptionId=\"orders-dbx\"`, `topicId`, `projectId` and service account keys from secrets. The `orders-dbx` subscription doesn't exist yet; the service account has only `roles/pubsub.viewer` and `roles/pubsub.subscriber`. What is needed for the stream to start?",
+  "options_en": [
+    "Remove subscriptionId — the connector reads straight from the topic without a subscription",
+    "Create the subscription beforehand or grant `roles/pubsub.editor` (or `roles/editor`): with it the stream creates the subscription itself",
+    "Grant `roles/pubsub.publisher` — it's needed to acknowledge messages",
+    "Set `.option(\"startingOffsets\", \"earliest\")` so the connector creates the subscription from the start of the topic"
+  ],
+  "explanation_en": "«Subscribe to Google Pub/Sub» page: viewer (check and retrieve the subscription) and subscriber (fetch data) are required, while the optional pubsub.editor/editor role «Enables creation of a subscription if one doesn't exist» (and enables deleteSubscriptionOnStreamStop). The code example also notes the subscription is created if none with that ID exists. Trap C: publisher isn't among the listed roles. A and D: reads go through a subscription, and startingOffsets is a Kafka option, not a Pub/Sub one.\nGuide objective: Develop data ingestion pipelines to ingest a variety of data formats, including Delta Lake, Parquet, JSON, Iceberg, CSV, and Binary from diverse sources such as message buses (Kafka, Kinesis, Pub/Sub) and cloud storage.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/connect/streaming/pub-sub"
+  ]
+}

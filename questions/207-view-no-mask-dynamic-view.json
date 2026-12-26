@@ -1,0 +1,26 @@
+{
+  "id": "207-view-no-mask-dynamic-view",
+  "topic": "Раздел 6 · Security & Compliance (anonymization)",
+  "question": "Аналитики читают представление `hr.v_employees`. Нужно обобщить дату рождения: группа `hr` видит полную `birth_date`, остальные — только год. Попытка `ALTER VIEW hr.v_employees ALTER COLUMN birth_date SET MASK ...` не работает. Что сделать?",
+  "options": [
+    "Сделать динамическое представление: `CASE WHEN is_account_group_member('hr') THEN birth_date ELSE year(birth_date) END` (или задать маску на базовой таблице)",
+    "Задать на представлении row filter вместо маски — фильтры строк на view поддерживаются",
+    "Создать SHALLOW CLONE таблицы с маской и выдать аналитикам доступ к клону",
+    "Выдать аналитикам SELECT на базовую таблицу и попросить использовать year(birth_date)"
+  ],
+  "correct": "A",
+  "explanation": "Страница о row filters и column masks: «You cannot apply row-level security or column masks to a view.» Для представлений используются динамические views, «typically gated by group-membership functions like `is_account_group_member()`»; страница is_member для групп уровня аккаунта в большинстве случаев рекомендует is_account_group_member. Ловушка B: запрет касается и row-level security. C: «Deep and shallow clones are not supported on tables that have row-level security or column masks.» D не обобщает данные вовсе.\nЦель гайда: Apply anonymization and pseudonymization methods — such as hashing, tokenization, suppression, and generalization — to confidential data (e.g., using column masks and related Unity Catalog features).",
+  "topic_en": "Section 6 · Security & Compliance (anonymization)",
+  "question_en": "Analysts read the view `hr.v_employees`. Birth dates must be generalized: the `hr` group sees the full `birth_date`, everyone else only the year. Trying `ALTER VIEW hr.v_employees ALTER COLUMN birth_date SET MASK ...` doesn't work. What should you do?",
+  "options_en": [
+    "Make a dynamic view: `CASE WHEN is_account_group_member('hr') THEN birth_date ELSE year(birth_date) END` (or set the mask on the base table)",
+    "Put a row filter on the view instead of a mask — row filters on views are supported",
+    "Create a SHALLOW CLONE of the masked table and grant analysts access to the clone",
+    "Grant analysts SELECT on the base table and ask them to use year(birth_date)"
+  ],
+  "explanation_en": "Row filters and column masks page: «You cannot apply row-level security or column masks to a view.» Views use dynamic views, «typically gated by group-membership functions like `is_account_group_member()`»; the is_member page recommends is_account_group_member for account-level groups in most cases. Trap B: the restriction covers row-level security too. C: «Deep and shallow clones are not supported on tables that have row-level security or column masks.» D doesn't generalize the data at all.\nGuide objective: Apply anonymization and pseudonymization methods — such as hashing, tokenization, suppression, and generalization — to confidential data (e.g., using column masks and related Unity Catalog features).",
+  "sources": [
+    "https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/",
+    "https://docs.databricks.com/aws/en/sql/language-manual/functions/is_member"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "206-cdf-timestamp-out-of-range",
+  "topic": "Раздел 5 · Cost & Performance (CDF)",
+  "question": "Ежечасный batch-job читает изменения: `SELECT * FROM table_changes('silver.orders', '<время прошлого запуска>')`. В часы, когда в таблицу ничего не записывали, запуск падает с ошибкой timestampGreaterThanLatestCommit. Как сделать, чтобы такие запуски просто обрабатывали 0 строк?",
+  "options": [
+    "Перейти на streaming-чтение с readChangeFeed — оно никогда не проверяет время старта",
+    "Указать startingVersion = 0, чтобы всегда читать всю историю изменений",
+    "Включить delta.enableChangeDataFeed повторно — это сбрасывает последний коммит",
+    "Выполнить `SET spark.databricks.delta.changeDataFeed.timestampOutOfRange.enabled = true`"
+  ],
+  "correct": "D",
+  "explanation": "Страница «Change data feed»: по умолчанию старт позже последнего коммита даёт ошибку timestampGreaterThanLatestCommit; с настройкой spark.databricks.delta.changeDataFeed.timestampOutOfRange.enabled (DBR 11.3 LTS+) «A starting version or timestamp beyond the last commit returns an empty result.» Ловушка B: чтение с версии 0 повторно обработает все изменения и вообще может упасть, если ранние файлы уже удалены VACUUM. A меняет архитектуру: при первом старте стрим отдаёт снимок таблицы как INSERT. C не имеет такого эффекта.\nЦель гайда: Apply Change Data Feed (CDF) to expose row-level changes (updates/deletes) for efficient incremental downstream processing.",
+  "topic_en": "Section 5 · Cost & Performance (CDF)",
+  "question_en": "An hourly batch job reads changes: `SELECT * FROM table_changes('silver.orders', '<previous run time>')`. In hours with no writes to the table, the run fails with timestampGreaterThanLatestCommit. How do you make such runs simply process 0 rows?",
+  "options_en": [
+    "Switch to a streaming read with readChangeFeed — it never checks the start time",
+    "Use startingVersion = 0 to always read the full change history",
+    "Re-enable delta.enableChangeDataFeed — it resets the latest commit",
+    "Run `SET spark.databricks.delta.changeDataFeed.timestampOutOfRange.enabled = true`"
+  ],
+  "explanation_en": "«Change data feed» page: by default a start beyond the latest commit raises timestampGreaterThanLatestCommit; with spark.databricks.delta.changeDataFeed.timestampOutOfRange.enabled (DBR 11.3 LTS+) «A starting version or timestamp beyond the last commit returns an empty result.» Trap B: reading from version 0 reprocesses every change and may fail if early files were removed by VACUUM. A changes the architecture: on first start the stream returns the table snapshot as INSERTs. C has no such effect.\nGuide objective: Apply Change Data Feed (CDF) to expose row-level changes (updates/deletes) for efficient incremental downstream processing.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/tables/features/change-data-feed"
+  ]
+}

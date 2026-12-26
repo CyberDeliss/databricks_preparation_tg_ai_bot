@@ -1,0 +1,26 @@
+{
+  "id": "205-managed-drop-recover-purge",
+  "topic": "Раздел 5 · Cost & Performance (UC managed tables)",
+  "question": "Команда работает с external-таблицами: после DROP TABLE файлы остаются в бакете, и для их удаления написан отдельный cleanup-job; при этом таблицы иногда удаляют по ошибке. Что изменится при переходе на Unity Catalog managed tables?",
+  "options": [
+    "Файлы удаляются сразу при DROP TABLE, поэтому восстановить таблицу через UNDROP нельзя",
+    "По умолчанию таблицу можно восстановить UNDROP в течение 7 дней, затем асинхронный purge сам удаляет файлы — cleanup-job не нужен",
+    "Файлы хранятся бессрочно, пока вручную не запущен VACUUM ... RETAIN 0 HOURS",
+    "UNDROP работает только для external-таблиц, а у managed файлы сразу переходят в корзину облака"
+  ],
+  "correct": "B",
+  "explanation": "Страница «Unity Catalog managed tables»: «By default, tables are recoverable for 7 days after being dropped», после чего «an asynchronous purge process deletes the underlying data files». Период настраивается на уровне catalog/schema (0 часов или 7–30 дней). Для external-таблиц «you must manually delete the files from your storage bucket». Ловушка A: немедленное удаление — только при периоде 0 часов, не по умолчанию. D неверно: UNDROP TABLE восстанавливает и managed, и external таблицы.\nЦель гайда: Explain how Unity Catalog managed tables, Predictive Optimization, and Liquid Clustering reduce operational and maintenance overhead for a given workload.",
+  "topic_en": "Section 5 · Cost & Performance (UC managed tables)",
+  "question_en": "A team uses external tables: after DROP TABLE the files stay in the bucket, and a separate cleanup job deletes them; tables are also sometimes dropped by mistake. What changes after moving to Unity Catalog managed tables?",
+  "options_en": [
+    "Files are deleted immediately on DROP TABLE, so the table can't be recovered with UNDROP",
+    "By default the table can be recovered with UNDROP for 7 days, then an asynchronous purge deletes the files itself — no cleanup job is needed",
+    "Files are kept indefinitely until VACUUM ... RETAIN 0 HOURS is run manually",
+    "UNDROP works only for external tables; managed files go straight to the cloud recycle bin"
+  ],
+  "explanation_en": "«Unity Catalog managed tables» page: «By default, tables are recoverable for 7 days after being dropped», after which «an asynchronous purge process deletes the underlying data files». The period is set at catalog/schema level (0 hours or 7–30 days). For external tables «you must manually delete the files from your storage bucket». Trap A: immediate deletion only happens with a 0-hour period, not by default. D is wrong: UNDROP TABLE recovers both managed and external tables.\nGuide objective: Explain how Unity Catalog managed tables, Predictive Optimization, and Liquid Clustering reduce operational and maintenance overhead for a given workload.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/tables/managed",
+    "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-undrop-table"
+  ]
+}

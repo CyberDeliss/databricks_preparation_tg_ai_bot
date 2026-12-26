@@ -1,0 +1,25 @@
+{
+  "id": "202-max-by-latest-status",
+  "topic": "Раздел 3 · Data Manipulation (aggregations)",
+  "question": "Таблица `events(customer_id, status STRING, event_ts TIMESTAMP)`. Нужно одним GROUP BY customer_id получить статус из самой поздней записи каждого клиента. Какое выражение это делает?",
+  "options": [
+    "`max(status)` вместе с `max(event_ts)` — они берутся из одной строки",
+    "`max_by(event_ts, status)`",
+    "`min_by(status, event_ts)`",
+    "`max_by(status, event_ts)`"
+  ],
+  "correct": "D",
+  "explanation": "max_by(expr, ordExpr) возвращает значение expr, «associated with the largest value of a second expression in a group» — т.е. status при наибольшем event_ts. Ловушка A: max(status) — независимый агрегат, вернёт лексикографически наибольший статус, а не статус последней записи. B перепутан порядок аргументов (вернёт event_ts при «наибольшем» статусе), C вернёт статус самой ранней записи. Учтите: при равных event_ts «the result is non-deterministic».\nЦель гайда: Apply advanced data transformations, including window functions, joins, and aggregations, using Spark SQL and PySpark to process large datasets.",
+  "topic_en": "Section 3 · Data Manipulation (aggregations)",
+  "question_en": "Table `events(customer_id, status STRING, event_ts TIMESTAMP)`. With a single GROUP BY customer_id you need the status from each customer's latest record. Which expression does it?",
+  "options_en": [
+    "`max(status)` together with `max(event_ts)` — both come from the same row",
+    "`max_by(event_ts, status)`",
+    "`min_by(status, event_ts)`",
+    "`max_by(status, event_ts)`"
+  ],
+  "explanation_en": "max_by(expr, ordExpr) returns the value of expr «associated with the largest value of a second expression in a group» — i.e. status at the largest event_ts. Trap A: max(status) is an independent aggregate and returns the lexicographically largest status, not the latest record's status. B swaps the arguments (returns event_ts at the \"largest\" status); C returns the earliest record's status. Note: with tied event_ts «the result is non-deterministic».\nGuide objective: Apply advanced data transformations, including window functions, joins, and aggregations, using Spark SQL and PySpark to process large datasets.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/sql/language-manual/functions/max_by"
+  ]
+}

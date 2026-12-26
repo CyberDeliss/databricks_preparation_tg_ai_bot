@@ -1,0 +1,25 @@
+{
+  "id": "203-variant-group-by-cast",
+  "topic": "Раздел 3 · Data Manipulation (VARIANT)",
+  "question": "Колонка `raw` имеет тип VARIANT. Запрос `SELECT raw:country, count(*) FROM events GROUP BY raw:country` завершается ошибкой. Как исправить?",
+  "options": [
+    "Привести значение к строке: `raw:country::STRING` в SELECT и GROUP BY",
+    "Заменить `raw:country` на `raw:['country']`",
+    "Использовать `try_variant_get(raw, '$.country', 'variant')`",
+    "Включить liquid clustering по колонке raw, чтобы группировка шла по кластерному ключу"
+  ],
+  "correct": "A",
+  "explanation": "Страница «Query variant data»: VARIANT «cannot be used for comparisons, grouping, ordering, and set operations». Выражение raw:country возвращает VARIANT, поэтому его нужно привести через :: или cast к поддерживаемому типу, например STRING. Ловушка B: синтаксис ['country'] — тот же путь, результат по-прежнему VARIANT. C с типом 'variant' тоже возвращает VARIANT. D невозможно: VARIANT «cannot be used for clustering keys».\nЦель гайда: Develop a model and query semi-structured data using the VARIANT data type and related functions (e.g., parse_json, variant_get).",
+  "topic_en": "Section 3 · Data Manipulation (VARIANT)",
+  "question_en": "Column `raw` is VARIANT. The query `SELECT raw:country, count(*) FROM events GROUP BY raw:country` fails. How do you fix it?",
+  "options_en": [
+    "Cast the value to a string: `raw:country::STRING` in SELECT and GROUP BY",
+    "Replace `raw:country` with `raw:['country']`",
+    "Use `try_variant_get(raw, '$.country', 'variant')`",
+    "Enable liquid clustering on raw so grouping uses the clustering key"
+  ],
+  "explanation_en": "«Query variant data» page: VARIANT «cannot be used for comparisons, grouping, ordering, and set operations». raw:country returns a VARIANT, so cast it with :: or cast to a supported type such as STRING. Trap B: ['country'] is the same path, the result is still VARIANT. C with type 'variant' also returns VARIANT. D is impossible: VARIANT columns «cannot be used for clustering keys».\nGuide objective: Develop a model and query semi-structured data using the VARIANT data type and related functions (e.g., parse_json, variant_get).",
+  "sources": [
+    "https://docs.databricks.com/aws/en/semi-structured/variant"
+  ]
+}
