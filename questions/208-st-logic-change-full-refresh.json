@@ -1,0 +1,25 @@
+{
+ "id": "208-st-logic-change-full-refresh",
+ "topic": "Раздел 1 · Developing Code (ST vs MV)",
+ "question": "В пайплайне streaming table `silver_users` читает append-only источник. Команда меняет определение: теперь пишется `UPPER(name)` вместо `LOWER(name)`. Что будет после следующего обычного (не full refresh) обновления?",
+ "options": [
+  "Все строки, включая старые, пересчитаются: streaming table заново применяет запрос ко всему источнику",
+  "Обновление упадёт: менять запрос streaming table нельзя без удаления таблицы",
+  "Только новые строки будут в верхнем регистре; старые останутся как есть — для их пересчёта нужен full refresh",
+  "Старые строки обновятся лениво при чтении через change data feed таблицы"
+ ],
+ "correct": "C",
+ "explanation": "Streaming tables «process inputs only once»: «Each input row is handled only once». Поэтому после смены логики «existing rows will not update to be uppercase, but new rows will be uppercase». Чтобы пересчитать историю, нужен full refresh: «To reprocess existing rows… a full refresh is required». Ловушка A описывает поведение materialized view, которое пересчитывается от входов; если каждая смена логики должна сразу касаться всей истории, это аргумент в пользу MV. Ошибки (B) нет — запрос можно менять.\nЦель гайда: Choose between a streaming table and a materialized view for a given latency, cost, and refresh requirement.",
+ "topic_en": "Section 1 · Developing Code (ST vs MV)",
+ "question_en": "In a pipeline, the streaming table `silver_users` reads an append-only source. The team changes its definition to write `UPPER(name)` instead of `LOWER(name)`. What happens after the next regular (not full refresh) update?",
+ "options_en": [
+  "All rows, including old ones, are recomputed: a streaming table re-applies its query to the whole source",
+  "The update fails: a streaming table's query cannot be changed without dropping the table",
+  "Only new rows are uppercase; old rows stay as they are — reprocessing them requires a full refresh",
+  "Old rows are updated lazily on read through the table's change data feed"
+ ],
+ "explanation_en": "Streaming tables «process inputs only once»: «Each input row is handled only once». So after the logic change «existing rows will not update to be uppercase, but new rows will be uppercase». Reprocessing history needs a full refresh: «To reprocess existing rows… a full refresh is required». Trap A describes a materialized view, which is computed from its inputs; if every logic change must apply to all history at once, that is an argument for an MV. There is no error (B) — the query can be changed.\nGuide objective: Choose between a streaming table and a materialized view for a given latency, cost, and refresh requirement.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/ldp/concepts/streaming-tables"
+ ]
+}

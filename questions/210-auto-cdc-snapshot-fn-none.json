@@ -1,0 +1,25 @@
+{
+ "id": "210-auto-cdc-snapshot-fn-none",
+ "topic": "Раздел 2 · Data Ingestion & Acquisition (AUTO CDC FROM SNAPSHOT)",
+ "question": "Исторические снимки таблицы лежат как файлы по датам. Инженер передаёт в `dp.create_auto_cdc_from_snapshot_flow(source=next_snapshot_and_version, ...)` Python-функцию. Как она должна себя вести?",
+ "options": [
+  "Возвращать все снимки сразу одним DataFrame с колонкой версии; AUTO CDC сам разобьёт их по версиям",
+  "Принимать номер пайплайн-апдейта и возвращать DataFrame без версии — порядок задаёт время чтения файла",
+  "Возвращать None при первом вызове, чтобы AUTO CDC инициализировал пустую целевую таблицу",
+  "Получать последнюю обработанную версию и возвращать кортеж (DataFrame, версия); вернуть None после хотя бы одного снимка — значит, снимков больше нет"
+ ],
+ "correct": "D",
+ "explanation": "Сигнатура функции — «lambda Any => Optional[(DataFrame, Any)]»; «The argument to the function is the most recently processed snapshot version». Версия во второй позиции кортежа задаёт «the logical order of the snapshot». После хотя бы одного снимка функция возвращает None, когда снимков больше нет. Ловушка C: «If the first invocation returns None, the pipeline update fails». Кроме того, тип версии должен совпадать с колонкой sequencing других AUTO CDC flows.\nЦель гайда: Configure incremental CDC pipelines using Lakeflow Pipelines with Delta or Iceberg as the target table format.",
+ "topic_en": "Section 2 · Data Ingestion & Acquisition (AUTO CDC FROM SNAPSHOT)",
+ "question_en": "Historical snapshots of a table are stored as files per date. The engineer passes a Python function to `dp.create_auto_cdc_from_snapshot_flow(source=next_snapshot_and_version, ...)`. How must it behave?",
+ "options_en": [
+  "Return all snapshots at once as one DataFrame with a version column; AUTO CDC splits them by version",
+  "Take the pipeline update number and return a DataFrame without a version — order comes from file read time",
+  "Return None on the first call so AUTO CDC initializes an empty target table",
+  "Receive the last processed version and return a tuple (DataFrame, version); returning None after at least one snapshot means no more snapshots"
+ ],
+ "explanation_en": "The function signature is «lambda Any => Optional[(DataFrame, Any)]»; «The argument to the function is the most recently processed snapshot version». The version in the second tuple position gives «the logical order of the snapshot». After at least one snapshot, the function returns None when no more snapshots are available. Trap C: «If the first invocation returns None, the pipeline update fails». Also, the version's data type must match the sequencing column of other AUTO CDC flows.\nGuide objective: Configure incremental CDC pipelines using Lakeflow Pipelines with Delta or Iceberg as the target table format.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/ldp/developer/ldp-python-ref-apply-changes-from-snapshot"
+ ]
+}

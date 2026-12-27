@@ -1,0 +1,25 @@
+{
+ "id": "211-count-null-filter-distinct",
+ "topic": "Раздел 3 · Data Manipulation (aggregations)",
+ "question": "Таблица `tab(col)` содержит значения NULL, 5, 5, 20. Что вернёт запрос `SELECT count(*), count(col), count(DISTINCT col) FILTER (WHERE col < 10) FROM tab`?",
+ "options": [
+  "4, 4, 2",
+  "4, 3, 1",
+  "3, 3, 2",
+  "4, 3, 2"
+ ],
+ "correct": "B",
+ "explanation": "count(*) учитывает и строки с NULL: «In case of * this includes those containing NULL» → 4. count(expr) «Counts all rows for which all exprN are not NULL» → 3. FILTER — «An optional boolean expression filtering the rows used for aggregation»: остаются 5 и 5, а DISTINCT даёт «the number of unique values» → 1. Ловушка D: без DISTINCT было бы 2 (как в примере документации `count(col) FILTER(WHERE col < 10)` → 2).\nЦель гайда: Apply advanced data transformations, including window functions, joins, and aggregations, using Spark SQL and PySpark to process large datasets.",
+ "topic_en": "Section 3 · Data Manipulation (aggregations)",
+ "question_en": "Table `tab(col)` holds the values NULL, 5, 5, 20. What does `SELECT count(*), count(col), count(DISTINCT col) FILTER (WHERE col < 10) FROM tab` return?",
+ "options_en": [
+  "4, 4, 2",
+  "4, 3, 1",
+  "3, 3, 2",
+  "4, 3, 2"
+ ],
+ "explanation_en": "count(*) also counts rows with NULL: «In case of * this includes those containing NULL» → 4. count(expr) «Counts all rows for which all exprN are not NULL» → 3. FILTER is «An optional boolean expression filtering the rows used for aggregation»: 5 and 5 remain, and DISTINCT gives «the number of unique values» → 1. Trap D: without DISTINCT it would be 2 (as in the docs example `count(col) FILTER(WHERE col < 10)` → 2).\nGuide objective: Apply advanced data transformations, including window functions, joins, and aggregations, using Spark SQL and PySpark to process large datasets.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/count"
+ ]
+}

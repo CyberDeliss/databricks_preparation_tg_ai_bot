@@ -1,0 +1,25 @@
+{
+ "id": "217-metric-view-many-to-many-join",
+ "topic": "Раздел 9 · Data Modeling (metric views)",
+ "question": "В metric view факт `orders` джойнится с `customer_tags` по `customer_id`, но у клиента бывает несколько тегов (many-to-many). Что произойдёт и как проектировать модель?",
+ "options": [
+  "Metric view размножит строки заказов по каждому тегу, и выручка удвоится",
+  "Создание metric view завершится ошибкой: many-to-many обнаруживается при валидации YAML",
+  "Будет выбрана первая подходящая строка из присоединяемой таблицы, поэтому join должен быть many-to-one (измерение уникально по ключу)",
+  "Metric view автоматически агрегирует теги в массив для каждого клиента"
+ ],
+ "correct": "C",
+ "explanation": "YAML-справочник: «The join must follow a many-to-one relationship», а «In cases of many-to-many, the first matching row from the joined dimension table is selected». Строки не размножаются (ловушка A), но тег берётся только из первой подходящей строки, поэтому измерение должно быть уникальным по ключу. Режим по умолчанию many_to_one «treats the joined table as a dimension lookup».\nЦель гайда: Design dimensional models for analytical workloads, leveraging Materialized Views for pre-computed aggregation and Unity Catalog Metric Views for governed, reusable metric definitions, to ensure efficient querying and aggregation.",
+ "topic_en": "Section 9 · Data Modeling (metric views)",
+ "question_en": "In a metric view, fact `orders` joins `customer_tags` on `customer_id`, but a customer can have several tags (many-to-many). What happens, and how should the model be designed?",
+ "options_en": [
+  "The metric view multiplies order rows per tag, and revenue doubles",
+  "Creating the metric view fails: many-to-many is detected during YAML validation",
+  "The first matching row from the joined table is selected, so the join must be many-to-one (the dimension is unique per key)",
+  "The metric view automatically aggregates tags into an array per customer"
+ ],
+ "explanation_en": "YAML reference: «The join must follow a many-to-one relationship», and «In cases of many-to-many, the first matching row from the joined dimension table is selected». Rows are not multiplied (trap A), but the tag comes only from the first matching row, so the dimension must be unique per key. The default many_to_one «treats the joined table as a dimension lookup».\nGuide objective: Design dimensional models for analytical workloads, leveraging Materialized Views for pre-computed aggregation and Unity Catalog Metric Views for governed, reusable metric definitions, to ensure efficient querying and aggregation.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/business-semantics/metric-views/yaml-reference"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "id": "212-event-log-user-action-audit",
+ "topic": "Раздел 4 · Monitoring & Alerting (event log)",
+ "question": "Ночью кто-то вручную запустил и остановил production-пайплайн. Нужно выяснить, кто это был, по event log пайплайна. Какой запрос подходит?",
+ "options": [
+  "Отфильтровать `event_type = 'flow_progress'` и взять `details:flow_progress.metrics.user_name`",
+  "Отфильтровать `event_type = 'cluster_resources'` и взять поле `origin.cluster_id` — по нему видно владельца",
+  "Отфильтровать `event_type = 'user_action'` и взять `details:user_action:action` и `details:user_action:user_name`",
+  "Event log не хранит пользователей; нужна только system.access.audit"
+ ],
+ "correct": "C",
+ "explanation": "Документация: «Events containing information about user actions have the event type user_action», а детали лежат «in the user_action object in the details field». Пример аудита выбирает timestamp, `details:user_action:action` и `details:user_action:user_name` (действия вроде START, CREATE). Ловушка A: flow_progress содержит метрики потоков (например, backlog), а не пользователя. Ловушка D неверна — user_action есть прямо в event log.\nЦель гайда: Use Apache Spark Declarative Pipelines event logs to monitor pipeline health and data quality.",
+ "topic_en": "Section 4 · Monitoring & Alerting (event log)",
+ "question_en": "At night someone manually started and stopped a production pipeline. You need to find out who it was from the pipeline's event log. Which query fits?",
+ "options_en": [
+  "Filter `event_type = 'flow_progress'` and take `details:flow_progress.metrics.user_name`",
+  "Filter `event_type = 'cluster_resources'` and take `origin.cluster_id` — it shows the owner",
+  "Filter `event_type = 'user_action'` and take `details:user_action:action` and `details:user_action:user_name`",
+  "The event log stores no users; only system.access.audit can help"
+ ],
+ "explanation_en": "Docs: «Events containing information about user actions have the event type user_action», with details stored «in the user_action object in the details field». The audit example selects timestamp, `details:user_action:action` and `details:user_action:user_name` (actions such as START, CREATE). Trap A: flow_progress holds flow metrics (e.g., backlog), not the user. Trap D is wrong — user_action is right in the event log.\nGuide objective: Use Apache Spark Declarative Pipelines event logs to monitor pipeline health and data quality.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/ldp/monitor-event-logs"
+ ]
+}

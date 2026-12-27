@@ -1,0 +1,25 @@
+{
+ "id": "209-if-else-upstream-disabled",
+ "topic": "Раздел 1 · Developing Code (Lakeflow Jobs If/else)",
+ "question": "В задании задача `check_rows` записывает task value `row_count`, а задача `If/else condition` сравнивает `{{tasks.check_rows.values.row_count}} > 0`. Для отладки инженер отключил (disable) задачу `check_rows` и запустил задание. Что произойдёт с задачей If/else?",
+ "options": [
+  "Задача If/else завершится с ошибкой (fail), потому что upstream-задача, дающая значение условия, отключена",
+  "Условие вычислится как false, и запустится ветка `check_rows (false)`",
+  "Задача If/else будет пропущена вместе со всеми зависимыми задачами, а запуск получит статус Succeeded",
+  "Отсутствующий task value заменится на 0, и условие `0 > 0` даст false"
+ ],
+ "correct": "A",
+ "explanation": "Страница If/else: «An If/else condition task fails if the upstream task that provides its condition value is disabled». Ловушка B: условие не вычисляется в false — задача падает. Для ветвления зависимые задачи выбирают `<task-name> (true)` или `<task-name> (false)` в поле Depends on; операнды — job/task-параметры или task values (число, строка, boolean).\nЦель гайда: Create Lakeflow Jobs that use control-flow operators such as If/Else conditions and For Each loops.",
+ "topic_en": "Section 1 · Developing Code (Lakeflow Jobs If/else)",
+ "question_en": "In a job, task `check_rows` sets the task value `row_count`, and an `If/else condition` task compares `{{tasks.check_rows.values.row_count}} > 0`. For debugging the engineer disabled the `check_rows` task and ran the job. What happens to the If/else task?",
+ "options_en": [
+  "The If/else task fails because the upstream task that provides its condition value is disabled",
+  "The condition evaluates to false and the `check_rows (false)` branch runs",
+  "The If/else task is skipped together with all dependents, and the run gets status Succeeded",
+  "The missing task value is replaced with 0, and the condition `0 > 0` yields false"
+ ],
+ "explanation_en": "If/else page: «An If/else condition task fails if the upstream task that provides its condition value is disabled». Trap B: the condition does not evaluate to false — the task fails. For branching, dependent tasks pick `<task-name> (true)` or `<task-name> (false)` in Depends on; operands are job/task parameters or task values (number, string, boolean).\nGuide objective: Create Lakeflow Jobs that use control-flow operators such as If/Else conditions and For Each loops.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/jobs/tasks/if-else"
+ ]
+}

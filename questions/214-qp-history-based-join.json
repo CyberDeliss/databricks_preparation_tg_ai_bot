@@ -1,0 +1,25 @@
+{
+ "id": "214-qp-history-based-join",
+ "topic": "Раздел 5 · Cost & Performance (query profile)",
+ "question": "Во вкладке Performance insights профиля запроса виден инсайт HISTORY_BASED_JOIN_STRATEGY с меткой Accelerated. Младший инженер хочет срочно добавить join hint. Что верно?",
+ "options": [
+  "Это предупреждение о перекосе данных: нужно применить key salting",
+  "Это значит, что статистики оптимизатора отсутствуют: нужно выполнить ANALYZE TABLE",
+  "Это ошибка планировщика: нужно отключить Photon для этого запроса",
+  "Это уже применённая оптимизация: Databricks выбрал стратегию join по измерениям прошлых запусков; действий не требуется"
+ ],
+ "correct": "D",
+ "explanation": "HISTORY_BASED_JOIN_STRATEGY: «Databricks optimized this query's join using measurements from previous runs of similar queries». Такие инсайты относятся к ускорениям, которые «Databricks already applied during query execution», и они «do not require action». Ловушка B — это другой инсайт, COVERAGE_STATS_OPTIMIZER (нет статистик для cost-based optimizer). A — инсайт DATA_SKEW.\nЦель гайда: Use the query profile to identify performance bottlenecks, such as data-skipping inefficiencies, join strategies, and shuffle operations.",
+ "topic_en": "Section 5 · Cost & Performance (query profile)",
+ "question_en": "The Performance insights tab of a query profile shows the HISTORY_BASED_JOIN_STRATEGY insight labeled Accelerated. A junior engineer wants to add a join hint right away. What is correct?",
+ "options_en": [
+  "It warns about data skew: apply key salting",
+  "It means optimizer statistics are missing: run ANALYZE TABLE",
+  "It is a planner error: disable Photon for this query",
+  "It is an optimization already applied: Databricks chose the join strategy from measurements of past runs; no action is needed"
+ ],
+ "explanation_en": "HISTORY_BASED_JOIN_STRATEGY: «Databricks optimized this query's join using measurements from previous runs of similar queries». Such insights describe accelerations that «Databricks already applied during query execution», and they «do not require action». Trap B is a different insight, COVERAGE_STATS_OPTIMIZER (missing cost-based optimizer statistics). A is the DATA_SKEW insight.\nGuide objective: Use the query profile to identify performance bottlenecks, such as data-skipping inefficiencies, join strategies, and shuffle operations.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/sql/user/queries/performance-insights"
+ ]
+}

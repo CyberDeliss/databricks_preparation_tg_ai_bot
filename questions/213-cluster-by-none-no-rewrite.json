@@ -1,0 +1,25 @@
+{
+ "id": "213-cluster-by-none-no-rewrite",
+ "topic": "Раздел 5 · Cost & Performance (liquid clustering)",
+ "question": "Таблица с liquid clustering по `customer_id` больше не фильтруется по этой колонке, и команда выполняет `ALTER TABLE events CLUSTER BY NONE`. Что происходит с уже кластеризованными данными?",
+ "options": [
+  "Данные не переписываются: существующие файлы остаются как есть, а будущие OPTIMIZE просто перестают использовать ключи кластеризации",
+  "Команда сразу переписывает всю таблицу без кластеризации, как OPTIMIZE FULL",
+  "Команда недопустима: liquid clustering нельзя отключить, только сменить ключи",
+  "Таблица автоматически переходит на партиционирование по прежнему ключу кластеризации"
+ ],
+ "correct": "A",
+ "explanation": "Страница о liquid clustering: «Setting cluster keys to NONE does not rewrite clustered data». Уже записанные данные остаются, но дальнейшие OPTIMIZE не используют ключи кластеризации. Ловушка B: полная перезапись — это OPTIMIZE FULL при смене ключей, а не CLUSTER BY NONE. D неверно: clustering несовместим с партиционированием, и автоматического перехода нет.\nЦель гайда: Choose the appropriate Delta optimization technique (deletion vectors, Liquid Clustering, CLUSTER BY AUTO) for a given table access pattern.",
+ "topic_en": "Section 5 · Cost & Performance (liquid clustering)",
+ "question_en": "A table liquid-clustered by `customer_id` is no longer filtered on that column, and the team runs `ALTER TABLE events CLUSTER BY NONE`. What happens to the already clustered data?",
+ "options_en": [
+  "No data is rewritten: existing files stay as they are, and future OPTIMIZE runs just stop using clustering keys",
+  "The command immediately rewrites the whole table without clustering, like OPTIMIZE FULL",
+  "The command is not allowed: liquid clustering cannot be turned off, only its keys changed",
+  "The table automatically switches to partitioning by the former clustering key"
+ ],
+ "explanation_en": "Liquid clustering page: «Setting cluster keys to NONE does not rewrite clustered data». Existing data stays, but further OPTIMIZE runs don't use clustering keys. Trap B: a full rewrite is OPTIMIZE FULL after changing keys, not CLUSTER BY NONE. D is wrong: clustering is not compatible with partitioning, and there is no automatic switch.\nGuide objective: Choose the appropriate Delta optimization technique (deletion vectors, Liquid Clustering, CLUSTER BY AUTO) for a given table access pattern.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/tables/clustering"
+ ]
+}

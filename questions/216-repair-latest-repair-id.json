@@ -1,0 +1,25 @@
+{
+ "id": "216-repair-latest-repair-id",
+ "topic": "Раздел 8 · Debugging & Deploying (job repair)",
+ "question": "Скрипт через Jobs API (`jobs/runs/repair`) уже один раз чинил run 123. Задача снова упала, и скрипт повторно вызывает repair для того же run с `rerun_all_failed_tasks: true`. Что нужно передать?",
+ "options": [
+  "`latest_repair_id` — он не нужен при первом repair, но обязателен при последующих repair того же run",
+  "`rerun_tasks` со списком всех задач вместе с `rerun_all_failed_tasks`, иначе повторный repair не сработает",
+  "Новый `run_id`, потому что repair можно выполнить для run только один раз",
+  "Ничего дополнительно: повторный repair идентичен первому"
+ ],
+ "correct": "A",
+ "explanation": "В описании repair API latest_repair_id «is not required when repairing a run for the first time» и «must be provided on subsequent requests to repair the same run». Ловушка B: «Only one of rerun_tasks or rerun_all_failed_tasks can be used». Для перезапуска зависимых задач есть rerun_dependent_tasks, его можно сочетать с rerun_all_failed_tasks. Run должен быть running или terminated.\nЦель гайда: Analyze the errors and remediate the failed job runs with job repairs and parameter overrides.",
+ "topic_en": "Section 8 · Debugging & Deploying (job repair)",
+ "question_en": "A script already repaired run 123 once via the Jobs API (`jobs/runs/repair`). The task failed again, and the script calls repair for the same run with `rerun_all_failed_tasks: true`. What must it pass?",
+ "options_en": [
+  "`latest_repair_id` — it's not required for the first repair but must be provided on subsequent repairs of the same run",
+  "`rerun_tasks` listing all tasks together with `rerun_all_failed_tasks`, otherwise the second repair fails",
+  "A new `run_id`, because a run can be repaired only once",
+  "Nothing extra: a second repair is identical to the first"
+ ],
+ "explanation_en": "In the repair API, latest_repair_id «is not required when repairing a run for the first time» and «must be provided on subsequent requests to repair the same run». Trap B: «Only one of rerun_tasks or rerun_all_failed_tasks can be used». To re-run dependent tasks there is rerun_dependent_tasks, which can be combined with rerun_all_failed_tasks. The run must be running or terminated.\nGuide objective: Analyze the errors and remediate the failed job runs with job repairs and parameter overrides.",
+ "sources": [
+  "https://docs.databricks.com/api/jobs/v2/repair.md"
+ ]
+}

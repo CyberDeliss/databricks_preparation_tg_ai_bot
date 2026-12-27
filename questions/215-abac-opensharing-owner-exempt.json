@@ -1,0 +1,26 @@
+{
+ "id": "215-abac-opensharing-owner-exempt",
+ "topic": "Раздел 6 · Security & Compliance (ABAC)",
+ "question": "Таблица `sales.orders` защищена ABAC-политикой с маской колонки `email`. Провайдер хочет поделиться таблицей с партнёром через OpenSharing. Что верно?",
+ "options": [
+  "Поделиться можно всегда; политика автоматически применится к получателю, и он увидит маскированный email",
+  "Поделиться можно, только если владелец share исключён из политики; при этом политика не управляет доступом получателя",
+  "Таблицы с ABAC-политиками нельзя делиться никак — нужно сначала удалить политику",
+  "Поделиться можно, только если получатель добавлен в EXCEPT политики"
+ ],
+ "correct": "B",
+ "explanation": "Требования ABAC: такая таблица «can only be shared through OpenSharing if the share owner is exempt from the policy», и «The policy doesn't govern the recipient's access». Значит, получатель не увидит маску — ловушка A. C неверно: для табличных (не ABAC) row filters и column masks провайдер делиться не может, а для ABAC — при исключении владельца share.\nЦель гайда: Apply attribute-based access control (ABAC) policies with governed tags to enforce row filters and column masks at scale.",
+ "topic_en": "Section 6 · Security & Compliance (ABAC)",
+ "question_en": "Table `sales.orders` is protected by an ABAC policy that masks the `email` column. The provider wants to share it with a partner via OpenSharing. What is correct?",
+ "options_en": [
+  "Sharing always works; the policy automatically applies to the recipient, who sees the masked email",
+  "Sharing works only if the share owner is exempt from the policy; the policy then doesn't govern the recipient's access",
+  "Tables with ABAC policies cannot be shared at all — remove the policy first",
+  "Sharing works only if the recipient is added to the policy's EXCEPT clause"
+ ],
+ "explanation_en": "ABAC requirements: such a table «can only be shared through OpenSharing if the share owner is exempt from the policy», and «The policy doesn't govern the recipient's access». So the recipient won't see the mask — trap A. C is wrong: providers can't share tables with table-level (non-ABAC) row filters or column masks, but ABAC-governed ones are allowed when the share owner is exempt.\nGuide objective: Apply attribute-based access control (ABAC) policies with governed tags to enforce row filters and column masks at scale.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/requirements",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/"
+ ]
+}
