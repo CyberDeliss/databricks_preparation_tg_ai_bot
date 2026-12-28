@@ -1,0 +1,25 @@
+{
+ "id": "218-checkpoint-add-filter-allowed",
+ "topic": "Раздел 1 · Developing Code (Structured Streaming)",
+ "question": "Стриминговый запрос читает Kafka-топик `orders`, делает `groupBy(\"region\").count()` и пишет в Delta с `checkpointLocation`. Нужно внести одно изменение и перезапустить запрос с ТЕМ ЖЕ чекпойнтом. Какое изменение документация называет допустимым?",
+ "options": [
+  "Добавить второй ключ группировки: `groupBy(\"region\", \"country\")`",
+  "Переподписать источник с топика `orders` на `orders_v2`",
+  "Добавить фильтр `.where(\"amount > 0\")` перед агрегацией и опцию `maxOffsetsPerTrigger`",
+  "Добавить в агрегацию `sum(\"amount\")` рядом с `count()`"
+ ],
+ "correct": "C",
+ "explanation": "Страница «Structured Streaming checkpoints»: «Addition / deletion of filters is allowed», и «Addition, deletion, and modification of rate limits is allowed» (пример — `maxOffsetsPerTrigger` для Kafka). Самая заманчивая ловушка — «мелкая» правка агрегации (A или D): для streaming aggregation запрещена «Any change in number or type of grouping keys» или агрегатов, ведь их схема хранится в state. Смена топика (B) тоже: «Changes to subscribed articles and files are generally not allowed». Недопустимое изменение означает, что перезапуск «is likely to fail with unpredictable errors».\nЦель гайда: Apply Structured Streaming stateful-processing semantics, including watermarks, output modes, foreachBatch, and checkpoints for fault-tolerant exactly-once state recovery.",
+ "topic_en": "Section 1 · Developing Code (Structured Streaming)",
+ "question_en": "A streaming query reads Kafka topic `orders`, does `groupBy(\"region\").count()` and writes to Delta with a `checkpointLocation`. You must make one change and restart the query with the SAME checkpoint. Which change do the docs call allowed?",
+ "options_en": [
+  "Add a second grouping key: `groupBy(\"region\", \"country\")`",
+  "Re-subscribe the source from topic `orders` to `orders_v2`",
+  "Add a filter `.where(\"amount > 0\")` before the aggregation and the `maxOffsetsPerTrigger` option",
+  "Add `sum(\"amount\")` to the aggregation next to `count()`"
+ ],
+ "explanation_en": "Page «Structured Streaming checkpoints»: «Addition / deletion of filters is allowed», and «Addition, deletion, and modification of rate limits is allowed» (e.g. `maxOffsetsPerTrigger` for Kafka). The most tempting trap is a \"small\" aggregation edit (A or D): for streaming aggregation «Any change in number or type of grouping keys» or aggregates is not allowed, because their schema lives in state. Changing the topic (B) too: «Changes to subscribed articles and files are generally not allowed». A not-allowed change means the restart «is likely to fail with unpredictable errors».\nGuide objective: Apply Structured Streaming stateful-processing semantics, including watermarks, output modes, foreachBatch, and checkpoints for fault-tolerant exactly-once state recovery.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/structured-streaming/checkpoints"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "id": "224-mask-null-keeps-digits",
+ "topic": "Раздел 6 · Security & Compliance (anonymization)",
+ "question": "В столбце `code` значения вида `AB-1234-cd`. Для аналитиков в column mask нужно скрыть буквы, но оставить цифры и дефисы: `XX-1234-xx`. Какой вызов встроенной функции `mask` это даёт?",
+ "options": [
+  "`mask(code)` — по умолчанию цифры не маскируются",
+  "`mask(code, 'X', 'x', 'n', '-')`",
+  "`mask(code, 'XX', 'xx')` — по символу замены на каждую букву",
+  "`mask(code, 'X', 'x', NULL)` — NULL для digitChar оставляет цифры как есть"
+ ],
+ "correct": "D",
+ "explanation": "Страница «mask function»: для digitChar «The default is `'n'`», поэтому `mask(code)` даст `XX-nnnn-xx` — ловушка A. Передача NULL вместо символа оставляет этот класс символов без маскирования; для otherChar «The default is `NULL`, which leaves these characters unmasked», поэтому дефисы сохранятся. B заменит цифры на `n`. C падает: замена должна быть одним символом, иначе `DATATYPE_MISMATCH.INPUT_SIZE_NOT_ONE`.\nЦель гайда: Apply anonymization and pseudonymization methods — such as hashing, tokenization, suppression, and generalization — to confidential data (e.g., using column masks and related Unity Catalog features).",
+ "topic_en": "Section 6 · Security & Compliance (anonymization)",
+ "question_en": "Column `code` holds values like `AB-1234-cd`. In a column mask for analysts you must hide letters but keep digits and hyphens: `XX-1234-xx`. Which call of the built-in `mask` function gives this?",
+ "options_en": [
+  "`mask(code)` — digits are not masked by default",
+  "`mask(code, 'X', 'x', 'n', '-')`",
+  "`mask(code, 'XX', 'xx')` — one replacement character per letter",
+  "`mask(code, 'X', 'x', NULL)` — NULL for digitChar leaves digits as they are"
+ ],
+ "explanation_en": "Page «mask function»: for digitChar «The default is `'n'`», so `mask(code)` yields `XX-nnnn-xx` — trap A. Passing NULL for a character leaves that class unmasked; for otherChar «The default is `NULL`, which leaves these characters unmasked», so hyphens stay. B replaces digits with `n`. C fails: a replacement must be a single character, otherwise `DATATYPE_MISMATCH.INPUT_SIZE_NOT_ONE`.\nGuide objective: Apply anonymization and pseudonymization methods — such as hashing, tokenization, suppression, and generalization — to confidential data (e.g., using column masks and related Unity Catalog features).",
+ "sources": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/mask"
+ ]
+}

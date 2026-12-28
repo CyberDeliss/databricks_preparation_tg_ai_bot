@@ -1,0 +1,25 @@
+{
+ "id": "226-bundle-permissions-precedence",
+ "topic": "Раздел 8 · Debugging & Deploying (Bundles)",
+ "question": "В `databricks.yml` на верхнем уровне задано `permissions: [{group_name: analysts, level: CAN_VIEW}]`. У ресурса job `nightly` в своём блоке `permissions` указано `analysts: CAN_RUN`; у pipeline `ingest` своих permissions нет. Какие права получит группа analysts после `bundle deploy`?",
+ "options": [
+  "CAN_VIEW на всех ресурсах: верхний уровень переопределяет ресурсный",
+  "Ошибку деплоя: для одного principal нельзя задавать права на двух уровнях",
+  "CAN_RUN на `nightly` (ресурсный уровень для этого principal имеет приоритет) и CAN_VIEW на `ingest` (верхний уровень применяется ко всем поддерживаемым ресурсам)",
+  "CAN_RUN на `nightly` и никаких прав на `ingest`: верхний уровень действует только на jobs"
+ ],
+ "correct": "C",
+ "explanation": "Страница «Set permissions for resources in Declarative Automation Bundles»: верхнеуровневые права применяются «to all supported resources defined in `resources`», значит `ingest` получит CAN_VIEW (ловушка D неверна). Если ресурс задаёт собственное право для того же principal, бандл «ignores any top-level permissions» для него на этом ресурсе — поэтому на `nightly` будет CAN_RUN, а не CAN_VIEW (ловушка A). Верхний уровень допускает только `CAN_VIEW`, `CAN_MANAGE` и `CAN_RUN`.\nЦель гайда: Deploy Databricks resources using Declarative Automation Bundles (formerly Databricks Asset Bundles).",
+ "topic_en": "Section 8 · Debugging & Deploying (Bundles)",
+ "question_en": "In `databricks.yml` the top level sets `permissions: [{group_name: analysts, level: CAN_VIEW}]`. Job `nightly` has its own `permissions` block with `analysts: CAN_RUN`; pipeline `ingest` has no permissions of its own. What will the analysts group get after `bundle deploy`?",
+ "options_en": [
+  "CAN_VIEW on all resources: the top level overrides the resource level",
+  "A deploy error: one principal cannot have permissions at two levels",
+  "CAN_RUN on `nightly` (the resource level for that principal takes precedence) and CAN_VIEW on `ingest` (the top level applies to all supported resources)",
+  "CAN_RUN on `nightly` and no permissions on `ingest`: the top level applies only to jobs"
+ ],
+ "explanation_en": "Page «Set permissions for resources in Declarative Automation Bundles»: top-level permissions apply «to all supported resources defined in `resources`», so `ingest` gets CAN_VIEW (trap D is wrong). If a resource defines its own permission for the same principal, the bundle «ignores any top-level permissions» for it on that resource — so `nightly` gets CAN_RUN, not CAN_VIEW (trap A). The top level allows only `CAN_VIEW`, `CAN_MANAGE` and `CAN_RUN`.\nGuide objective: Deploy Databricks resources using Declarative Automation Bundles (formerly Databricks Asset Bundles).",
+ "sources": [
+  "https://docs.databricks.com/aws/en/dev-tools/bundles/permissions"
+ ]
+}

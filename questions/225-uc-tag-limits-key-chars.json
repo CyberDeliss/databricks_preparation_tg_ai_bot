@@ -1,0 +1,25 @@
+{
+ "id": "225-uc-tag-limits-key-chars",
+ "topic": "Раздел 7 · Data Governance (tags)",
+ "question": "Скрипт каталогизации навешивает на одну таблицу 60 тегов с ключами вида `owner.team` и `retention:days`. Скрипт падает. Что из перечисленного соответствует ограничениям Unity Catalog?",
+ "options": [
+  "Ограничений на число тегов нет; ошибка из-за того, что ключ длиннее 32 символов",
+  "На один securable-объект можно назначить максимум 50 тегов, а символы `.` и `:` (как и `, - = /`) запрещены в ключах тегов",
+  "Теги разрешены только на каталогах и схемах; таблицы наследуют их автоматически",
+  "Точки в ключах разрешены, но значение тега должно быть не длиннее 16 символов"
+ ],
+ "correct": "B",
+ "explanation": "Страница «Apply tags to Unity Catalog securable objects»: «You can assign a maximum of 50 tags to a single securable object», а запрещённые в ключах символы — `. , - = / :`. Длины ключа и значения ограничены 256 символами: «The maximum length of a tag key is 256 characters» — поэтому A и D неверны. Ловушка C: теги ставятся и на таблицы, и на столбцы; наследование вниз есть, но «tags don't inherit to the column level».\nЦель гайда: Demonstrate understanding of Unity Catalog tags and comments as mechanisms for adding metadata to securable objects to improve data discoverability.",
+ "topic_en": "Section 7 · Data Governance (tags)",
+ "question_en": "A cataloging script puts 60 tags on one table with keys like `owner.team` and `retention:days`. The script fails. Which statement matches Unity Catalog limits?",
+ "options_en": [
+  "There is no limit on the number of tags; the error is because a key is longer than 32 characters",
+  "A securable object can have at most 50 tags, and `.` and `:` (as well as `, - = /`) are not allowed in tag keys",
+  "Tags are allowed only on catalogs and schemas; tables inherit them automatically",
+  "Dots in keys are allowed, but a tag value must be at most 16 characters"
+ ],
+ "explanation_en": "Page «Apply tags to Unity Catalog securable objects»: «You can assign a maximum of 50 tags to a single securable object», and the characters not allowed in keys are `. , - = / :`. Key and value lengths are capped at 256: «The maximum length of a tag key is 256 characters» — so A and D are wrong. Trap C: tags can be applied to tables and columns too; downward inheritance exists, but «tags don't inherit to the column level».\nGuide objective: Demonstrate understanding of Unity Catalog tags and comments as mechanisms for adding metadata to securable objects to improve data discoverability.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/database-objects/tags"
+ ]
+}

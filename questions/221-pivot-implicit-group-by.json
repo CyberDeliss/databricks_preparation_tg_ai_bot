@@ -1,0 +1,25 @@
+{
+ "id": "221-pivot-implicit-group-by",
+ "topic": "Раздел 3 · Data Manipulation (aggregations)",
+ "question": "Таблица `sales(year, region, quarter, amount)`. Запрос `SELECT * FROM sales PIVOT (sum(amount) FOR quarter IN (1 AS q1, 2 AS q2, 3 AS q3, 4 AS q4))` возвращает несколько строк на каждый год, а аналитику нужна одна строка на год с суммой по всем регионам. Почему так и как исправить?",
+ "options": [
+  "PIVOT не группирует сам: нужно добавить `GROUP BY year` после PIVOT",
+  "Столбцы входа, не упомянутые в агрегате и в FOR, становятся столбцами группировки — `region` нужно убрать из входа подзапросом `SELECT year, quarter, amount FROM sales`",
+  "Значения IN должны быть подзапросом `IN (SELECT DISTINCT quarter FROM sales)`, тогда строки схлопнутся",
+  "Нужно заменить `sum` на `sum(DISTINCT amount)`, иначе строки дублируются"
+ ],
+ "correct": "B",
+ "explanation": "Страница «PIVOT clause»: столбцы входа, не названные ни в агрегатной функции, ни в списке FOR, — «These columns are grouping columns». Поэтому `region` неявно группирует результат: строка на (year, region). Чтобы агрегировать по региону, «the column must be removed from the input» — пример на странице делает это подзапросом. Ловушка C невозможна: «Pivot values must be literals», иначе ошибка `NON_LITERAL_PIVOT_VALUES`. Добавление GROUP BY (A) не нужно — группировка уже неявная.\nЦель гайда: Apply advanced data transformations, including window functions, joins, and aggregations, using Spark SQL and PySpark to process large datasets.",
+ "topic_en": "Section 3 · Data Manipulation (aggregations)",
+ "question_en": "Table `sales(year, region, quarter, amount)`. The query `SELECT * FROM sales PIVOT (sum(amount) FOR quarter IN (1 AS q1, 2 AS q2, 3 AS q3, 4 AS q4))` returns several rows per year, but the analyst needs one row per year summed over all regions. Why, and how to fix it?",
+ "options_en": [
+  "PIVOT does not group by itself: add `GROUP BY year` after PIVOT",
+  "Input columns not named in the aggregate or in FOR become grouping columns — remove `region` from the input with a subquery `SELECT year, quarter, amount FROM sales`",
+  "The IN values should be a subquery `IN (SELECT DISTINCT quarter FROM sales)`, then the rows collapse",
+  "Replace `sum` with `sum(DISTINCT amount)`, otherwise rows are duplicated"
+ ],
+ "explanation_en": "Page «PIVOT clause»: input columns named in neither the aggregate nor the FOR list — «These columns are grouping columns». So `region` implicitly groups the result: one row per (year, region). To aggregate across region, «the column must be removed from the input» — the page's example does it with a subquery. Trap C is impossible: «Pivot values must be literals», otherwise `NON_LITERAL_PIVOT_VALUES`. Adding GROUP BY (A) is not needed — grouping is already implicit.\nGuide objective: Apply advanced data transformations, including window functions, joins, and aggregations, using Spark SQL and PySpark to process large datasets.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-pivot"
+ ]
+}

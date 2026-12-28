@@ -1,0 +1,25 @@
+{
+ "id": "222-table-lineage-read-only",
+ "topic": "Раздел 4 · Monitoring & Alerting (system tables)",
+ "question": "Аудитор просит список ноутбуков и джобов, которые за последние 6 месяцев читали `prod.sales.orders`, включая разовые чтения, которые никуда не писали. Как это получить?",
+ "options": [
+  "Никак: lineage-таблицы фиксируют только записи (writes) пайплайнов, чтения не попадают",
+  "Никак: lineage system tables хранят только 30 дней, 6 месяцев недоступны",
+  "`system.access.table_lineage` с `source_table_full_name = 'prod.sales.orders'`, брать `entity_type`/`entity_id`; разовое чтение — строка с непустым source и `target_type IS NULL`",
+  "`system.access.column_lineage`: чтения без записи фиксируются только там"
+ ],
+ "correct": "C",
+ "explanation": "«Lineage system tables reference»: table lineage содержит «a record for each read or write event», а чтение без записи определяется так: «The source type is not null, but target type is null». `entity_type` (NOTEBOOK, JOB, PIPELINE…) и `entity_id` указывают, кто читал. Ловушка B неверна: таблицы «retain a rolling 395-day window of data by default». Учтите оговорку: это «a subset of all read/write events» — lineage пишется, только когда его можно вывести.\nЦель гайда: Use Databricks system tables (billing, compute, access, lakeflow) for cost analysis, auditing, and workload monitoring.",
+ "topic_en": "Section 4 · Monitoring & Alerting (system tables)",
+ "question_en": "An auditor asks for the notebooks and jobs that read `prod.sales.orders` in the last 6 months, including one-off reads that wrote nowhere. How do you get this?",
+ "options_en": [
+  "Impossible: lineage tables record only pipeline writes, reads are not captured",
+  "Impossible: lineage system tables keep only 30 days, 6 months are unavailable",
+  "`system.access.table_lineage` with `source_table_full_name = 'prod.sales.orders'`, taking `entity_type`/`entity_id`; a one-off read is a row with a non-null source and `target_type IS NULL`",
+  "`system.access.column_lineage`: reads without a write are recorded only there"
+ ],
+ "explanation_en": "«Lineage system tables reference»: table lineage holds «a record for each read or write event», and a read-only event is identified as «The source type is not null, but target type is null». `entity_type` (NOTEBOOK, JOB, PIPELINE…) and `entity_id` tell who read it. Trap B is wrong: the tables «retain a rolling 395-day window of data by default». Mind the caveat: this is «a subset of all read/write events» — lineage is recorded only when it can be inferred.\nGuide objective: Use Databricks system tables (billing, compute, access, lakeflow) for cost analysis, auditing, and workload monitoring.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/admin/system-tables/lineage"
+ ]
+}

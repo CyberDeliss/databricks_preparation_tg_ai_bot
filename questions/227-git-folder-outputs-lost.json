@@ -1,0 +1,25 @@
+{
+ "id": "227-git-folder-outputs-lost",
+ "topic": "Раздел 8 · Debugging & Deploying (Git folders)",
+ "question": "В Databricks Git folder инженер сделал pull ветки, где менялся код ноутбука, и все выводы ячеек и графики в ноутбуке исчезли. Команда хочет, чтобы визуализации сохранялись в репозитории. Что верно?",
+ "options": [
+  "Это ожидаемо: Git-операции, меняющие исходный код ноутбука, сбрасывают его состояние вместе с выводами; чтобы сохранить визуализации, коммитьте ноутбук с выводами (формат `.ipynb`)",
+  "Выводы потерялись из-за лимита 1 GB на рабочую ветку; нужно уменьшить репозиторий",
+  "Нужно добавить выводы в `.gitignore`, и они перестанут сбрасываться при pull",
+  "Source-формат ноутбуков всегда коммитит выводы и дашборды; это сбой, его надо вернуть через историю ревизий"
+ ],
+ "correct": "A",
+ "explanation": "Страница «Databricks Git folder limits and reference»: «Git operations that alter notebook source code result in loss of notebook state, including cell outputs». Чтобы сохранить данные визуализаций, «commit the notebook with outputs»; при этом «Databricks source format notebooks don't store dashboard information», поэтому нужен `.ipynb` — ловушка D неверна. `.gitignore` (C) влияет только на неотслеживаемые файлы, а лимит 1 GB на рабочую ветку (B) к потере выводов отношения не имеет.\nЦель гайда: Configure Git-based CI/CD workflows using Databricks Git folders (formerly Repos) to deploy notebooks and code.",
+ "topic_en": "Section 8 · Debugging & Deploying (Git folders)",
+ "question_en": "In a Databricks Git folder an engineer pulled a branch that changed a notebook's code, and all cell outputs and charts in the notebook disappeared. The team wants visualizations kept in the repository. What is true?",
+ "options_en": [
+  "This is expected: Git operations that change notebook source reset its state, outputs included; to keep visualizations, commit the notebook with outputs (`.ipynb` format)",
+  "The outputs were lost because of the 1 GB working-branch limit; shrink the repository",
+  "Add the outputs to `.gitignore` and they will stop being reset on pull",
+  "Source-format notebooks always commit outputs and dashboards; this is a glitch, restore it from revision history"
+ ],
+ "explanation_en": "Page «Databricks Git folder limits and reference»: «Git operations that alter notebook source code result in loss of notebook state, including cell outputs». To keep visualization data, «commit the notebook with outputs»; and «Databricks source format notebooks don't store dashboard information», so `.ipynb` is needed — trap D is wrong. `.gitignore` (C) affects only untracked files, and the 1 GB working-branch limit (B) has nothing to do with lost outputs.\nGuide objective: Configure Git-based CI/CD workflows using Databricks Git folders (formerly Repos) to deploy notebooks and code.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/repos/limits"
+ ]
+}

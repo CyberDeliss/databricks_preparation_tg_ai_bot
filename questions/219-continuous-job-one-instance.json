@@ -1,0 +1,25 @@
+{
+ "id": "219-continuous-job-one-instance",
+ "topic": "Раздел 1 · Developing Code (Lakeflow Jobs triggers)",
+ "question": "Задача Lakeflow Job с бесконечным стримингом должна работать 24/7, поэтому у джоба выбран триггер Continuous. Инженер беспокоится о простоях после падений. Что верно для continuous-джоба?",
+ "options": [
+  "Одновременно может работать только один запуск; после падения новый запуск стартует автоматически с экспоненциально растущей задержкой, без лимита на число повторов",
+  "Чтобы не было простоя, нужно задать max concurrent runs = 2: второй запуск подхватит работу при падении первого",
+  "Continuous — это cron раз в минуту; после трёх подряд неудачных запусков джоб ставится на паузу",
+  "После падения джоб останавливается до ручного Run now; автоматический перезапуск есть только у Lakeflow pipelines"
+ ],
+ "correct": "A",
+ "explanation": "Страница «Run jobs continuously»: «There can be only one running instance of a continuous job», поэтому вариант B невозможен. Повторы после сбоев идут с экспоненциальной задержкой, и есть «no limit on the number of retries for a continuous job» — так что пауза после трёх неудач (C) и ручной перезапуск (D) неверны. Между завершением одного запуска и стартом нового есть задержка, которая «should be less than 60 seconds».\nЦель гайда: Create and automate ETL workloads using Lakeflow Jobs via the UI, API, and CLI.",
+ "topic_en": "Section 1 · Developing Code (Lakeflow Jobs triggers)",
+ "question_en": "A Lakeflow Job task running an endless stream must work 24/7, so the job uses the Continuous trigger. The engineer worries about downtime after failures. What is true for a continuous job?",
+ "options_en": [
+  "Only one run can be active at a time; after a failure a new run starts automatically with an exponentially increasing delay, with no limit on the number of retries",
+  "To avoid downtime set max concurrent runs = 2: the second run takes over if the first fails",
+  "Continuous is a once-a-minute cron; after three consecutive failed runs the job is paused",
+  "After a failure the job stops until a manual Run now; automatic restart exists only for Lakeflow pipelines"
+ ],
+ "explanation_en": "Page «Run jobs continuously»: «There can be only one running instance of a continuous job», so option B is impossible. Retries after failures use exponential backoff, and there is «no limit on the number of retries for a continuous job» — so a pause after three failures (C) and a manual restart (D) are wrong. Between one run ending and the next starting there is a delay that «should be less than 60 seconds».\nGuide objective: Create and automate ETL workloads using Lakeflow Jobs via the UI, API, and CLI.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/jobs/continuous"
+ ]
+}

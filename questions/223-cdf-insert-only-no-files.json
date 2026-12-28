@@ -1,0 +1,25 @@
+{
+ "id": "223-cdf-insert-only-no-files",
+ "topic": "Раздел 5 · Cost & Performance (CDF)",
+ "question": "Команда хочет включить Change Data Feed на большой таблице, в которую почти всегда только добавляются строки (редкие UPDATE). FinOps опасается, что CDF удвоит объём хранения. Что верно?",
+ "options": [
+  "Insert-only операции не создают change data files — изменения вычисляются из transaction log; рост хранения возможен лишь небольшой, за счёт файлов для update/delete",
+  "CDF пишет копию каждой добавленной строки в отдельные файлы, поэтому хранение вырастет примерно вдвое",
+  "Change data files никогда не удаляются VACUUM, поэтому объём будет расти бесконечно",
+  "Для экономии нужно читать change data files напрямую из каталога таблицы вместо `table_changes`"
+ ],
+ "correct": "A",
+ "explanation": "Страница «Use change data feed on Databricks»: «Some operations, such as insert-only or full-partition deletions, don't generate change data files», и Databricks «computes the change data feed directly from the transaction log». Возможен лишь «small increase in storage costs» из-за отдельных файлов для изменений — поэтому ловушка B неверна. C неверна: «The `VACUUM` command deletes change data files». D: Databricks не рекомендует реконструировать CDF прямым чтением change data files.\nЦель гайда: Apply Change Data Feed (CDF) to expose row-level changes (updates/deletes) for efficient incremental downstream processing.",
+ "topic_en": "Section 5 · Cost & Performance (CDF)",
+ "question_en": "A team wants to enable Change Data Feed on a large table that is almost always append-only (rare UPDATEs). FinOps fears CDF will double storage. What is true?",
+ "options_en": [
+  "Insert-only operations don't generate change data files — changes are computed from the transaction log; storage may grow only slightly, from files for updates/deletes",
+  "CDF writes a copy of every appended row into separate files, so storage roughly doubles",
+  "Change data files are never removed by VACUUM, so storage grows forever",
+  "To save cost, read change data files directly from the table directory instead of `table_changes`"
+ ],
+ "explanation_en": "Page «Use change data feed on Databricks»: «Some operations, such as insert-only or full-partition deletions, don't generate change data files», and Databricks «computes the change data feed directly from the transaction log». Only a «small increase in storage costs» is possible from separate change files — so trap B is wrong. C is wrong: «The `VACUUM` command deletes change data files». D: Databricks recommends not reconstructing CDF by querying change data files directly.\nGuide objective: Apply Change Data Feed (CDF) to expose row-level changes (updates/deletes) for efficient incremental downstream processing.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/tables/features/change-data-feed"
+ ]
+}
