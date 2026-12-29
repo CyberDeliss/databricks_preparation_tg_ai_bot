@@ -1,0 +1,25 @@
+{
+ "id": "234-view-comment-owner-only",
+ "topic": "Раздел 7 · Data Governance (comments)",
+ "question": "Data steward имеет `MANAGE` на materialized view `sales.mv_daily` и на схему `sales`, но не является владельцем MV. Он хочет добавить описание к MV для discoverability в Catalog Explorer. Что верно?",
+ "options": [
+  "Хватит `MANAGE` на MV: он даёт право редактировать комментарии любых объектов",
+  "Нужны `MODIFY` и `SELECT` на MV, как для таблиц",
+  "Добавить или изменить комментарий к view или materialized view может только владелец; `MANAGE` недостаточно",
+  "Комментарии к materialized views не поддерживаются, можно только теги"
+ ],
+ "correct": "C",
+ "explanation": "Страница «Add comments to data and AI assets»: для view или MV «you must be the owner of the view», и «Having the MANAGE privilege is insufficient». Ловушка A верна для каталогов, схем, volumes и моделей — там достаточно владения или `MANAGE`. B — правило для таблиц и колонок: владелец или `MODIFY` + `SELECT` (плюс `USE CATALOG`/`USE SCHEMA`). Решение: попросить владельца или передать ownership.\nЦель гайда: Demonstrate understanding of Unity Catalog tags and comments as mechanisms for adding metadata to securable objects to improve data discoverability.",
+ "topic_en": "Section 7 · Data Governance (comments)",
+ "question_en": "A data steward has `MANAGE` on materialized view `sales.mv_daily` and on schema `sales` but isn't the MV's owner. They want to add a description to the MV for discoverability in Catalog Explorer. What is true?",
+ "options_en": [
+  "`MANAGE` on the MV is enough: it grants editing comments on any object",
+  "`MODIFY` and `SELECT` on the MV are needed, as for tables",
+  "Only the owner can add or edit a comment on a view or materialized view; `MANAGE` is insufficient",
+  "Comments aren't supported on materialized views, only tags"
+ ],
+ "explanation_en": "Page «Add comments to data and AI assets»: for a view or MV «you must be the owner of the view», and «Having the MANAGE privilege is insufficient». Trap A holds for catalogs, schemas, volumes and models — owner or `MANAGE` is enough there. B is the rule for tables and columns: owner or `MODIFY` + `SELECT` (plus `USE CATALOG`/`USE SCHEMA`). Fix: ask the owner or transfer ownership.\nGuide objective: Demonstrate understanding of Unity Catalog tags and comments as mechanisms for adding metadata to securable objects to improve data discoverability.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/comments"
+ ]
+}

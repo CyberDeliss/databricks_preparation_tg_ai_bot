@@ -1,0 +1,25 @@
+{
+ "id": "237-metric-view-trailing-excludes-date",
+ "topic": "Раздел 9 · Data Modeling (metric views)",
+ "question": "В metric view задана window measure: `order: date`, `range: trailing 7 day`, агрегат `COUNT(DISTINCT customer_id)`. Аналитик ожидает, что значение за 15 марта включает 15 марта. Что вернёт мера за эту дату?",
+ "options": [
+  "Уникальных клиентов за 8–14 марта: окно — 7 дней до даты, сама дата исключается",
+  "Уникальных клиентов за 9–15 марта: окно включает текущую дату",
+  "Сумму дневных distinct-подсчётов за 7 дней",
+  "Ошибку: `trailing` поддерживается только для целочисленного поля `order`"
+ ],
+ "correct": "A",
+ "explanation": "Страница «Window measures»: `range: trailing 7 day` определяет окно как «the 7 days before each date, excluding the date itself». Ловушка B — интуитивное «включая сегодня», но docs прямо говорят обратное. D неверно: для date-полей `trailing` принимает единицу (`7 day`), для целочисленных — число. Мера считает distinct по окну, а не сумму дневных значений (C).\nЦель гайда: Design dimensional models for analytical workloads, leveraging Materialized Views for pre-computed aggregation and Unity Catalog Metric Views for governed, reusable metric definitions, to ensure efficient querying and aggregation.",
+ "topic_en": "Section 9 · Data Modeling (metric views)",
+ "question_en": "A metric view has a window measure: `order: date`, `range: trailing 7 day`, aggregate `COUNT(DISTINCT customer_id)`. An analyst expects the value for March 15 to include March 15. What does the measure return for that date?",
+ "options_en": [
+  "Distinct customers over March 8–14: the window is the 7 days before the date, excluding the date itself",
+  "Distinct customers over March 9–15: the window includes the current date",
+  "The sum of daily distinct counts over 7 days",
+  "An error: `trailing` is supported only for an integer `order` field"
+ ],
+ "explanation_en": "Page «Window measures»: `range: trailing 7 day` defines the window as «the 7 days before each date, excluding the date itself». Trap B is the intuitive «including today», but the docs say the opposite. D is wrong: for date fields `trailing` takes a unit (`7 day`), for integer fields a bare number. The measure counts distinct over the window, not a sum of daily values (C).\nGuide objective: Design dimensional models for analytical workloads, leveraging Materialized Views for pre-computed aggregation and Unity Catalog Metric Views for governed, reusable metric definitions, to ensure efficient querying and aggregation.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/metric-views/window-measures"
+ ]
+}

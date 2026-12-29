@@ -1,0 +1,25 @@
+{
+ "id": "232-qp-share-url-or-json",
+ "topic": "Раздел 5 · Cost & Performance (query profile)",
+ "question": "Инженер нашёл в query profile медленный shuffle и хочет показать профиль коллеге, у которого нет CAN MANAGE на этот запрос. Что верно по docs?",
+ "options": [
+  "Профиль можно передать только скриншотом: экспорт не поддерживается",
+  "Достаточно отправить URL профиля — права на запрос для просмотра не проверяются",
+  "Коллега должен импортировать JSON, после чего профиль навсегда сохранится в его workspace",
+  "Можно скачать профиль как JSON и передать его; при импорте он загружается в сессию браузера и не сохраняется в workspace"
+ ],
+ "correct": "D",
+ "explanation": "Страница «Query profile»: URL можно передать, если у пользователя «the CAN MANAGE permission on the query»; иначе «you can download the query profile as a JSON object». Импортированный профиль «does not persist in your workspace» — поэтому C неверно. Ловушка B игнорирует требование прав. Shuffle — важный сигнал в профиле: такие операции «move data between executors on the cluster».\nЦель гайда: Use the query profile to identify performance bottlenecks, such as data-skipping inefficiencies, join strategies, and shuffle operations.",
+ "topic_en": "Section 5 · Cost & Performance (query profile)",
+ "question_en": "An engineer found a slow shuffle in a query profile and wants to show it to a colleague who doesn't have CAN MANAGE on the query. What is true per the docs?",
+ "options_en": [
+  "The profile can only be shared as a screenshot: export isn't supported",
+  "Just send the profile URL — permissions on the query aren't checked for viewing",
+  "The colleague must import the JSON, after which the profile is saved permanently in their workspace",
+  "Download the profile as JSON and send it; on import it loads into the browser session and doesn't persist in the workspace"
+ ],
+ "explanation_en": "Page «Query profile»: you can share the URL if the user has «the CAN MANAGE permission on the query»; otherwise «you can download the query profile as a JSON object». An imported profile «does not persist in your workspace» — so C is wrong. Trap B ignores the permission requirement. Shuffle is a key signal in the profile: such operations «move data between executors on the cluster».\nGuide objective: Use the query profile to identify performance bottlenecks, such as data-skipping inefficiencies, join strategies, and shuffle operations.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/sql/user/queries/query-profile"
+ ]
+}

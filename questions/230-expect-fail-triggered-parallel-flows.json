@@ -1,0 +1,25 @@
+{
+ "id": "230-expect-fail-triggered-parallel-flows",
+ "topic": "Раздел 3 · Expectations",
+ "question": "В triggered-пайплайне два независимых параллельных flow: `orders_silver` (с expectation `ON VIOLATION FAIL UPDATE`) и `clicks_silver`. Во время update expectation в `orders_silver` нарушается. Что произойдёт с `clicks_silver`?",
+ "options": [
+  "Сбой одного flow не приводит к сбою других параллельных flows — `clicks_silver` продолжит обработку",
+  "Весь update немедленно останавливается, и `clicks_silver` откатывается вместе с `orders_silver`",
+  "`clicks_silver` тоже упадёт, потому что expectations действуют на весь пайплайн",
+  "Нарушающие записи автоматически переносятся в quarantine-таблицу, оба flow завершаются успешно"
+ ],
+ "correct": "A",
+ "explanation": "Страница «Manage data quality with pipeline expectations»: в triggered-пайплайне «the failure of a single flow does not cause other parallel flows to fail». Ловушка C описывает скорее continuous-пайплайн, где «an expectation failure stops the flow, all dependent flows» и сам пайплайн — но и там речь о зависимых flows, а не о независимом параллельном. D неверно: FAIL UPDATE проваливает flow, а не перекладывает записи.\nЦель гайда: Implement data quality expectations in Lakeflow Declarative Pipelines to quarantine, drop, or fail on bad records.",
+ "topic_en": "Section 3 · Expectations",
+ "question_en": "A triggered pipeline has two independent parallel flows: `orders_silver` (with an `ON VIOLATION FAIL UPDATE` expectation) and `clicks_silver`. During an update the expectation in `orders_silver` is violated. What happens to `clicks_silver`?",
+ "options_en": [
+  "The failure of one flow doesn't fail other parallel flows — `clicks_silver` keeps processing",
+  "The whole update stops immediately, and `clicks_silver` is rolled back together with `orders_silver`",
+  "`clicks_silver` fails too, because expectations apply to the whole pipeline",
+  "Violating records are moved to a quarantine table automatically, and both flows succeed"
+ ],
+ "explanation_en": "Page «Manage data quality with pipeline expectations»: in a triggered pipeline «the failure of a single flow does not cause other parallel flows to fail». Trap C rather describes a continuous pipeline, where «an expectation failure stops the flow, all dependent flows» and the pipeline itself — and even there it is about dependent flows, not an independent parallel one. D is wrong: FAIL UPDATE fails the flow rather than moving records.\nGuide objective: Implement data quality expectations in Lakeflow Declarative Pipelines to quarantine, drop, or fail on bad records.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/ldp/expectations"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "id": "235-bundle-variable-lookup-id",
+ "topic": "Раздел 8 · Debugging & Deploying (bundles)",
+ "question": "В Declarative Automation Bundle job должен использовать SQL warehouse `analytics-wh`, у которого в dev и prod разные ID. Команда не хочет хардкодить ID в `databricks.yml`. Что рекомендуют docs?",
+ "options": [
+  "Объявить переменную с `lookup: warehouse: analytics-wh` и использовать `${var.<name>}`: значением станет ID объекта с этим именем",
+  "Указать имя `analytics-wh` прямо в поле `warehouse_id` — CLI сам распознает имя",
+  "Получать ID скриптом в CI и подставлять через `sed` перед `bundle deploy`; встроенного механизма нет",
+  "`lookup` поддерживает только clusters и jobs, для warehouses он недоступен"
+ ],
+ "correct": "A",
+ "explanation": "Страница «Substitutions and variables»: если для переменной задан lookup, «the ID of the object with the specified name is used» как её значение. Поддерживаемые типы включают `warehouse`, `cluster_policy`, `cluster`, `job`, `pipeline`, `service_principal` и др., поэтому D неверно. Ловушка B: docs описывают именно lookup как способ получить ID объекта по имени. Если объекта с таким именем нет или их несколько, возникает ошибка.\nЦель гайда: Deploy Databricks resources using Declarative Automation Bundles (formerly Databricks Asset Bundles).",
+ "topic_en": "Section 8 · Debugging & Deploying (bundles)",
+ "question_en": "In a Declarative Automation Bundle a job must use SQL warehouse `analytics-wh`, which has different IDs in dev and prod. The team doesn't want to hardcode IDs in `databricks.yml`. What do the docs recommend?",
+ "options_en": [
+  "Declare a variable with `lookup: warehouse: analytics-wh` and use `${var.<name>}`: its value becomes the ID of the object with that name",
+  "Put the name `analytics-wh` directly into `warehouse_id` — the CLI resolves names itself",
+  "Fetch the ID with a CI script and substitute it via `sed` before `bundle deploy`; there is no built-in mechanism",
+  "`lookup` supports only clusters and jobs; it isn't available for warehouses"
+ ],
+ "explanation_en": "Page «Substitutions and variables»: if a lookup is defined for a variable, «the ID of the object with the specified name is used» as its value. Supported types include `warehouse`, `cluster_policy`, `cluster`, `job`, `pipeline`, `service_principal` and more, so D is wrong. Trap B: the docs describe lookup as the way to get an object's ID from its name. If no object or more than one has that name, an error occurs.\nGuide objective: Deploy Databricks resources using Declarative Automation Bundles (formerly Databricks Asset Bundles).",
+ "sources": [
+  "https://docs.databricks.com/aws/en/dev-tools/bundles/variables"
+ ]
+}

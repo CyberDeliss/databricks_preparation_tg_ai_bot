@@ -1,0 +1,25 @@
+{
+ "id": "236-aqe-sql-explain-initial-plan",
+ "topic": "Раздел 8 · Debugging & Deploying (Spark plans, AQE)",
+ "question": "Инженер хочет проверить, превратил ли AQE sort-merge join в broadcast hash join. Он выполняет `EXPLAIN SELECT ...` и видит `SortMergeJoin` под `AdaptiveSparkPlan isFinalPlan=false`. Какой вывод верен?",
+ "options": [
+  "AQE отключён: при включённом AQE `EXPLAIN` всегда показывает итоговый план",
+  "Join точно останется sort-merge: AQE меняет только число партиций после shuffle",
+  "Нужно увеличить `spark.databricks.adaptive.autoBroadcastJoinThreshold`, иначе `isFinalPlan` никогда не станет `true`",
+  "`SQL EXPLAIN` не выполняет запрос и показывает только исходный план; итоговый план смотрят в Spark UI или `DataFrame.explain()` после выполнения"
+ ],
+ "correct": "D",
+ "explanation": "Страница «Adaptive query execution»: флаг `isFinalPlan` «is false before and during query execution, and changes to true when the query finishes», а `SQL EXPLAIN` запрос не выполняет и показывает только исходный план. Смотреть план: «use the Spark UI, DataFrame.explain(), or SQL EXPLAIN». Ловушка A неверна: `isFinalPlan=false` нормален до выполнения. B неверно: AQE «Dynamically changes sort merge join into broadcast hash join». Порог (C) влияет на выбор join, а не на флаг.\nЦель гайда: Use event logs and the Spark UI to debug pipelines and Spark workloads.",
+ "topic_en": "Section 8 · Debugging & Deploying (Spark plans, AQE)",
+ "question_en": "An engineer wants to check whether AQE turned a sort-merge join into a broadcast hash join. They run `EXPLAIN SELECT ...` and see `SortMergeJoin` under `AdaptiveSparkPlan isFinalPlan=false`. Which conclusion is correct?",
+ "options_en": [
+  "AQE is disabled: with AQE on, `EXPLAIN` always shows the final plan",
+  "The join will definitely stay sort-merge: AQE only changes partition counts after a shuffle",
+  "Raise `spark.databricks.adaptive.autoBroadcastJoinThreshold`, otherwise `isFinalPlan` never becomes `true`",
+  "`SQL EXPLAIN` doesn't run the query and shows only the initial plan; check the final plan in the Spark UI or `DataFrame.explain()` after execution"
+ ],
+ "explanation_en": "Page «Adaptive query execution»: the `isFinalPlan` flag «is false before and during query execution, and changes to true when the query finishes», and `SQL EXPLAIN` doesn't run the query, so it shows only the initial plan. To view plans: «use the Spark UI, DataFrame.explain(), or SQL EXPLAIN». Trap A is wrong: `isFinalPlan=false` is normal before execution. B is wrong: AQE «Dynamically changes sort merge join into broadcast hash join». The threshold (C) affects join choice, not the flag.\nGuide objective: Use event logs and the Spark UI to debug pipelines and Spark workloads.",
+ "sources": [
+  "https://docs.databricks.com/gcp/en/optimizations/aqe"
+ ]
+}

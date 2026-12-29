@@ -1,0 +1,25 @@
+{
+ "id": "233-masked-table-no-clone",
+ "topic": "Раздел 6 · Security & Compliance (column masks)",
+ "question": "К таблице `hr.employees` применены column mask на `ssn` и row filter. Для тестового окружения инженер запускает `CREATE TABLE dev.employees SHALLOW CLONE hr.employees`, рассчитывая получить копию с теми же масками. Что произойдёт?",
+ "options": [
+  "Клон создаётся, а маски и фильтры копируются вместе с метаданными",
+  "Это не поддерживается: deep и shallow clone не поддерживаются для таблиц с row-level security или column masks",
+  "Клон создаётся без масок, и в `dev.employees` видны исходные значения `ssn`",
+  "Shallow clone не поддерживается, но `DEEP CLONE` сработает и сохранит маски"
+ ],
+ "correct": "B",
+ "explanation": "Страница «Row filters and column masks», Limitations: «Deep and shallow clones are not supported on tables that have row-level security or column masks». Поэтому D (deep clone) тоже неверно. Самая опасная ловушка C — предположение, что клон «молча» раскроет данные; на деле операция не поддерживается. Похожее ограничение: «Time travel isn't supported with table-level row filters or column masks».\nЦель гайда: Apply anonymization and pseudonymization methods — such as hashing, tokenization, suppression, and generalization — to confidential data (e.g., using column masks and related Unity Catalog features).",
+ "topic_en": "Section 6 · Security & Compliance (column masks)",
+ "question_en": "Table `hr.employees` has a column mask on `ssn` and a row filter. For a test environment an engineer runs `CREATE TABLE dev.employees SHALLOW CLONE hr.employees`, expecting a copy with the same masks. What happens?",
+ "options_en": [
+  "The clone is created, and masks and filters are copied along with the metadata",
+  "It isn't supported: deep and shallow clones are not supported on tables with row-level security or column masks",
+  "The clone is created without masks, and `dev.employees` exposes the raw `ssn` values",
+  "Shallow clone isn't supported, but `DEEP CLONE` works and keeps the masks"
+ ],
+ "explanation_en": "Page «Row filters and column masks», Limitations: «Deep and shallow clones are not supported on tables that have row-level security or column masks». So D (deep clone) is wrong too. The riskiest trap C assumes the clone silently exposes the data; in fact the operation isn't supported. A related limit: «Time travel isn't supported with table-level row filters or column masks».\nGuide objective: Apply anonymization and pseudonymization methods — such as hashing, tokenization, suppression, and generalization — to confidential data (e.g., using column masks and related Unity Catalog features).",
+ "sources": [
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/"
+ ]
+}

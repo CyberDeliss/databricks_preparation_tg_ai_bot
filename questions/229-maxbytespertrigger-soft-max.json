@@ -1,0 +1,25 @@
+{
+ "id": "229-maxbytespertrigger-soft-max",
+ "topic": "Раздел 2 · Data Ingestion & Acquisition (Delta Lake)",
+ "question": "Стрим читает Delta-таблицу (`spark.readStream.table(...)`) с `.option(\"maxBytesPerTrigger\", \"10g\")`. Файлы источника — по 3 GB каждый, `maxFilesPerTrigger` не задан. Сколько данных примерно обработает один micro-batch?",
+ "options": [
+  "9 GB — лимит жёсткий, поэтому берутся только 3 файла",
+  "Ровно 10 GB — последний файл разбивается, чтобы уложиться в лимит",
+  "Стрим падает с ошибкой: размер файла не кратен лимиту",
+  "12 GB — `maxBytesPerTrigger` является «soft max», и batch может превысить лимит"
+ ],
+ "correct": "D",
+ "explanation": "Страница «Configure Structured Streaming batch size»: `maxBytesPerTrigger` задаёт «soft max» и batch «may process more than the limit». Пример из docs: при `10g` и файлах по 3 GB «Databricks processes 12 GB in a microbatch». Опции одинаковы «for both Delta Lake and Auto Loader». Ловушка A предполагает жёсткий лимит — это поведение не описано; файлы также не разбиваются (B). Если задать и `maxFilesPerTrigger`, сработает меньший из двух лимитов.\nЦель гайда: Develop data ingestion pipelines to ingest a variety of data formats, including Delta Lake, Parquet, JSON, Iceberg, CSV, and Binary from diverse sources such as message buses (Kafka, Kinesis, Pub/Sub) and cloud storage.",
+ "topic_en": "Section 2 · Data Ingestion & Acquisition (Delta Lake)",
+ "question_en": "A stream reads a Delta table (`spark.readStream.table(...)`) with `.option(\"maxBytesPerTrigger\", \"10g\")`. Source files are 3 GB each; `maxFilesPerTrigger` is not set. Roughly how much data does one micro-batch process?",
+ "options_en": [
+  "9 GB — the limit is hard, so only 3 files are taken",
+  "Exactly 10 GB — the last file is split to fit the limit",
+  "The stream fails: file size is not a multiple of the limit",
+  "12 GB — `maxBytesPerTrigger` is a «soft max», and a batch can exceed the limit"
+ ],
+ "explanation_en": "Page «Configure Structured Streaming batch size»: `maxBytesPerTrigger` sets a «soft max» and a batch «may process more than the limit». The docs example: with `10g` and 3 GB files, «Databricks processes 12 GB in a microbatch». The options are the same «for both Delta Lake and Auto Loader». Trap A assumes a hard limit — not the documented behavior; files are not split either (B). If `maxFilesPerTrigger` is also set, the lower of the two limits applies.\nGuide objective: Develop data ingestion pipelines to ingest a variety of data formats, including Delta Lake, Parquet, JSON, Iceberg, CSV, and Binary from diverse sources such as message buses (Kafka, Kinesis, Pub/Sub) and cloud storage.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/structured-streaming/batch-size"
+ ]
+}

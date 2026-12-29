@@ -1,0 +1,25 @@
+{
+ "id": "228-append-flow-add-source-no-refresh",
+ "topic": "Раздел 1 · Developing Code (Lakeflow Declarative Pipelines)",
+ "question": "Streaming table `events` в Lakeflow Declarative Pipelines сейчас определён одним запросом `UNION` двух Kafka-топиков. Нужно подключить третий топик, не пересчитывая уже накопленную историю. Какой подход рекомендуют docs?",
+ "options": [
+  "Дописать третий топик в `UNION` — изменение запроса streaming table применяется инкрементально без full refresh",
+  "Описать каждый источник отдельным append flow (`@dp.append_flow` / `CREATE FLOW ... INSERT INTO`) в одну target streaming table; новый flow добавляется без full refresh",
+  "Создать materialized view поверх трёх топиков: MV всегда обновляется инкрементально",
+  "Использовать `INSERT INTO ONCE` для нового топика, чтобы он постоянно дочитывал новые сообщения"
+ ],
+ "correct": "B",
+ "explanation": "Страница «Examples of flows»: отдельные flows позволяют «create multiple flows that append data to the same target», а новые flows добавляются «without the full refresh that a UNION query would require». Самая соблазнительная ловушка A: изменение `UNION`-запроса как раз требует full refresh — именно этого append flows и избегают. D неверно: `ONCE` означает разовый backfill, который снова выполняется только при full refresh, а не постоянное чтение.\nЦель гайда: Create production-ready data pipelines for streaming data using Lakeflow Declarative Pipelines and Auto Loader.",
+ "topic_en": "Section 1 · Developing Code (Lakeflow Declarative Pipelines)",
+ "question_en": "A Lakeflow Declarative Pipelines streaming table `events` is currently defined by a single `UNION` query over two Kafka topics. A third topic must be added without recomputing the history already loaded. Which approach do the docs recommend?",
+ "options_en": [
+  "Append the third topic to the `UNION` — a change to a streaming table's query is applied incrementally with no full refresh",
+  "Define each source as a separate append flow (`@dp.append_flow` / `CREATE FLOW ... INSERT INTO`) into one target streaming table; a new flow is added without a full refresh",
+  "Create a materialized view over the three topics: an MV always refreshes incrementally",
+  "Use `INSERT INTO ONCE` for the new topic so it keeps reading new messages continuously"
+ ],
+ "explanation_en": "Page «Examples of flows»: separate flows let you «create multiple flows that append data to the same target», and new flows are added «without the full refresh that a UNION query would require». The most tempting trap A: changing the `UNION` query is exactly what requires a full refresh — append flows avoid that. D is wrong: `ONCE` means a one-time backfill that runs again only on a full refresh, not continuous reading.\nGuide objective: Create production-ready data pipelines for streaming data using Lakeflow Declarative Pipelines and Auto Loader.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/ldp/flow-examples"
+ ]
+}

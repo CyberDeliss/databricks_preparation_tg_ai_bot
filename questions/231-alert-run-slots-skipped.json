@@ -1,0 +1,25 @@
+{
+ "id": "231-alert-run-slots-skipped",
+ "topic": "Раздел 4 · Monitoring & Alerting (alerts)",
+ "question": "В workspace сотни Databricks SQL alerts по расписанию. В пиковые минуты часть алертов вообще не оценивается, ошибок в истории запросов нет. Какое документированное объяснение?",
+ "options": [
+  "Алерт, у которого результат запроса пустой, автоматически пропускается",
+  "Алерты ставятся в очередь и выполняются позже, когда SQL warehouse освободится",
+  "Есть лимит по умолчанию 250 одновременных активных запусков алертов на workspace; когда слоты заняты, запуск пропускается, и алерт не оценивается",
+  "Алерты со статусом OK оцениваются только раз в час, независимо от расписания"
+ ],
+ "correct": "C",
+ "explanation": "Страница «Create an alert»: «Each workspace has a default limit of 250 simultaneous active alert runs». Когда все слоты заняты и срабатывает расписание, «the alert run is skipped and the alert does not evaluate». Увеличение квоты запрашивается через Databricks Support. Ловушка B неверна: docs говорят о пропуске, а не об очереди. Пустой результат (A) управляется отдельной настройкой «Empty result state», а не пропуском запуска.\nЦель гайда: Use Databricks Lakehouse alerts to monitor governed business metrics, data quality and anomaly signals, usage and cost, SQL warehouse/query health, audit and security events, AI agent quality, and Lakeflow Job branching.",
+ "topic_en": "Section 4 · Monitoring & Alerting (alerts)",
+ "question_en": "A workspace has hundreds of scheduled Databricks SQL alerts. At peak minutes some alerts are not evaluated at all, and there are no errors in query history. What is the documented explanation?",
+ "options_en": [
+  "An alert whose query result is empty is skipped automatically",
+  "Alerts are queued and run later, once the SQL warehouse is free",
+  "There is a default limit of 250 simultaneous active alert runs per workspace; when slots are full the run is skipped and the alert doesn't evaluate",
+  "Alerts in OK status are evaluated only once per hour regardless of schedule"
+ ],
+ "explanation_en": "Page «Create an alert»: «Each workspace has a default limit of 250 simultaneous active alert runs». When all slots are in use and the schedule fires, «the alert run is skipped and the alert does not evaluate». A quota increase is requested via Databricks Support. Trap B is wrong: the docs describe a skip, not a queue. An empty result (A) is handled by a separate «Empty result state» setting, not by skipping the run.\nGuide objective: Use Databricks Lakehouse alerts to monitor governed business metrics, data quality and anomaly signals, usage and cost, SQL warehouse/query health, audit and security events, AI agent quality, and Lakeflow Job branching.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/sql/user/alerts/create"
+ ]
+}
