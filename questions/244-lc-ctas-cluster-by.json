@@ -1,0 +1,25 @@
+{
+ "id": "244-lc-ctas-cluster-by",
+ "topic": "Раздел 5 · Cost & Performance (liquid clustering)",
+ "question": "Нужно создать новую таблицу gold_orders из запроса и сразу включить liquid clustering по customer_id. Какой вариант верен?",
+ "options": [
+  "CREATE TABLE gold_orders AS SELECT * FROM silver_orders CLUSTER BY customer_id",
+  "Liquid clustering нельзя задать в CTAS: сначала CREATE TABLE AS SELECT, затем ALTER TABLE ... CLUSTER BY и OPTIMIZE FULL",
+  "CREATE TABLE gold_orders PARTITIONED BY (customer_id) AS SELECT ..., затем OPTIMIZE ... ZORDER BY (customer_id)",
+  "CREATE TABLE gold_orders CLUSTER BY (customer_id) AS SELECT * FROM silver_orders (в PySpark — df.write.clusterBy(\"customer_id\").saveAsTable(...))"
+ ],
+ "correct": "D",
+ "explanation": "Страница liquid clustering показывает CTAS: «CREATE TABLE table2 CLUSTER BY (col0) AS SELECT * FROM table1» — CLUSTER BY ставится после имени таблицы, не внутри SELECT (поэтому A неверен). Для DataFrame API пример — «df.write.clusterBy(\"col0\").saveAsTable(\"table2\")». Соблазнительный B — лишний обходной путь: CTAS поддерживает CLUSTER BY напрямую. C — это партиционирование + ZORDER, а не liquid clustering.\nЦель гайда: Choose the appropriate Delta optimization technique (deletion vectors, Liquid Clustering, CLUSTER BY AUTO) for a given table access pattern.",
+ "topic_en": "Section 5 · Cost & Performance (liquid clustering)",
+ "question_en": "You need to create a new table gold_orders from a query and enable liquid clustering on customer_id right away. Which option is correct?",
+ "options_en": [
+  "CREATE TABLE gold_orders AS SELECT * FROM silver_orders CLUSTER BY customer_id",
+  "Liquid clustering can't be set in CTAS: first CREATE TABLE AS SELECT, then ALTER TABLE ... CLUSTER BY and OPTIMIZE FULL",
+  "CREATE TABLE gold_orders PARTITIONED BY (customer_id) AS SELECT ..., then OPTIMIZE ... ZORDER BY (customer_id)",
+  "CREATE TABLE gold_orders CLUSTER BY (customer_id) AS SELECT * FROM silver_orders (in PySpark: df.write.clusterBy(\"customer_id\").saveAsTable(...))"
+ ],
+ "explanation_en": "The liquid clustering page shows CTAS: «CREATE TABLE table2 CLUSTER BY (col0) AS SELECT * FROM table1»: CLUSTER BY goes after the table name, not inside the SELECT (so A is wrong). For the DataFrame API the example is «df.write.clusterBy(\"col0\").saveAsTable(\"table2\")». Tempting B is an unnecessary workaround: CTAS supports CLUSTER BY directly. C is partitioning + ZORDER, not liquid clustering.\nGuide objective: Choose the appropriate Delta optimization technique (deletion vectors, Liquid Clustering, CLUSTER BY AUTO) for a given table access pattern.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/tables/clustering"
+ ]
+}

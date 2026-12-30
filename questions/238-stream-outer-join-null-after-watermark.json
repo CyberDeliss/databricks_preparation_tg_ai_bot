@@ -1,0 +1,26 @@
+{
+ "id": "238-stream-outer-join-null-after-watermark",
+ "topic": "Раздел 1 · Developing Code (Structured Streaming)",
+ "question": "Стрим impressions соединяется со стримом clicks через left outer join (micro-batch), на обоих стримах задан withWatermark. Аналитики видят, что показы без кликов появляются в выходной таблице с NULL в колонках clicks не сразу, а с заметной задержкой. Как это объясняется?",
+ "options": [
+  "Это баг: outer join должен выдавать строку с NULL в том же micro-batch, а потом обновлять её при появлении клика",
+  "Join поддерживает только append mode, поэтому несопоставленная строка пишется с NULL только после того, как пройдёт порог опоздания (watermark)",
+  "Watermark для outer join не нужен; задержку даёт trigger interval, и его надо уменьшить",
+  "Нужно переключить запрос в update mode, чтобы NULL-строки выдавались сразу"
+ ],
+ "correct": "B",
+ "explanation": "Страница о watermarks: «For outer joins, watermarking is mandatory», а для несопоставленной записи «the query writes a null value for that key». Задержка ожидаема: «unmatched records aren't written until the lateness threshold passes», потому что «joins between multiple streams only support append mode» в micro-batch. Самый соблазнительный дистрактор D (update mode) неверен — для stream-stream join поддерживается только append, и строку нельзя выдать, а потом «исправить». A ошибочно предполагает обновление уже выданной строки; C неверен, т.к. watermark для outer join обязателен.\nЦель гайда: Apply Structured Streaming stateful-processing semantics, including watermarks, output modes, foreachBatch, and checkpoints for fault-tolerant exactly-once state recovery.",
+ "topic_en": "Section 1 · Developing Code (Structured Streaming)",
+ "question_en": "A stream of impressions is joined to a stream of clicks with a left outer join (micro-batch); withWatermark is set on both streams. Analysts see that impressions without clicks appear in the output table with NULL click columns not immediately but with a noticeable delay. What explains this?",
+ "options_en": [
+  "It's a bug: an outer join should emit the NULL row in the same micro-batch and then update it when a click arrives",
+  "Joins support only append mode, so an unmatched row is written with NULL only after the lateness threshold (watermark) passes",
+  "A watermark is not needed for outer joins; the delay comes from the trigger interval, which should be reduced",
+  "Switch the query to update mode so NULL rows are emitted immediately"
+ ],
+ "explanation_en": "Watermarks page: «For outer joins, watermarking is mandatory», and for an unmatched record «the query writes a null value for that key». The delay is expected: «unmatched records aren't written until the lateness threshold passes», because «joins between multiple streams only support append mode» in micro-batch. The most tempting distractor D (update mode) is wrong: stream-stream joins support only append, so a row cannot be emitted and later «corrected». A wrongly assumes an emitted row gets updated; C is wrong because a watermark is mandatory for outer joins.\nGuide objective: Apply Structured Streaming stateful-processing semantics, including watermarks, output modes, foreachBatch, and checkpoints for fault-tolerant exactly-once state recovery.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
+  "https://docs.databricks.com/aws/en/transform/join"
+ ]
+}

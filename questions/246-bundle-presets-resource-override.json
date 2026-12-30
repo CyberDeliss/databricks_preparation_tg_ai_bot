@@ -1,0 +1,25 @@
+{
+ "id": "246-bundle-presets-resource-override",
+ "topic": "Раздел 8 · Debugging & Deploying (Bundles)",
+ "question": "В target dev bundle заданы presets: trigger_pause_status: PAUSED и jobs_max_concurrent_runs: 20. В самом job явно указаны schedule.pause_status: UNPAUSED и max_concurrent_runs: 10. Что будет после деплоя в dev?",
+ "options": [
+  "Расписание PAUSED и max 20 — presets всегда главнее настроек ресурсов",
+  "Деплой падает с ошибкой конфликта между presets и настройками job",
+  "Расписание PAUSED, но max 10 — presets действуют только на триггеры",
+  "Расписание остаётся UNPAUSED, max_concurrent_runs = 10: настройки отдельных ресурсов переопределяют presets"
+ ],
+ "correct": "D",
+ "explanation": "Страница deployment modes: «settings of individual resources override the presets». Примеры там же: job с max_concurrent_runs 10 при preset 20 сохраняет 10, а расписание UNPAUSED остаётся активным при trigger_pause_status: PAUSED. Соблазнительный A путает с другим правилом: presets переопределяют поведение mode («presets override the default mode behavior»), но не явные настройки ресурсов.\nЦель гайда: Deploy Databricks resources using Declarative Automation Bundles (formerly Databricks Asset Bundles).",
+ "topic_en": "Section 8 · Debugging & Deploying (Bundles)",
+ "question_en": "The dev target of a bundle sets presets trigger_pause_status: PAUSED and jobs_max_concurrent_runs: 20. The job itself explicitly sets schedule.pause_status: UNPAUSED and max_concurrent_runs: 10. What happens after deploying to dev?",
+ "options_en": [
+  "Schedule PAUSED and max 20: presets always win over resource settings",
+  "Deployment fails with a conflict error between presets and job settings",
+  "Schedule PAUSED but max 10: presets apply only to triggers",
+  "The schedule stays UNPAUSED and max_concurrent_runs = 10: individual resource settings override presets"
+ ],
+ "explanation_en": "Deployment modes page: «settings of individual resources override the presets». Its examples: a job with max_concurrent_runs 10 and a preset of 20 keeps 10, and an UNPAUSED schedule stays unpaused even with trigger_pause_status: PAUSED. Tempting A confuses this with another rule: presets override mode behavior («presets override the default mode behavior»), not explicit resource settings.\nGuide objective: Deploy Databricks resources using Declarative Automation Bundles (formerly Databricks Asset Bundles).",
+ "sources": [
+  "https://docs.databricks.com/aws/en/dev-tools/bundles/deployment-modes"
+ ]
+}

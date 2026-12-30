@@ -1,0 +1,25 @@
+{
+ "id": "239-job-trigger-time-vs-start-time",
+ "topic": "Раздел 1 · Lakeflow Jobs",
+ "question": "Job по cron-расписанию запускается в 23:58 и передаёт в notebook параметр с датой обрабатываемой партиции. Иногда запуск стартует с задержкой уже после полуночи, и {{job.start_time.iso_date}} даёт следующий день. Какую ссылку использовать, чтобы дата соответствовала моменту срабатывания расписания?",
+ "options": [
+  "{{job.run_id}} — он содержит дату запуска",
+  "{{job.start_time.iso_date}} с часовым поясом workspace — значения по умолчанию в локальном времени",
+  "{{job.parameters.trigger_date}} — Databricks заполняет его автоматически",
+  "{{job.trigger.time.iso_date}} — время срабатывания триггера (в UTC, для cron округлено вниз до минуты)"
+ ],
+ "correct": "D",
+ "explanation": "Dynamic value references: `job.start_time` — момент старта прогона, а `job.trigger.time` — момент срабатывания триггера, для cron-расписаний «rounded down to the closest minute». Поэтому дата партиции берётся из {{job.trigger.time.iso_date}}. Соблазнительный B неверен: «All time-based values are in UTC», и start_time всё равно сдвигается при задержке старта. {{job.run_id}} — лишь идентификатор прогона, а {{job.parameters.<name>}} возвращает только заданный вами job-параметр.\nЦель гайда: Create and automate ETL workloads using Lakeflow Jobs via the UI, API, and CLI.",
+ "topic_en": "Section 1 · Lakeflow Jobs",
+ "question_en": "A cron-scheduled job fires at 23:58 and passes the notebook a parameter with the partition date to process. Sometimes the run starts late, after midnight, and {{job.start_time.iso_date}} yields the next day. Which reference should you use so the date matches the moment the schedule fired?",
+ "options_en": [
+  "{{job.run_id}}: it contains the run date",
+  "{{job.start_time.iso_date}} in the workspace time zone: values default to local time",
+  "{{job.parameters.trigger_date}}: Databricks populates it automatically",
+  "{{job.trigger.time.iso_date}}: the time the trigger fired (in UTC, rounded down to the minute for cron)"
+ ],
+ "explanation_en": "Dynamic value references: `job.start_time` is when the run started, while `job.trigger.time` is when the trigger fired, for cron schedules «rounded down to the closest minute». So the partition date comes from {{job.trigger.time.iso_date}}. Tempting B is wrong: «All time-based values are in UTC», and start_time still shifts when the start is delayed. {{job.run_id}} is just the run identifier, and {{job.parameters.<name>}} returns only a job parameter you defined.\nGuide objective: Create and automate ETL workloads using Lakeflow Jobs via the UI, API, and CLI.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/jobs/dynamic-value-references"
+ ]
+}

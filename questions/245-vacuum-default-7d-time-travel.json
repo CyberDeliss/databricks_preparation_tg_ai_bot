@@ -1,0 +1,25 @@
+{
+ "id": "245-vacuum-default-7d-time-travel",
+ "topic": "Раздел 6 · Security & Compliance (GDPR purge)",
+ "question": "По запросу на удаление (GDPR) инженер выполнил DELETE в Delta-таблице без deletion vectors, а затем VACUUM без параметров. Аудитор спрашивает, что станет с удалёнными строками и с time travel. Что верно?",
+ "options": [
+  "VACUUM по умолчанию удаляет неиспользуемые файлы старше 7 дней; после этого time travel к версиям старше периода хранения невозможен. Удалить раньше можно, лишь отключив проверку retentionDurationCheck",
+  "VACUUM сразу удаляет все старые файлы, поэтому time travel пропадает целиком",
+  "VACUUM удаляет только записи из журнала транзакций; файлы со старыми строками остаются, пока не будет OPTIMIZE",
+  "Период по умолчанию — 30 дней, и меньше его задать нельзя"
+ ],
+ "correct": "A",
+ "explanation": "Справочник VACUUM: «The default threshold is 7 days», и после VACUUM пропадает time travel к версиям старше периода хранения («lose the ability to time travel back»). Для меньших интервалов есть защита: «Delta Lake has a safety check to prevent you from running a dangerous VACUUM command», её отключают через spark.databricks.delta.retentionDurationCheck.enabled = false — только если никакие операции не длятся дольше нового интервала. Соблазнительный B неверен: файлы моложе порога сохраняются. DRY RUN покажет до 1000 файлов-кандидатов.\nЦель гайда: Implement a data purging strategy that satisfies data retention and deletion policies (e.g., GDPR right-to-erasure, GDPR right-to-be-forgotten deletion) using Delta Lake and Unity Catalog features.",
+ "topic_en": "Section 6 · Security & Compliance (GDPR purge)",
+ "question_en": "For a GDPR erasure request an engineer ran DELETE on a Delta table without deletion vectors, then VACUUM with no parameters. An auditor asks what happens to the deleted rows and to time travel. What is true?",
+ "options_en": [
+  "By default VACUUM removes unused files older than 7 days; after that, time travel to versions older than the retention period is impossible. Removing them sooner requires disabling the retentionDurationCheck safety check",
+  "VACUUM immediately deletes all old files, so all time travel is lost",
+  "VACUUM removes only transaction log entries; files with the old rows stay until OPTIMIZE",
+  "The default period is 30 days and cannot be set lower"
+ ],
+ "explanation_en": "VACUUM reference: «The default threshold is 7 days», and after VACUUM you «lose the ability to time travel back» to versions older than the retention period. Shorter intervals hit a safeguard: «Delta Lake has a safety check to prevent you from running a dangerous VACUUM command», disabled via spark.databricks.delta.retentionDurationCheck.enabled = false, and only if no operation runs longer than the new interval. Tempting B is wrong: files younger than the threshold are kept. DRY RUN lists up to 1000 candidate files.\nGuide objective: Implement a data purging strategy that satisfies data retention and deletion policies (e.g., GDPR right-to-erasure, GDPR right-to-be-forgotten deletion) using Delta Lake and Unity Catalog features.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/delta-vacuum"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "id": "242-warehouse-events-scaled-up",
+ "topic": "Раздел 4 · Monitoring & Alerting (system tables)",
+ "question": "FinOps-команда хочет найти SQL warehouses, которые слишком долго работают в отмасштабированном (upscaled) состоянии. Какой источник и фильтр подходят?",
+ "options": [
+  "system.compute.warehouse_events с event_type = 'STARTING' — каждый запуск означает добавление кластера",
+  "system.compute.warehouse_events: события SCALED_UP / SCALED_DOWN и колонка cluster_count",
+  "system.compute.warehouse_events с event_type = 'UPSCALED' и колонкой max_clusters",
+  "system.compute.warehouse_events с event_type = 'RUNNING' и cluster_count = 1"
+ ],
+ "correct": "B",
+ "explanation": "Справочник warehouse events: SCALED_UP — «A new cluster was added to the warehouse», SCALED_DOWN — кластер удалён, а cluster_count — «The number of clusters that are actively running». Среди примеров на странице есть запрос «Identify warehouses that are upscaled longer than expected». Соблазнительный A неверен: STARTING означает, что warehouse запускается, а не масштабируется. Типа события UPSCALED в таблице нет, а RUNNING с одним кластером описывает как раз не-отмасштабированный warehouse.\nЦель гайда: Use Databricks system tables (billing, compute, access, lakeflow) for cost analysis, auditing, and workload monitoring.",
+ "topic_en": "Section 4 · Monitoring & Alerting (system tables)",
+ "question_en": "The FinOps team wants to find SQL warehouses that stay upscaled for too long. Which source and filter fit?",
+ "options_en": [
+  "system.compute.warehouse_events with event_type = 'STARTING': each start means a cluster was added",
+  "system.compute.warehouse_events: SCALED_UP / SCALED_DOWN events and the cluster_count column",
+  "system.compute.warehouse_events with event_type = 'UPSCALED' and the max_clusters column",
+  "system.compute.warehouse_events with event_type = 'RUNNING' and cluster_count = 1"
+ ],
+ "explanation_en": "Warehouse events reference: SCALED_UP is «A new cluster was added to the warehouse», SCALED_DOWN means a cluster was removed, and cluster_count is «The number of clusters that are actively running». The page's examples include a query to «Identify warehouses that are upscaled longer than expected». Tempting A is wrong: STARTING means the warehouse is starting up, not scaling. There is no UPSCALED event type, and RUNNING with one cluster describes a warehouse that is not upscaled.\nGuide objective: Use Databricks system tables (billing, compute, access, lakeflow) for cost analysis, auditing, and workload monitoring.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/admin/system-tables/warehouse-events"
+ ]
+}

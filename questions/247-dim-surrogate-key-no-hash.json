@@ -1,0 +1,25 @@
+{
+ "id": "247-dim-surrogate-key-no-hash",
+ "topic": "Раздел 9 · Data Modeling",
+ "question": "Вы строите dim_customer в Lakeflow pipeline. Коллега предлагает surrogate key = sha2(customer_id) для всех измерений. Что рекомендует документация по dimensional modeling?",
+ "options": [
+  "Использовать sha2(natural_key) — детерминированный хэш лучше всего подходит для liquid clustering",
+  "Предпочитать natural key; surrogate — только если источник переиспользует или меняет ID, и выводить его детерминированно, но не хэшем; IDENTITY — только для append-only источника без full refresh",
+  "Всегда использовать IDENTITY: значения стабильны даже после full refresh",
+  "Генерировать uuid() при каждой загрузке, чтобы ключи были уникальными"
+ ],
+ "correct": "B",
+ "explanation": "Страница Dimensional modeling in Lakeflow pipelines: surrogate key нужен, только «when a source reuses or changes IDs». Совет — «avoid a hash surrogate such as sha2(natural_key)», потому что «A hash is not order-preserving», а это плохо для liquid clustering и Z-order (поэтому соблазнительный A неверен). IDENTITY подходит, лишь когда upstream «append-only and never full-refreshed»: при перестройке ID могут переназначиться, что ломает join фактов с измерениями (C неверен).\nЦель гайда: Design dimensional models for analytical workloads, leveraging Materialized Views for pre-computed aggregation and Unity Catalog Metric Views for governed, reusable metric definitions, to ensure efficient querying and aggregation.",
+ "topic_en": "Section 9 · Data Modeling",
+ "question_en": "You are building dim_customer in a Lakeflow pipeline. A colleague proposes surrogate key = sha2(customer_id) for every dimension. What does the dimensional modeling documentation recommend?",
+ "options_en": [
+  "Use sha2(natural_key): a deterministic hash is best for liquid clustering",
+  "Prefer the natural key; use a surrogate only if the source reuses or changes IDs, and derive it deterministically but not as a hash; IDENTITY only for an append-only source that is never full-refreshed",
+  "Always use IDENTITY: values are stable even after a full refresh",
+  "Generate uuid() on every load so keys are unique"
+ ],
+ "explanation_en": "Page Dimensional modeling in Lakeflow pipelines: use a surrogate key only «when a source reuses or changes IDs». It advises «avoid a hash surrogate such as sha2(natural_key)», because «A hash is not order-preserving», which hurts liquid clustering and Z-order (so tempting A is wrong). IDENTITY fits only when upstream is «append-only and never full-refreshed»: a rebuild can reassign IDs and break fact-to-dimension joins (C is wrong).\nGuide objective: Design dimensional models for analytical workloads, leveraging Materialized Views for pre-computed aggregation and Unity Catalog Metric Views for governed, reusable metric definitions, to ensure efficient querying and aggregation.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/ldp/best-practices/dimensional-modeling"
+ ]
+}

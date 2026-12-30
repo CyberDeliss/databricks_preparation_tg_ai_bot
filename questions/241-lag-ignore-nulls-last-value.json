@@ -1,0 +1,25 @@
+{
+ "id": "241-lag-ignore-nulls-last-value",
+ "topic": "Раздел 3 · Data Manipulation (window functions)",
+ "question": "В таблице prices(product, day, price) в некоторые дни price = NULL. Для каждой строки нужна предыдущая непустая цена того же товара. Какое выражение подходит?",
+ "options": [
+  "lag(price, 1, 0) OVER (PARTITION BY product ORDER BY day)",
+  "lag(price) OVER (PARTITION BY product ORDER BY day)",
+  "lag(price) IGNORE NULLS OVER (PARTITION BY product ORDER BY day)",
+  "lag(price, -1) OVER (PARTITION BY product ORDER BY day)"
+ ],
+ "correct": "C",
+ "explanation": "Функция lag: «When IGNORE NULLS is specified, any expr value that is NULL is ignored», а по умолчанию действует RESPECT NULLS — поэтому B вернёт NULL, если предыдущий день пустой. Соблазнительный A неверен: `default` применяется, только «If there is no row at the specified offset within the partition», то есть для первой строки, а не для NULL-значений. D с отрицательным offset читает следующую строку, а не предыдущую.\nЦель гайда: Apply advanced data transformations, including window functions, joins, and aggregations, using Spark SQL and PySpark to process large datasets.",
+ "topic_en": "Section 3 · Data Manipulation (window functions)",
+ "question_en": "In prices(product, day, price) some days have price = NULL. For each row you need the previous non-NULL price of the same product. Which expression fits?",
+ "options_en": [
+  "lag(price, 1, 0) OVER (PARTITION BY product ORDER BY day)",
+  "lag(price) OVER (PARTITION BY product ORDER BY day)",
+  "lag(price) IGNORE NULLS OVER (PARTITION BY product ORDER BY day)",
+  "lag(price, -1) OVER (PARTITION BY product ORDER BY day)"
+ ],
+ "explanation_en": "lag function: «When IGNORE NULLS is specified, any expr value that is NULL is ignored», and the default is RESPECT NULLS, so B returns NULL when the previous day is empty. Tempting A is wrong: `default` applies only «If there is no row at the specified offset within the partition», i.e. to the first row, not to NULL values. D with a negative offset reads the following row, not the preceding one.\nGuide objective: Apply advanced data transformations, including window functions, joins, and aggregations, using Spark SQL and PySpark to process large datasets.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/lag"
+ ]
+}

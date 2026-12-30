@@ -1,0 +1,25 @@
+{
+ "id": "243-cdf-inclusive-start-version",
+ "topic": "Раздел 5 · Cost & Performance (CDF)",
+ "question": "Batch-задача инкрементально читает CDF таблицы silver_orders и сохраняет последнюю обработанную версию. Прошлый запуск обработал изменения по версию 12 включительно. Как прочитать следующую порцию без дублей?",
+ "options": [
+  "table_changes('silver_orders', 12) — стартовая версия исключается",
+  "table_changes('silver_orders', 12, 12) — это возвращает только новые версии",
+  "table_changes('silver_orders', 13) — границы включительные, конец по умолчанию — последняя версия",
+  "Отфильтровать _commit_timestamp > now() - INTERVAL 1 DAY — версии в CDF не хранятся"
+ ],
+ "correct": "C",
+ "explanation": "Страница Change data feed: «Start and end versions are inclusive», а если задана только стартовая версия, чтение идёт до последней. Значит, после версии 12 читаем с 13. Соблазнительный A неверен: версия 12 включится повторно и даст дубли. D неверен: в CDF есть `_commit_version` — «the Delta log or table version containing the change».\nЦель гайда: Apply Change Data Feed (CDF) to expose row-level changes (updates/deletes) for efficient incremental downstream processing.",
+ "topic_en": "Section 5 · Cost & Performance (CDF)",
+ "question_en": "A batch job incrementally reads the CDF of silver_orders and stores the last processed version. The previous run processed changes up to and including version 12. How do you read the next portion without duplicates?",
+ "options_en": [
+  "table_changes('silver_orders', 12): the starting version is exclusive",
+  "table_changes('silver_orders', 12, 12): this returns only new versions",
+  "table_changes('silver_orders', 13): bounds are inclusive and the end defaults to the latest version",
+  "Filter _commit_timestamp > now() - INTERVAL 1 DAY: CDF does not store versions"
+ ],
+ "explanation_en": "Change data feed page: «Start and end versions are inclusive», and if only a starting version is given the read goes to the latest one. So after version 12 you read from 13. Tempting A is wrong: version 12 would be included again and produce duplicates. D is wrong: CDF has `_commit_version`, «the Delta log or table version containing the change».\nGuide objective: Apply Change Data Feed (CDF) to expose row-level changes (updates/deletes) for efficient incremental downstream processing.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/tables/features/change-data-feed"
+ ]
+}
