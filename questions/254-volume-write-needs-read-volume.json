@@ -1,0 +1,25 @@
+{
+ "id": "254-volume-write-needs-read-volume",
+ "topic": "Раздел 6 · Security & Compliance",
+ "question": "Сервисному принципалу ingest-задачи нужно загружать и удалять файлы в managed volume `main.landing.files`, но ничего больше (не владеть volume и не управлять правами). У него уже есть USE CATALOG на `main` и USE SCHEMA на `main.landing`. Какой минимальный набор привилегий на volume?",
+ "options": [
+  "READ VOLUME и WRITE VOLUME",
+  "Только WRITE VOLUME — запись не требует права на чтение",
+  "MODIFY на volume, как для таблиц",
+  "MANAGE на volume"
+ ],
+ "correct": "A",
+ "explanation": "Страница What are the privileges for volumes?: для операции «Create, delete, or update files» нужны USE CATALOG, USE SCHEMA, READ VOLUME и WRITE VOLUME; ownership не требуется. Значит при уже выданных USE CATALOG/USE SCHEMA минимально нужны READ VOLUME + WRITE VOLUME (A). Соблазнительный B неверен: в таблице прав записи READ VOLUME указан как обязательный. C — привилегия таблиц, на странице volumes её нет. D избыточен: MANAGE (или ownership) нужен для управления правами, DROP, переименования и смены владельца.\nЦель гайда: Apply least-privilege access control lists (ACLs) to secure Unity Catalog securable objects and workspace resources.",
+ "topic_en": "Section 6 · Security & Compliance",
+ "question_en": "An ingest job's service principal must upload and delete files in the managed volume `main.landing.files`, and nothing more (no ownership, no managing privileges). It already has USE CATALOG on `main` and USE SCHEMA on `main.landing`. What is the minimal set of privileges on the volume?",
+ "options_en": [
+  "READ VOLUME and WRITE VOLUME",
+  "Only WRITE VOLUME: writing does not require read access",
+  "MODIFY on the volume, as for tables",
+  "MANAGE on the volume"
+ ],
+ "explanation_en": "Page What are the privileges for volumes?: the «Create, delete, or update files» operation requires USE CATALOG, USE SCHEMA, READ VOLUME and WRITE VOLUME; ownership is not required. With USE CATALOG/USE SCHEMA already granted, the minimum is READ VOLUME + WRITE VOLUME (A). Tempting B is wrong: the privilege table lists READ VOLUME as required for writes. C is a table privilege and does not appear on the volumes page. D is excessive: MANAGE (or ownership) is needed to manage privileges, drop, rename or change the owner.\nGuide objective: Apply least-privilege access control lists (ACLs) to secure Unity Catalog securable objects and workspace resources.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/volumes/privileges"
+ ]
+}

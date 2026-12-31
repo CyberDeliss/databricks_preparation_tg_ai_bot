@@ -1,0 +1,25 @@
+{
+ "id": "253-lakeflow-sys-tables-same-region",
+ "topic": "Раздел 4 · Monitoring & Alerting",
+ "question": "У аккаунта есть workspace в us-east-1 и в eu-west-1. FinOps-инженер из workspace в us-east-1 строит отчёт по `system.lakeflow.job_run_timeline`, но не видит ни одного запуска джобов из европейского workspace. Почему и что делать?",
+ "options": [
+  "Нужно выдать SELECT на схему `system.lakeflow` для европейского workspace отдельно",
+  "Данные появятся через 24 часа: задержка доставки lakeflow-таблиц — сутки",
+  "Таблица хранит только джобы, созданные через legacy Jobs API",
+  "Таблицы lakeflow содержат записи всех workspace аккаунта только в том же облачном регионе; записи другого региона смотрят из workspace, развёрнутого в том регионе"
+ ],
+ "correct": "D",
+ "explanation": "Jobs system table reference: «These tables include records from all workspaces in your account deployed in the same cloud region», и «To see records from another region, you must view the tables from a workspace deployed in that region» (D). Соблазнительный B неверен: записи «typically available within one hour». A не решает проблему региона — права дают доступ к таблице, но не к данным другого региона. C путает с полями длительности, которые заполняются только для single-task джобов legacy API.\nЦель гайда: Use Databricks system tables (billing, compute, access, lakeflow) for cost analysis, auditing, and workload monitoring.",
+ "topic_en": "Section 4 · Monitoring & Alerting",
+ "question_en": "The account has a workspace in us-east-1 and one in eu-west-1. A FinOps engineer in the us-east-1 workspace builds a report on `system.lakeflow.job_run_timeline` but sees no job runs from the European workspace. Why, and what should be done?",
+ "options_en": [
+  "Grant SELECT on the `system.lakeflow` schema separately for the European workspace",
+  "The data will appear in 24 hours: lakeflow tables have a one-day delivery delay",
+  "The table stores only jobs created with the legacy Jobs API",
+  "The lakeflow tables include records from all account workspaces in the same cloud region only; records from another region are viewed from a workspace deployed in that region"
+ ],
+ "explanation_en": "Jobs system table reference: «These tables include records from all workspaces in your account deployed in the same cloud region», and «To see records from another region, you must view the tables from a workspace deployed in that region» (D). Tempting B is wrong: records are «typically available within one hour». A does not solve the region issue: privileges grant access to the table, not to another region's data. C confuses this with the duration columns, which are populated only for single-task jobs from the legacy APIs.\nGuide objective: Use Databricks system tables (billing, compute, access, lakeflow) for cost analysis, auditing, and workload monitoring.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/admin/system-tables/jobs"
+ ]
+}

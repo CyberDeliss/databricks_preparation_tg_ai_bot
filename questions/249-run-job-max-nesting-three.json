@@ -1,0 +1,25 @@
+{
+ "id": "249-run-job-max-nesting-three",
+ "topic": "Раздел 1 · Developing Code (Python & SQL)",
+ "question": "Оркестрация построена на задачах Run Job: job `master` запускает `region`, тот — `country`, тот — `store`, а `store` по задумке должен запускать `master` для следующего цикла. Что говорит документация о такой схеме?",
+ "options": [
+  "Схема поддерживается: Run Job просто вызывает «Run now» для целевого job, глубина не ограничена",
+  "Проблема только в ограничении max_concurrent_runs у `master`; если поднять его, схема корректна",
+  "Цикл допустим, если в каждой Run Job задаче задать свои job parameters",
+  "Не поддерживается: Databricks не поддерживает circular dependencies и вложенность более трёх Run Job задач"
+ ],
+ "correct": "D",
+ "explanation": "Страница Run Job task for jobs: «Databricks does not support jobs with circular dependencies or that nest more than three Run Job tasks». Здесь есть и цикл (`store` → `master`), и цепочка вложенности длиннее разрешённой; документация также предупреждает, что такие схемы могут блокироваться при деплое в будущих релизах. Соблазнительный C неверен: job parameters в Run Job лишь переопределяют параметры целевого job (как «Run now with different parameters») и не снимают ограничение. A и B игнорируют прямой запрет.\nЦель гайда: Create and automate ETL workloads using Lakeflow Jobs via the UI, API, and CLI.",
+ "topic_en": "Section 1 · Developing Code (Python & SQL)",
+ "question_en": "Orchestration is built on Run Job tasks: job `master` triggers `region`, which triggers `country`, which triggers `store`, and `store` is supposed to trigger `master` for the next cycle. What do the docs say about this design?",
+ "options_en": [
+  "It is supported: Run Job just calls «Run now» on the target job, and depth is unlimited",
+  "The only problem is `master`'s max_concurrent_runs limit; raising it makes the design valid",
+  "The loop is allowed if every Run Job task sets its own job parameters",
+  "Not supported: Databricks does not support circular dependencies or nesting more than three Run Job tasks"
+ ],
+ "explanation_en": "Page Run Job task for jobs: «Databricks does not support jobs with circular dependencies or that nest more than three Run Job tasks». This design has both a cycle (`store` → `master`) and a nesting chain longer than allowed; the docs also warn that such patterns may be blocked at deploy time in a future release. Tempting C is wrong: job parameters in Run Job only override the target job's parameters (like «Run now with different parameters») and do not lift the restriction. A and B ignore an explicit prohibition.\nGuide objective: Create and automate ETL workloads using Lakeflow Jobs via the UI, API, and CLI.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/jobs/tasks/run-job"
+ ]
+}

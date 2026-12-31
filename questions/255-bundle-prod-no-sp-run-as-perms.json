@@ -1,0 +1,25 @@
+{
+ "id": "255-bundle-prod-no-sp-run-as-perms",
+ "topic": "Раздел 8 · Debugging & Deploying",
+ "question": "Target `prod` бандла объявлен с `mode: production`. Команда пока деплоит от имени пользователя, а не service principal, и не задала в бандле `run_as` и `permissions`. Что добавочно проверяет production mode в такой ситуации?",
+ "options": [
+  "Ничего: при деплое от пользователя production mode автоматически переходит в development mode",
+  "Только то, что все schedules и triggers поставлены на паузу",
+  "Что пути artifact_path, file_path, root_path и state_path не переопределены на конкретного пользователя, и что заданы mappings `run_as` и `permissions`",
+  "Что каждый job ссылается на существующий all-purpose cluster"
+ ],
+ "correct": "C",
+ "explanation": "Страница Declarative Automation Bundles deployment modes: Databricks рекомендует service principals для production, а «If you do not use service principals, then note the following additional behaviors»: проверяется, что artifact_path, file_path, root_path и state_path не «overridden to a specific user», и что mappings `run_as` и `permissions` указаны (C). Соблазнительный B описывает development mode («Pauses all schedules and triggers»), а не production. A выдуман. D противоречит production mode, который не позволяет переопределять существующие определения кластеров.\nЦель гайда: Deploy Databricks resources using Declarative Automation Bundles (formerly Databricks Asset Bundles).",
+ "topic_en": "Section 8 · Debugging & Deploying",
+ "question_en": "A bundle's `prod` target is declared with `mode: production`. The team still deploys as a user rather than a service principal and has not set `run_as` and `permissions` in the bundle. What does production mode additionally validate in this situation?",
+ "options_en": [
+  "Nothing: when deploying as a user, production mode automatically falls back to development mode",
+  "Only that all schedules and triggers are paused",
+  "That artifact_path, file_path, root_path and state_path are not overridden to a specific user, and that the `run_as` and `permissions` mappings are specified",
+  "That every job references an existing all-purpose cluster"
+ ],
+ "explanation_en": "Page Declarative Automation Bundles deployment modes: Databricks recommends service principals for production, and «If you do not use service principals, then note the following additional behaviors»: it validates that artifact_path, file_path, root_path and state_path are not «overridden to a specific user», and that the `run_as` and `permissions` mappings are specified (C). Tempting B describes development mode («Pauses all schedules and triggers»), not production. A is made up. D contradicts production mode, which does not allow overriding existing cluster definitions.\nGuide objective: Deploy Databricks resources using Declarative Automation Bundles (formerly Databricks Asset Bundles).",
+ "sources": [
+  "https://docs.databricks.com/aws/en/dev-tools/bundles/deployment-modes"
+ ]
+}

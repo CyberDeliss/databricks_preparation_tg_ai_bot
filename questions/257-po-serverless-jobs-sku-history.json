@@ -1,0 +1,25 @@
+{
+ "id": "257-po-serverless-jobs-sku-history",
+ "topic": "Раздел 5 · Cost & Performance",
+ "question": "Команда перевела UC managed tables на predictive optimization и выключила свой кластер для ночных OPTIMIZE/VACUUM. Финансы спрашивают: на каком compute теперь выполняется обслуживание, нужно ли его настраивать, и где смотреть операции и их стоимость?",
+ "options": [
+  "На serverless compute for jobs, оплата по serverless jobs SKU, compute настраивать не нужно; операции, стоимость и эффект — в `system.storage.predictive_optimization_operations_history`",
+  "На SQL warehouse владельца таблицы; стоимость видна в Query History этого warehouse",
+  "На кластере, который последним писал в таблицу; его нужно держать включённым",
+  "Обслуживание бесплатное и не тарифицируется, поэтому системной таблицы для него нет"
+ ],
+ "correct": "A",
+ "explanation": "Страница Predictive optimization for Unity Catalog managed tables: операции выполняются на serverless compute for jobs, и «Your account is billed for this compute using a serverless jobs SKU». Для наблюдения есть `system.storage.predictive_optimization_operations_history`, которая даёт «observability into predictive optimization operations, costs, and impact» (A). Именно это снижает операционную нагрузку: не нужен собственный кластер или расписание. Соблазнительный B неверен: SQL warehouses упомянуты лишь в требованиях («SQL warehouses or Databricks Runtime 12.2 LTS or above»), а не как место выполнения. C и D противоречат документации.\nЦель гайда: Explain how Unity Catalog managed tables, Predictive Optimization, and Liquid Clustering reduce operational and maintenance overhead for a given workload.",
+ "topic_en": "Section 5 · Cost & Performance",
+ "question_en": "A team moved its UC managed tables to predictive optimization and shut down the cluster that ran nightly OPTIMIZE/VACUUM. Finance asks: what compute runs the maintenance now, does it need configuring, and where can operations and their cost be seen?",
+ "options_en": [
+  "Serverless compute for jobs, billed under a serverless jobs SKU, with no compute to configure; operations, cost and impact are in `system.storage.predictive_optimization_operations_history`",
+  "The table owner's SQL warehouse; the cost appears in that warehouse's Query History",
+  "The cluster that last wrote to the table; it must be kept running",
+  "Maintenance is free and not billed, so there is no system table for it"
+ ],
+ "explanation_en": "Page Predictive optimization for Unity Catalog managed tables: operations run on serverless compute for jobs, and «Your account is billed for this compute using a serverless jobs SKU». For observability there is `system.storage.predictive_optimization_operations_history`, which provides «observability into predictive optimization operations, costs, and impact» (A). This is what cuts operational overhead: no own cluster or schedule is needed. Tempting B is wrong: SQL warehouses appear only in the prerequisites («SQL warehouses or Databricks Runtime 12.2 LTS or above»), not as where the work runs. C and D contradict the docs.\nGuide objective: Explain how Unity Catalog managed tables, Predictive Optimization, and Liquid Clustering reduce operational and maintenance overhead for a given workload.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/optimizations/predictive-optimization"
+ ]
+}

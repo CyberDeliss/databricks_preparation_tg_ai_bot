@@ -1,0 +1,25 @@
+{
+ "id": "256-optimize-where-partition-cols-only",
+ "topic": "Раздел 9 · Data Modeling",
+ "question": "Таблица `events` (Delta, без liquid clustering) партиционирована по `event_date`. Ночная компакция должна уплотнять только свежие данные, и инженер пишет `OPTIMIZE events WHERE country = 'DE'`. Что верно по справке OPTIMIZE?",
+ "options": [
+  "Сработает: WHERE в OPTIMIZE принимает любой предикат, как в DELETE",
+  "Сработает, но перепишет всю таблицу, игнорируя фильтр",
+  "Нужно добавить ZORDER BY (country), тогда фильтр по country станет допустимым",
+  "Не подходит: поддерживаются только фильтры по ключам партиционирования/кластеризации; для свежих данных нужно `WHERE event_date >= ...`"
+ ],
+ "correct": "D",
+ "explanation": "Справка OPTIMIZE: WHERE «Optimizes the subset of rows matching a partition / clustering predicate» и «Only filters on partition / clustering key attributes are supported». `country` не ключ партиционирования, поэтому верен D — фильтровать по `event_date`. Соблазнительный C неверен: ZORDER BY — это способ раскладки данных, он не расширяет допустимые предикаты WHERE. Для таблиц с liquid clustering документация предлагает отдельную форму `OPTIMIZE table_name FULL WHERE predicate` (Databricks Runtime 18.1+). Бонус: bin-packing «is idempotent» — повторный запуск на тех же данных ничего не делает.\nЦель гайда: Design scalable Delta/Iceberg table layouts for large data assets by mapping partitioning to data grain, aligning clustering to relationship access patterns, and maintaining balanced file sizes through compaction.",
+ "topic_en": "Section 9 · Data Modeling",
+ "question_en": "Table `events` (Delta, no liquid clustering) is partitioned by `event_date`. Nightly compaction should compact only recent data, and the engineer writes `OPTIMIZE events WHERE country = 'DE'`. What is true per the OPTIMIZE reference?",
+ "options_en": [
+  "It works: WHERE in OPTIMIZE accepts any predicate, as in DELETE",
+  "It works but rewrites the whole table, ignoring the filter",
+  "Add ZORDER BY (country), and then a filter on country becomes valid",
+  "It does not fit: only filters on partition/clustering key attributes are supported; for recent data use `WHERE event_date >= ...`"
+ ],
+ "explanation_en": "OPTIMIZE reference: WHERE «Optimizes the subset of rows matching a partition / clustering predicate» and «Only filters on partition / clustering key attributes are supported». `country` is not a partition key, so D is right: filter on `event_date`. Tempting C is wrong: ZORDER BY is a data layout technique; it does not widen the allowed WHERE predicates. For liquid clustering tables the docs offer a separate form, `OPTIMIZE table_name FULL WHERE predicate` (Databricks Runtime 18.1+). Bonus: bin-packing «is idempotent», so a second run on the same data has no effect.\nGuide objective: Design scalable Delta/Iceberg table layouts for large data assets by mapping partitioning to data grain, aligning clustering to relationship access patterns, and maintaining balanced file sizes through compaction.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/delta-optimize"
+ ]
+}

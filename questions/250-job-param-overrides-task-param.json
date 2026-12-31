@@ -1,0 +1,25 @@
+{
+ "id": "250-job-param-overrides-task-param",
+ "topic": "Раздел 1 · Developing Code (Python & SQL)",
+ "question": "В job задан job parameter `env = prod`. У notebook-задачи `load` в настройках задачи есть task parameter `env = dev` (key-value). Какое значение `env` получит задача `load` при обычном запуске?",
+ "options": [
+  "`prod`: если ключ совпадает, job parameter имеет приоритет; job parameters автоматически передаются в задачи с key-value параметрами",
+  "`dev`: параметр уровня задачи всегда точнее и перекрывает job parameter",
+  "Запуск упадёт с ошибкой конфликта одинаковых ключей",
+  "Задача получит оба значения в виде массива `[\"prod\", \"dev\"]`"
+ ],
+ "correct": "A",
+ "explanation": "Страница о job parameters в Lakeflow Jobs: «For tasks that take key-value parameters, job parameters are pushed down automatically», и «if a job parameter and a task parameter share a key, the job parameter takes precedence». Значит `load` получит `prod` (A). Соблазнительный B — интуиция «частное важнее общего», но документация говорит обратное. Ошибки конфликта нет (C), массива тоже (D). Нюанс: задачи с параметрами в виде JSON-массива job parameters автоматически не получают — там нужна ссылка `{{job.parameters.<name>}}`.\nЦель гайда: Create and automate ETL workloads using Lakeflow Jobs via the UI, API, and CLI.",
+ "topic_en": "Section 1 · Developing Code (Python & SQL)",
+ "question_en": "A job defines the job parameter `env = prod`. The notebook task `load` has a task parameter `env = dev` (key-value) in its task settings. What value of `env` does `load` receive on a normal run?",
+ "options_en": [
+  "`prod`: when keys match, the job parameter takes precedence; job parameters are pushed down automatically to tasks with key-value parameters",
+  "`dev`: the task-level parameter is always more specific and overrides the job parameter",
+  "The run fails with a duplicate-key conflict error",
+  "The task receives both values as an array `[\"prod\", \"dev\"]`"
+ ],
+ "explanation_en": "The Lakeflow Jobs job parameters page: «For tasks that take key-value parameters, job parameters are pushed down automatically», and «if a job parameter and a task parameter share a key, the job parameter takes precedence». So `load` gets `prod` (A). Tempting B is the intuition that the more specific setting wins, but the docs say the opposite. There is no conflict error (C) and no array (D). Note: tasks that take JSON-array parameters do not receive job parameters automatically; they must reference `{{job.parameters.<name>}}`.\nGuide objective: Create and automate ETL workloads using Lakeflow Jobs via the UI, API, and CLI.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/jobs/job-parameters"
+ ]
+}

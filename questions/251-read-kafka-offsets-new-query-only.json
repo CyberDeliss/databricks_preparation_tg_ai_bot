@@ -1,0 +1,25 @@
+{
+ "id": "251-read-kafka-offsets-new-query-only",
+ "topic": "Раздел 2 · Data Ingestion & Acquisition",
+ "question": "Streaming table создана через `FROM STREAM read_kafka(bootstrapServers => ..., subscribe => 'orders')` без указания startingOffsets и уже работает неделю. Аналитики просят догрузить старые сообщения, и инженер добавляет `startingOffsets => 'earliest'` и запускает обычный (не full) refresh. Что произойдёт?",
+ "options": [
+  "Таблица перечитает топик с самого раннего доступного offset и добавит старые сообщения",
+  "Refresh упадёт: startingOffsets нельзя менять у существующей streaming table",
+  "Ничего не изменится: для streaming-запросов startingOffsets применяется только при старте нового запроса, перезапущенный запрос продолжает с offsets из checkpoint",
+  "Таблица прочитает только сообщения за последние сутки, потому что `earliest` ограничен retention checkpoint"
+ ],
+ "correct": "C",
+ "explanation": "Справка read_kafka: для startingOffsets «For streaming queries, this only applies when a new query is started», а «Restarted streaming queries will continue from the offsets defined in the query checkpoint». По умолчанию для streaming — `\"latest\"`, поэтому первые запуски начали с конца топика, а смена опции у уже работающего потока ничего не даёт (C). Соблазнительный A был бы верен только для нового запроса (с новым checkpoint). B и D не подтверждаются документацией.\nЦель гайда: Develop data ingestion pipelines to ingest a variety of data formats, including Delta Lake, Parquet, JSON, Iceberg, CSV, and Binary from diverse sources such as message buses (Kafka, Kinesis, Pub/Sub) and cloud storage.",
+ "topic_en": "Section 2 · Data Ingestion & Acquisition",
+ "question_en": "A streaming table was created with `FROM STREAM read_kafka(bootstrapServers => ..., subscribe => 'orders')` without startingOffsets and has run for a week. Analysts ask to backfill old messages, so the engineer adds `startingOffsets => 'earliest'` and runs a normal (not full) refresh. What happens?",
+ "options_en": [
+  "The table rereads the topic from the earliest available offset and appends the old messages",
+  "The refresh fails: startingOffsets cannot be changed on an existing streaming table",
+  "Nothing changes: for streaming queries startingOffsets applies only when a new query is started; a restarted query continues from the offsets in its checkpoint",
+  "The table reads only the last day of messages, because `earliest` is limited by checkpoint retention"
+ ],
+ "explanation_en": "read_kafka reference: for startingOffsets «For streaming queries, this only applies when a new query is started», and «Restarted streaming queries will continue from the offsets defined in the query checkpoint». The streaming default is `\"latest\"`, so the first runs started at the end of the topic, and changing the option on a running stream does nothing (C). Tempting A would only be true for a new query (with a new checkpoint). B and D are not supported by the docs.\nGuide objective: Develop data ingestion pipelines to ingest a variety of data formats, including Delta Lake, Parquet, JSON, Iceberg, CSV, and Binary from diverse sources such as message buses (Kafka, Kinesis, Pub/Sub) and cloud storage.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/read_kafka"
+ ]
+}

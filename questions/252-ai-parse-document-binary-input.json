@@ -1,0 +1,25 @@
+{
+ "id": "252-ai-parse-document-binary-input",
+ "topic": "Раздел 3 · Data Manipulation",
+ "question": "В volume `/Volumes/main/raw/contracts` лежат PDF-договоры. Нужно в пайплайне извлечь из них структурированное содержимое с помощью `ai_parse_document`. Какой запрос соответствует документации?",
+ "options": [
+  "`SELECT path, ai_parse_document(path) FROM READ_FILES('/Volumes/main/raw/contracts', format => 'binaryFile')` — функция принимает путь к файлу",
+  "`SELECT path, ai_parse_document(content) FROM READ_FILES('/Volumes/main/raw/contracts', format => 'binaryFile')` — функция принимает BINARY и возвращает VARIANT",
+  "`SELECT ai_parse_document(value) FROM READ_FILES('/Volumes/main/raw/contracts', format => 'text')` — PDF нужно сначала прочитать как текст",
+  "`SELECT ai_query('databricks-parse', path) FROM ...` — парсинг документов делается только через ai_query"
+ ],
+ "correct": "B",
+ "explanation": "Справка ai_parse_document: аргумент content — «A BINARY expression representing the input byte array data», такой столбец даёт ридер binaryFile, а «The output is of VARIANT type». Пример из документации — ровно `ai_parse_document(content) FROM READ_FILES(..., format => 'binaryFile')` (B). Соблазнительный A неверен: path — строка с путём, а не байты документа. C ломает бинарный PDF чтением как текста. D выдуман: у ai_parse_document своя сигнатура. Поддерживаются PDF, изображения, DOC/DOCX, PPT/PPTX; лимиты — 500 страниц и 100 MB на файл.\nЦель гайда: Apply AI functions, including ai_query, to perform model inference within data pipelines for enrichment and classification tasks.",
+ "topic_en": "Section 3 · Data Manipulation",
+ "question_en": "The volume `/Volumes/main/raw/contracts` holds PDF contracts. A pipeline must extract their structured content with `ai_parse_document`. Which query matches the docs?",
+ "options_en": [
+  "`SELECT path, ai_parse_document(path) FROM READ_FILES('/Volumes/main/raw/contracts', format => 'binaryFile')`: the function takes a file path",
+  "`SELECT path, ai_parse_document(content) FROM READ_FILES('/Volumes/main/raw/contracts', format => 'binaryFile')`: the function takes BINARY and returns VARIANT",
+  "`SELECT ai_parse_document(value) FROM READ_FILES('/Volumes/main/raw/contracts', format => 'text')`: the PDF must first be read as text",
+  "`SELECT ai_query('databricks-parse', path) FROM ...`: document parsing is done only through ai_query"
+ ],
+ "explanation_en": "ai_parse_document reference: the content argument is «A BINARY expression representing the input byte array data», such a column comes from the binaryFile reader, and «The output is of VARIANT type». The docs' example is exactly `ai_parse_document(content) FROM READ_FILES(..., format => 'binaryFile')` (B). Tempting A is wrong: path is a string with the location, not the document bytes. C breaks a binary PDF by reading it as text. D is made up: ai_parse_document has its own signature. Supported inputs include PDF, images, DOC/DOCX, PPT/PPTX; limits are 500 pages and 100 MB per file.\nGuide objective: Apply AI functions, including ai_query, to perform model inference within data pipelines for enrichment and classification tasks.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_parse_document"
+ ]
+}

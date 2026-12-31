@@ -1,0 +1,25 @@
+{
+ "id": "248-tws-rocksdb-below-17-3",
+ "topic": "Раздел 1 · Developing Code (Python & SQL)",
+ "question": "Команда переписывает stateful-логику на `transformWithState` (Python). Кластер — dedicated access mode, Databricks Runtime 16.4 LTS, state store не настраивался. Что нужно сделать по документации, чтобы запрос мог работать?",
+ "options": [
+  "Перейти на standard access mode: на dedicated compute `transformWithState` не поддерживается",
+  "Явно сконфигурировать RocksDB state store provider: он стал провайдером по умолчанию только с Databricks Runtime 17.3 LTS",
+  "Переключить time mode на EventTime и задать TTL для state, иначе state store не создаётся",
+  "Ничего: в любой версии Runtime `transformWithState` сам выбирает RocksDB"
+ ],
+ "correct": "B",
+ "explanation": "Страница Build a custom stateful application: «RocksDB is the default state store provider in Databricks Runtime 17.3 LTS and above», а «For Databricks Runtime versions below 17.3 LTS, you must configure the RocksDB state store provider». 16.4 LTS ниже 17.3, значит провайдер нужно задать явно (B). Соблазнительный D верен только для 17.3 LTS+. A неверен: функция доступна с DBR 16.2, а ограничение по версии (Python с 16.3) относится как раз к standard access mode. C неверен вдвойне: «TTL is not supported with EventTime».\nЦель гайда: Apply Structured Streaming stateful-processing semantics, including watermarks, output modes, foreachBatch, and checkpoints for fault-tolerant exactly-once state recovery.",
+ "topic_en": "Section 1 · Developing Code (Python & SQL)",
+ "question_en": "A team is rewriting stateful logic with `transformWithState` (Python). The cluster uses dedicated access mode on Databricks Runtime 16.4 LTS, and the state store has not been configured. According to the docs, what must be done for the query to work?",
+ "options_en": [
+  "Switch to standard access mode: `transformWithState` is not supported on dedicated compute",
+  "Explicitly configure the RocksDB state store provider: it became the default provider only in Databricks Runtime 17.3 LTS",
+  "Switch the time mode to EventTime and set a state TTL, otherwise the state store is not created",
+  "Nothing: on every Runtime version `transformWithState` picks RocksDB by itself"
+ ],
+ "explanation_en": "Page Build a custom stateful application: «RocksDB is the default state store provider in Databricks Runtime 17.3 LTS and above», and «For Databricks Runtime versions below 17.3 LTS, you must configure the RocksDB state store provider». 16.4 LTS is below 17.3, so the provider must be set explicitly (B). Tempting D is true only for 17.3 LTS+. A is wrong: the API is available from DBR 16.2, and the version limit (Python from 16.3) applies to standard access mode. C is doubly wrong: «TTL is not supported with EventTime».\nGuide objective: Apply Structured Streaming stateful-processing semantics, including watermarks, output modes, foreachBatch, and checkpoints for fault-tolerant exactly-once state recovery.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/stateful-applications"
+ ]
+}
