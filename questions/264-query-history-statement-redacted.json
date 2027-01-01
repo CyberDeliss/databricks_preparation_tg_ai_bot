@@ -1,0 +1,25 @@
+{
+ "id": "264-query-history-statement-redacted",
+ "topic": "Раздел 4 · Monitoring & Alerting (system tables)",
+ "question": "Аккаунт-админ выдал платформенному инженеру SELECT на `system.query.history`. Инженер видит длительности запросов, но колонка `statement_text` везде содержит `<REDACTED>`. Как дать ему полный текст запросов?",
+ "options": [
+  "Дополнительно выдать MODIFY на `system.query.history`",
+  "Подождать около часа: текст появляется после полной загрузки записей",
+  "Текст доступен только для запросов SQL warehouses, а у serverless jobs он всегда скрыт",
+  "Добавить инженера в группу `databricks_pii_access` (или сделать аккаунт-админом)"
+ ],
+ "correct": "D",
+ "explanation": "Страница Query history system table reference: «By default, only account admins have access to the system table», а «The statement_text field returns <REDACTED> by default». Полный текст могут читать «Account admins and members of the databricks_pii_access group» (D). Соблазнительный B неверен: задержка появления записей (обычно в пределах часа) не связана с маскированием текста. A — привилегия записи не снимает маску; C — маскирование не зависит от типа compute.\nЦель гайда: Use Databricks system tables (billing, compute, access, lakeflow) for cost analysis, auditing, and workload monitoring.",
+ "topic_en": "Section 4 · Monitoring & Alerting (system tables)",
+ "question_en": "An account admin granted a platform engineer SELECT on `system.query.history`. The engineer sees query durations, but the `statement_text` column contains `<REDACTED>` everywhere. How do you give them the full query text?",
+ "options_en": [
+  "Also grant MODIFY on `system.query.history`",
+  "Wait about an hour: the text appears once records are fully loaded",
+  "Text is available only for SQL warehouse queries; for serverless jobs it is always hidden",
+  "Add the engineer to the `databricks_pii_access` group (or make them an account admin)"
+ ],
+ "explanation_en": "Page Query history system table reference: «By default, only account admins have access to the system table», and «The statement_text field returns <REDACTED> by default». Full text can be read by «Account admins and members of the databricks_pii_access group» (D). Tempting B is wrong: record latency (typically within an hour) has nothing to do with text masking. A — a write privilege does not lift the mask; C — masking does not depend on compute type.\nGuide objective: Use Databricks system tables (billing, compute, access, lakeflow) for cost analysis, auditing, and workload monitoring.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/admin/system-tables/query-history"
+ ]
+}

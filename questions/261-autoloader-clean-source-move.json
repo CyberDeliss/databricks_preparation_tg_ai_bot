@@ -1,0 +1,25 @@
+{
+ "id": "261-autoloader-clean-source-move",
+ "topic": "Раздел 2 · Data Ingestion & Acquisition (Auto Loader)",
+ "question": "Auto Loader (DBR 16.4+) читает файлы из `/Volumes/prod/raw/landing/orders/`. Обработанные файлы нужно через 14 дней переносить в архив, а не копить в каталоге-источнике. Какая настройка корректна?",
+ "options": [
+  "`cloudFiles.cleanSource = DELETE` с `cloudFiles.cleanSource.retentionDuration` 3 дня",
+  "`cloudFiles.cleanSource = MOVE`, `moveDestination` = `/Volumes/prod/raw/landing/archive/orders/`, retention 14 дней; у Auto Loader есть права на запись туда",
+  "`cloudFiles.cleanSource = MOVE`, `moveDestination` = `/Volumes/prod/raw/landing/orders/_archive/`",
+  "`cloudFiles.cleanSource = MOVE`, `moveDestination` в другом бакете `s3://archive-bucket/orders/`"
+ ],
+ "correct": "B",
+ "explanation": "Страница Clean up processed files with Auto Loader: при MOVE файлы переносятся в `cloudFiles.cleanSource.moveDestination` после retention duration (B). Назначение должно «Not be a child of the source directory» и находиться в той же external location, volume или DBFS mount; «Auto Loader must have write permissions to this directory». Соблазнительный A неверен дважды: нужен архив, а для DELETE срок «Must be greater than 7 days». C — подкаталог источника, D — перенос между бакетами не поддерживается. Учтите: файлы не гарантированно очищаются сразу по истечении срока.\nЦель гайда: Develop data ingestion pipelines to ingest a variety of data formats, including Delta Lake, Parquet, JSON, Iceberg, CSV, and Binary from diverse sources such as message buses (Kafka, Kinesis, Pub/Sub) and cloud storage.",
+ "topic_en": "Section 2 · Data Ingestion & Acquisition (Auto Loader)",
+ "question_en": "Auto Loader (DBR 16.4+) reads files from `/Volumes/prod/raw/landing/orders/`. Processed files must be moved to an archive after 14 days instead of piling up in the source directory. Which setting is correct?",
+ "options_en": [
+  "`cloudFiles.cleanSource = DELETE` with `cloudFiles.cleanSource.retentionDuration` of 3 days",
+  "`cloudFiles.cleanSource = MOVE`, `moveDestination` = `/Volumes/prod/raw/landing/archive/orders/`, retention 14 days; Auto Loader has write permission there",
+  "`cloudFiles.cleanSource = MOVE`, `moveDestination` = `/Volumes/prod/raw/landing/orders/_archive/`",
+  "`cloudFiles.cleanSource = MOVE`, `moveDestination` in another bucket `s3://archive-bucket/orders/`"
+ ],
+ "explanation_en": "Page Clean up processed files with Auto Loader: with MOVE, files go to `cloudFiles.cleanSource.moveDestination` after the retention duration (B). The destination must «Not be a child of the source directory» and be in the same external location, volume or DBFS mount; «Auto Loader must have write permissions to this directory». Tempting A is wrong twice: an archive is needed, and for DELETE the duration «Must be greater than 7 days». C is a child of the source, D is a cross-bucket move, which is not supported. Note: files are not guaranteed to be cleaned right when the duration expires.\nGuide objective: Develop data ingestion pipelines to ingest a variety of data formats, including Delta Lake, Parquet, JSON, Iceberg, CSV, and Binary from diverse sources such as message buses (Kafka, Kinesis, Pub/Sub) and cloud storage.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/clean-source"
+ ]
+}

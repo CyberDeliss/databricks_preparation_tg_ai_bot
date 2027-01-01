@@ -1,0 +1,25 @@
+{
+ "id": "263-approx-count-distinct-rsd",
+ "topic": "Раздел 3 · Data Manipulation (aggregations)",
+ "question": "Дашборд считает уникальных посетителей по таблице в миллиарды строк; `count(DISTINCT user_id)` слишком медленный. Бизнес согласен на погрешность не более 2%. Что выбрать?",
+ "options": [
+  "`approx_count_distinct(user_id, 0.02)`",
+  "`approx_count_distinct(user_id)` — по умолчанию погрешность не превышает 1%",
+  "`count(DISTINCT user_id) FILTER (WHERE user_id IS NOT NULL)` — FILTER делает подсчёт приближённым и быстрым",
+  "`approx_percentile(user_id, 0.02)`"
+ ],
+ "correct": "A",
+ "explanation": "Страница approx_count_distinct aggregate function: функция использует «the dense version of the HyperLogLog++ (HLL++) algorithm», аргумент relativeSD «Defines the maximum relative standard deviation allowed» (A), а без него «Results are accurate within a default value of 5%». Соблазнительный B неверен: по умолчанию 5%, а не 1%, что больше допустимых 2%. C остаётся точным подсчётом: FILTER лишь отбирает строки. D считает процентиль значения, а не число уникальных.\nЦель гайда: Apply advanced data transformations, including window functions, joins, and aggregations, using Spark SQL and PySpark to process large datasets.",
+ "topic_en": "Section 3 · Data Manipulation (aggregations)",
+ "question_en": "A dashboard counts unique visitors over a table with billions of rows; `count(DISTINCT user_id)` is too slow. The business accepts at most 2% error. What do you choose?",
+ "options_en": [
+  "`approx_count_distinct(user_id, 0.02)`",
+  "`approx_count_distinct(user_id)` — by default the error is at most 1%",
+  "`count(DISTINCT user_id) FILTER (WHERE user_id IS NOT NULL)` — FILTER makes the count approximate and fast",
+  "`approx_percentile(user_id, 0.02)`"
+ ],
+ "explanation_en": "Page approx_count_distinct aggregate function: it uses «the dense version of the HyperLogLog++ (HLL++) algorithm», and the relativeSD argument «Defines the maximum relative standard deviation allowed» (A); without it «Results are accurate within a default value of 5%». Tempting B is wrong: the default is 5%, not 1%, which exceeds the allowed 2%. C is still an exact count: FILTER only selects rows. D computes a percentile of values, not a distinct count.\nGuide objective: Apply advanced data transformations, including window functions, joins, and aggregations, using Spark SQL and PySpark to process large datasets.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/approx_count_distinct"
+ ]
+}

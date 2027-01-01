@@ -1,0 +1,25 @@
+{
+ "id": "259-auto-cdc-scd2-current-end-at-null",
+ "topic": "Раздел 1 · Developing Code (AUTO CDC)",
+ "question": "Измерение `customers_hist` ведётся в Lakeflow Declarative Pipelines через AUTO CDC с `stored_as_scd_type=2` и `sequence_by=event_ts`. BI-команде нужна только текущая версия каждого клиента. Как её выбрать?",
+ "options": [
+  "`SELECT * FROM customers_hist WHERE __END_AT IS NULL`",
+  "`SELECT * FROM customers_hist WHERE __is_current = true` — AUTO CDC добавляет флаг текущей версии",
+  "`SELECT * FROM customers_hist WHERE __END_AT = current_timestamp()`",
+  "Прочитать последнюю версию таблицы через Delta time travel — в ней остаются только текущие строки"
+ ],
+ "correct": "A",
+ "explanation": "Страница What is change data capture (CDC): для SCD Type 2 колонки `__START_AT` и `__END_AT` «define the validity period for each version of a record», а «Active records have __END_AT = NULL» (A). Значения этих колонок берутся из колонки последовательности. Соблазнительный B неверен: документация описывает только `__START_AT`/`__END_AT`, флага `__is_current` нет. C сравнивает с текущим временем, а у активных записей `__END_AT` равен NULL. D: последняя версия таблицы SCD2 содержит всю историю версий.\nЦель гайда: Implement CDC pipelines using AUTO CDC APIs (formerly APPLY CHANGES) in Lakeflow Declarative Pipelines, including SCD Type 1 and Type 2 via stored_as_scd_type.",
+ "topic_en": "Section 1 · Developing Code (AUTO CDC)",
+ "question_en": "Dimension `customers_hist` is maintained in Lakeflow Declarative Pipelines with AUTO CDC, `stored_as_scd_type=2` and `sequence_by=event_ts`. The BI team needs only the current version of each customer. How do you select it?",
+ "options_en": [
+  "`SELECT * FROM customers_hist WHERE __END_AT IS NULL`",
+  "`SELECT * FROM customers_hist WHERE __is_current = true` — AUTO CDC adds a current-version flag",
+  "`SELECT * FROM customers_hist WHERE __END_AT = current_timestamp()`",
+  "Read the latest table version via Delta time travel — it holds only current rows"
+ ],
+ "explanation_en": "Page What is change data capture (CDC): for SCD Type 2 the `__START_AT` and `__END_AT` columns «define the validity period for each version of a record», and «Active records have __END_AT = NULL» (A). Their values come from the sequencing column. Tempting B is wrong: the docs describe only `__START_AT`/`__END_AT`; there is no `__is_current` flag. C compares with the current time, but active records have `__END_AT` NULL. D: the latest version of an SCD2 table still contains the full version history.\nGuide objective: Implement CDC pipelines using AUTO CDC APIs (formerly APPLY CHANGES) in Lakeflow Declarative Pipelines, including SCD Type 1 and Type 2 via stored_as_scd_type.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/data-engineering/what-is-cdc"
+ ]
+}

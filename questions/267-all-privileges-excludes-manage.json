@@ -1,0 +1,26 @@
+{
+ "id": "267-all-privileges-excludes-manage",
+ "topic": "Раздел 7 · Data Governance (inheritance)",
+ "question": "Группе `eng_leads` выдали `ALL PRIVILEGES ON CATALOG sales`. Лид читает и изменяет `sales.crm.orders`, но `GRANT SELECT ON TABLE sales.crm.orders TO analysts` завершается ошибкой прав. Почему?",
+ "options": [
+  "ALL PRIVILEGES на каталоге не наследуется таблицами, поэтому у лида нет прав на саму таблицу",
+  "ALL PRIVILEGES включает MANAGE, но выдавать права могут только владельцы схем",
+  "ALL PRIVILEGES наследуется текущими и будущими объектами, но не включает MANAGE; выдавать права может владелец объекта или его родителя, обладатель MANAGE или metastore admin",
+  "Права в Unity Catalog может выдавать только metastore admin, даже владельцы объектов не могут"
+ ],
+ "correct": "C",
+ "explanation": "Privileges reference: привилегии, выданные на каталог, применяются «to current and future objects», поэтому лид читает и пишет таблицу. Но «ALL PRIVILEGES does not include the EXTERNAL USE SCHEMA, EXTERNAL USE LOCATION, MANAGE, or READ METADATA privileges». Manage privileges: права выдают владелец объекта или родительского каталога/схемы, пользователь с MANAGE или metastore admin (C). Соблазнительный A неверен: наследование работает, иначе лид не смог бы читать таблицу. B ошибочно считает, что MANAGE входит в ALL PRIVILEGES; D противоречит тому, что «Object owners have all privileges on that object».\nЦель гайда: Demonstrate understanding of the Unity Catalog permission inheritance model as a mechanism for managing access control across catalogs, schemas, and objects.",
+ "topic_en": "Section 7 · Data Governance (inheritance)",
+ "question_en": "Group `eng_leads` was granted `ALL PRIVILEGES ON CATALOG sales`. A lead can read and modify `sales.crm.orders`, but `GRANT SELECT ON TABLE sales.crm.orders TO analysts` fails with a permission error. Why?",
+ "options_en": [
+  "ALL PRIVILEGES on a catalog is not inherited by tables, so the lead has no rights on the table itself",
+  "ALL PRIVILEGES includes MANAGE, but only schema owners can grant privileges",
+  "ALL PRIVILEGES is inherited by current and future objects but does not include MANAGE; grants can be made by the owner of the object or its parent, a holder of MANAGE, or a metastore admin",
+  "Only a metastore admin can grant privileges in Unity Catalog; even object owners cannot"
+ ],
+ "explanation_en": "Privileges reference: privileges granted on a catalog apply «to current and future objects», which is why the lead can read and write the table. But «ALL PRIVILEGES does not include the EXTERNAL USE SCHEMA, EXTERNAL USE LOCATION, MANAGE, or READ METADATA privileges». Manage privileges: grants can be made by the owner of the object or its parent catalog/schema, a user with MANAGE, or a metastore admin (C). Tempting A is wrong: inheritance works, otherwise the lead could not read the table. B wrongly assumes MANAGE is part of ALL PRIVILEGES; D contradicts «Object owners have all privileges on that object».\nGuide objective: Demonstrate understanding of the Unity Catalog permission inheritance model as a mechanism for managing access control across catalogs, schemas, and objects.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges/"
+ ]
+}

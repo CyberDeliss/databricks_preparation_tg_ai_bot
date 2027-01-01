@@ -1,0 +1,25 @@
+{
+ "id": "260-stream-read-files-streaming-table",
+ "topic": "Раздел 2 · Data Ingestion & Acquisition (read_files)",
+ "question": "Команда переносит инкрементальную загрузку JSON из volume с Python Auto Loader на Databricks SQL. Требования: обрабатывать только новые файлы и не управлять вручную schemaLocation. Какое определение подходит?",
+ "options": [
+  "`CREATE OR REFRESH STREAMING TABLE raw_orders AS SELECT * FROM read_files('/Volumes/prod/raw/landing/orders', format => 'json')` — ключевое слово STREAM не нужно",
+  "Тот же streaming table с `STREAM read_files`, но обязательно указать опцию `schemaLocation`, иначе запрос не запустится",
+  "`read_files` поддерживает только batch-чтение, поэтому нужен `COPY INTO` по расписанию",
+  "`CREATE OR REFRESH STREAMING TABLE raw_orders AS SELECT * FROM STREAM read_files('/Volumes/prod/raw/landing/orders', format => 'json')`"
+ ],
+ "correct": "D",
+ "explanation": "Страница read_files table-valued function: «You must use the STREAM keyword with read_files» для потокового чтения; «read_files leverages Auto Loader when used in a streaming table query», и «The schema location isn't required when used in a streaming table query» (D). Соблазнительный A неверен: без `STREAM` потокового инкрементального чтения нет. B противоречит заметке про schema location. C неверен: read_files используется для streaming-загрузки через Auto Loader.\nЦель гайда: Develop data ingestion pipelines to ingest a variety of data formats, including Delta Lake, Parquet, JSON, Iceberg, CSV, and Binary from diverse sources such as message buses (Kafka, Kinesis, Pub/Sub) and cloud storage.",
+ "topic_en": "Section 2 · Data Ingestion & Acquisition (read_files)",
+ "question_en": "A team moves incremental JSON loading from a volume from Python Auto Loader to Databricks SQL. Requirements: process only new files and do not manage schemaLocation by hand. Which definition fits?",
+ "options_en": [
+  "`CREATE OR REFRESH STREAMING TABLE raw_orders AS SELECT * FROM read_files('/Volumes/prod/raw/landing/orders', format => 'json')` — the STREAM keyword is not needed",
+  "The same streaming table with `STREAM read_files`, but the `schemaLocation` option must be set or the query will not start",
+  "`read_files` supports only batch reads, so a scheduled `COPY INTO` is needed",
+  "`CREATE OR REFRESH STREAMING TABLE raw_orders AS SELECT * FROM STREAM read_files('/Volumes/prod/raw/landing/orders', format => 'json')`"
+ ],
+ "explanation_en": "Page read_files table-valued function: «You must use the STREAM keyword with read_files» for streaming reads; «read_files leverages Auto Loader when used in a streaming table query», and «The schema location isn't required when used in a streaming table query» (D). Tempting A is wrong: without `STREAM` there is no incremental streaming read. B contradicts the schema-location note. C is wrong: read_files is used for streaming ingestion via Auto Loader.\nGuide objective: Develop data ingestion pipelines to ingest a variety of data formats, including Delta Lake, Parquet, JSON, Iceberg, CSV, and Binary from diverse sources such as message buses (Kafka, Kinesis, Pub/Sub) and cloud storage.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/read_files"
+ ]
+}

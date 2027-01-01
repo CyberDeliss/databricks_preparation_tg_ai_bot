@@ -1,0 +1,25 @@
+{
+ "id": "266-data-classification-results-access",
+ "topic": "Раздел 6 · Security & Compliance (PII detection)",
+ "question": "Вчера стюард данных (MANAGE на каталоге `prod`) включил Data Classification для всех текущих и будущих схем. Час назад в `prod` появилась новая таблица с email-колонкой, но детекций по ней ещё нет. Кроме того, аналитики просят SELECT на `system.data_classification.results`. Что верно?",
+ "options": [
+  "Классификация запускается только вручную на SQL warehouse стюарда; без ручного full scan новая таблица не будет проверена",
+  "Новые таблицы сканируются синхронно при `CREATE TABLE`, значит колонка точно не содержит PII",
+  "Результаты хранятся только в виде тегов на колонках; системной таблицы результатов нет",
+  "Фоновый job сканирует инкрементально, новые таблицы обычно в течение 24 часов; таблица результатов по умолчанию доступна только аккаунт-админам и содержит примеры значений"
+ ],
+ "correct": "D",
+ "explanation": "Страница Data Classification: включение «creates a background job that incrementally scans eligible tables», а «Eligible new tables and columns in a catalog are typically scanned within 24 hours». Результаты хранятся в `system.data_classification.results` и «by default are accessible only to account admins»; пользователи с SELECT «can also see sample values associated with detections» — поэтому выдавать доступ нужно осторожно (D). Соблазнительный A неверен: ручной full scan возможен, но не обязателен — сканирование фоновое и инкрементальное. B и C противоречат документации.\nЦель гайда: Implement a compliant data pipeline that enforces PII detection and masking controls across batch and streaming workloads using Unity Catalog features.",
+ "topic_en": "Section 6 · Security & Compliance (PII detection)",
+ "question_en": "Yesterday a data steward (MANAGE on catalog `prod`) enabled Data Classification for all current and future schemas. An hour ago a new table with an email column appeared in `prod`, but there are no detections for it yet. Analysts also ask for SELECT on `system.data_classification.results`. What is true?",
+ "options_en": [
+  "Classification only runs manually on the steward's SQL warehouse; without a manual full scan the new table will not be checked",
+  "New tables are scanned synchronously at `CREATE TABLE`, so the column certainly contains no PII",
+  "Results are stored only as column tags; there is no results system table",
+  "A background job scans incrementally, new tables typically within 24 hours; the results table is by default accessible only to account admins and contains sample values"
+ ],
+ "explanation_en": "Page Data Classification: enabling it «creates a background job that incrementally scans eligible tables», and «Eligible new tables and columns in a catalog are typically scanned within 24 hours». Results are stored in `system.data_classification.results` and «by default are accessible only to account admins»; users with SELECT «can also see sample values associated with detections» — so grant access carefully (D). Tempting A is wrong: a manual full scan is possible but not required — scanning is background and incremental. B and C contradict the docs.\nGuide objective: Implement a compliant data pipeline that enforces PII detection and masking controls across batch and streaming workloads using Unity Catalog features.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-classification"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "id": "262-ai-extract-no-views",
+ "topic": "Раздел 3 · Data Manipulation (AI functions)",
+ "question": "Аналитики хотят извлекать из текста счетов поля `invoice_number` (string) и `total` (number) функцией `ai_extract` и переиспользовать результат в отчётах. Какой подход соответствует документации?",
+ "options": [
+  "Создать VIEW `v_invoices` с `ai_extract(...)`, чтобы извлечение выполнялось при каждом запросе",
+  "Запускать `ai_extract` на Databricks SQL Classic warehouse, чтобы снизить стоимость",
+  "На serverless SQL warehouse материализовать результат в таблицу (`CREATE TABLE ... AS SELECT ai_extract(text, <JSON-схема с типами>)`) и читать поле `response` из VARIANT",
+  "Использовать v1 с `labels => array('invoice_number','total')` и получить `total` как число"
+ ],
+ "correct": "C",
+ "explanation": "Страница ai_extract function: «This function cannot be used with views» и «This function is not available on Databricks SQL Classic». В v2/v2.1 аргумент schema задаёт поля с типами (`string`, `number` и др.), а функция «Returns a VARIANT containing:» `response`, `error_message` и `metadata` — поэтому подходит материализация в таблицу (C). Соблазнительный A неверен из-за запрета на views; B — Classic не поддерживается. D: в v1 labels — это `ARRAY<STRING>`, а результат — STRUCT со строковыми полями, без типов.\nЦель гайда: Apply AI functions, including ai_query, to perform model inference within data pipelines for enrichment and classification tasks.",
+ "topic_en": "Section 3 · Data Manipulation (AI functions)",
+ "question_en": "Analysts want to extract `invoice_number` (string) and `total` (number) from invoice text with `ai_extract` and reuse the result in reports. Which approach matches the docs?",
+ "options_en": [
+  "Create a VIEW `v_invoices` with `ai_extract(...)` so extraction runs on every query",
+  "Run `ai_extract` on a Databricks SQL Classic warehouse to reduce cost",
+  "On a serverless SQL warehouse, materialize the result into a table (`CREATE TABLE ... AS SELECT ai_extract(text, <typed JSON schema>)`) and read the `response` field from the VARIANT",
+  "Use v1 with `labels => array('invoice_number','total')` and get `total` as a number"
+ ],
+ "explanation_en": "Page ai_extract function: «This function cannot be used with views» and «This function is not available on Databricks SQL Classic». In v2/v2.1 the schema argument defines typed fields (`string`, `number` and others), and the function «Returns a VARIANT containing:» `response`, `error_message` and `metadata` — so materializing into a table fits (C). Tempting A is wrong because views are not allowed; B — Classic is not supported. D: in v1 labels is an `ARRAY<STRING>` and the result is a STRUCT of string fields, with no types.\nGuide objective: Apply AI functions, including ai_query, to perform model inference within data pipelines for enrichment and classification tasks.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_extract"
+ ]
+}

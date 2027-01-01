@@ -1,0 +1,25 @@
+{
+ "id": "265-auto-lc-not-applied-reason",
+ "topic": "Раздел 5 · Cost & Performance (liquid clustering)",
+ "question": "Три недели назад на небольшой UC managed Delta-таблице выполнили `ALTER TABLE t CLUSTER BY AUTO` (predictive optimization включён, DBR 15.4 LTS+). Таблицу запрашивают редко. `DESCRIBE TABLE` показывает `clusterByAuto = true`, но ключей в `clusteringColumns` нет. Что верно?",
+ "options": [
+  "ALTER не поддерживается для существующих таблиц: нужно пересоздать таблицу через CTAS с `CLUSTER BY AUTO`",
+  "Это ожидаемо: ключи выбираются по истории запросов, и для маленькой редко запрашиваемой таблицы могут не выбираться; причину видно в History (строка AUTO LIQUID «Not applied»)",
+  "Predictive optimization не нужен; чтобы выбрать ключи, достаточно запустить `OPTIMIZE t FULL`",
+  "Ключи выбираются один раз в момент включения по статистике колонок; раз их нет — включение не удалось"
+ ],
+ "correct": "B",
+ "explanation": "Страница Use automatic liquid clustering: «Predictive optimization must be enabled»; Databricks «analyzes the table's historical query workload» для выбора ключей. Ключи могут не выбираться, в частности если таблица мала или «The table doesn't have frequent queries»; причину показывает строка AUTO LIQUID «Not applied» во вкладке History в Catalog Explorer (B). Соблазнительный A неверен: для существующей таблицы, в том числе с ручными ключами, используется `ALTER TABLE table1 CLUSTER BY AUTO;`. C противоречит требованию PO; D — ключи могут меняться со сменой паттернов запросов.\nЦель гайда: Choose the appropriate Delta optimization technique (deletion vectors, Liquid Clustering, CLUSTER BY AUTO) for a given table access pattern.",
+ "topic_en": "Section 5 · Cost & Performance (liquid clustering)",
+ "question_en": "Three weeks ago `ALTER TABLE t CLUSTER BY AUTO` was run on a small UC managed Delta table (predictive optimization enabled, DBR 15.4 LTS+). The table is rarely queried. `DESCRIBE TABLE` shows `clusterByAuto = true`, but `clusteringColumns` has no keys. What is true?",
+ "options_en": [
+  "ALTER is not supported for existing tables: recreate the table via CTAS with `CLUSTER BY AUTO`",
+  "This is expected: keys are chosen from query history and may not be selected for a small, rarely queried table; the reason is in History (AUTO LIQUID row «Not applied»)",
+  "Predictive optimization is not needed; running `OPTIMIZE t FULL` is enough to choose keys",
+  "Keys are chosen once at enable time from column statistics; since there are none, enabling failed"
+ ],
+ "explanation_en": "Page Use automatic liquid clustering: «Predictive optimization must be enabled»; Databricks «analyzes the table's historical query workload» to choose keys. Keys may not be selected, for example when the table is small or «The table doesn't have frequent queries»; the reason is shown by the AUTO LIQUID row «Not applied» in the History tab of Catalog Explorer (B). Tempting A is wrong: for an existing table, including one with manual keys, you use `ALTER TABLE table1 CLUSTER BY AUTO;`. C contradicts the PO requirement; D — keys can change as query patterns change.\nGuide objective: Choose the appropriate Delta optimization technique (deletion vectors, Liquid Clustering, CLUSTER BY AUTO) for a given table access pattern.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/tables/automatic-liquid-clustering"
+ ]
+}

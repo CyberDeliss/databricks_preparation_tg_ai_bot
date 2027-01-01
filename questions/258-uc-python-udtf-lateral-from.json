@@ -1,0 +1,25 @@
+{
+ "id": "258-uc-python-udtf-lateral-from",
+ "topic": "Раздел 1 · Developing Code (UDF, Unity Catalog)",
+ "question": "В Unity Catalog зарегистрирована Python UDTF `main.tools.split_tags(tags STRING)` (`RETURNS TABLE (tag STRING) LANGUAGE PYTHON HANDLER 'Splitter'`). Нужно для каждой строки таблицы `items` получить её теги отдельными строками. Какой запрос и compute подходят?",
+ "options": [
+  "`SELECT id, main.tools.split_tags(tags) FROM items` — UDTF вызывается в списке SELECT, как скалярная функция",
+  "Зарегистрировать тот же класс через `spark.udtf.register` в сессии и выдать на него `EXECUTE` в Unity Catalog",
+  "`SELECT s.id, t.tag FROM items AS s, LATERAL main.tools.split_tags(s.tags) AS t` на serverless SQL warehouse",
+  "Тот же запрос с `LATERAL`, но только на Databricks SQL Classic warehouse"
+ ],
+ "correct": "C",
+ "explanation": "Страница Python UDTFs in Unity Catalog: «UDTFs are invoked using a SQL statement's FROM clause», а чтобы применить UDTF к колонкам таблицы, используется lateral join: `FROM my_items AS s, LATERAL my_explode(s.items) AS e` (C). Среди поддерживаемых compute — serverless notebooks и jobs, classic compute со standard access mode (DBR 17.1+) и SQL warehouses (serverless или pro). Соблазнительный A неверен: UDTF возвращает таблицу и вызывается в FROM, а не в списке SELECT. B смешивает сессионную UDTF с governed-функцией UC. D: Classic warehouse нет в списке поддерживаемых типов.\nЦель гайда: Develop User-Defined Functions (UDFs) using Pandas, Python, and SQL, including Unity Catalog functions for the given constraints.",
+ "topic_en": "Section 1 · Developing Code (UDF, Unity Catalog)",
+ "question_en": "A Python UDTF `main.tools.split_tags(tags STRING)` is registered in Unity Catalog (`RETURNS TABLE (tag STRING) LANGUAGE PYTHON HANDLER 'Splitter'`). For each row of table `items` you need its tags as separate rows. Which query and compute fit?",
+ "options_en": [
+  "`SELECT id, main.tools.split_tags(tags) FROM items` — the UDTF is called in the SELECT list like a scalar function",
+  "Register the same class with `spark.udtf.register` in the session and grant `EXECUTE` on it in Unity Catalog",
+  "`SELECT s.id, t.tag FROM items AS s, LATERAL main.tools.split_tags(s.tags) AS t` on a serverless SQL warehouse",
+  "The same `LATERAL` query, but only on a Databricks SQL Classic warehouse"
+ ],
+ "explanation_en": "Page Python UDTFs in Unity Catalog: «UDTFs are invoked using a SQL statement's FROM clause», and to apply a UDTF to table columns you use a lateral join: `FROM my_items AS s, LATERAL my_explode(s.items) AS e` (C). Supported compute includes serverless notebooks and jobs, classic compute with standard access mode (DBR 17.1+) and SQL warehouses (serverless or pro). Tempting A is wrong: a UDTF returns a table and is invoked in FROM, not in the SELECT list. B mixes a session UDTF with a governed UC function. D: a Classic warehouse is not in the list of supported compute types.\nGuide objective: Develop User-Defined Functions (UDFs) using Pandas, Python, and SQL, including Unity Catalog functions for the given constraints.",
+ "sources": [
+  "https://docs.databricks.com/aws/en/udf/udtf-unity-catalog"
+ ]
+}
