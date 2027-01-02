@@ -1,0 +1,25 @@
+{
+  "id": "268-job-queue-skip-vs-48h",
+  "topic": "Раздел 1 · Lakeflow Jobs",
+  "question": "Job `hourly_etl` запускается по расписанию каждый час, maximum concurrent runs = 1, переключатель Queue выключен. Иногда запуск длится 75 минут, и следующий запуск по расписанию пропадает. Запуски не должны идти параллельно, но ни один не должен теряться. Что сделать?",
+  "options": [
+    "Увеличить maximum concurrent runs до 2: тогда следующий запуск стартует, а не пропадёт",
+    "Включить Queue в Advanced settings: запуск, упёршийся в лимит параллельности, ждёт в очереди (до 48 часов) и стартует, когда предыдущий закончится",
+    "Ничего не делать: при достижении лимита Lakeflow Jobs всегда автоматически откладывает запуск",
+    "Добавить задаче retries: пропущенный запуск будет повторён как retry"
+  ],
+  "correct": "B",
+  "explanation": "По умолчанию «the maximum concurrent runs for all new jobs is 1». Если очередь выключена и лимит достигнут, «Databricks skips runs from most trigger types» — отсюда потерянные запуски. С включённой очередью запуск «is queued for up to 48 hours» и стартует, когда освободится место, поэтому верен B. Соблазнительный A убирает пропуски, но запуски начнут идти параллельно, что запрещено условием. C неверен: откладывание происходит только при включённой очереди. D неверен: retries повторяют упавший запуск, а не пропущенный.\nЦель гайда: Create and automate ETL workloads using Lakeflow Jobs via the UI, API, and CLI.",
+  "topic_en": "Section 1 · Lakeflow Jobs",
+  "question_en": "Job `hourly_etl` runs on an hourly schedule, maximum concurrent runs = 1, and the Queue toggle is off. Sometimes a run lasts 75 minutes, and the next scheduled run is lost. Runs must not overlap, but none may be lost. What should you do?",
+  "options_en": [
+    "Raise maximum concurrent runs to 2 so the next run starts instead of being lost",
+    "Turn on Queue in Advanced settings: a run that hits the concurrency limit waits in the queue (up to 48 hours) and starts when the previous one finishes",
+    "Do nothing: when the limit is reached, Lakeflow Jobs always defers the run automatically",
+    "Add task retries: the skipped run will be repeated as a retry"
+  ],
+  "explanation_en": "By default «the maximum concurrent runs for all new jobs is 1». With queueing off and the limit reached, «Databricks skips runs from most trigger types» — hence the lost runs. With queueing on, the run «is queued for up to 48 hours» and starts once capacity frees up, so B is correct. Tempting A stops the skips, but runs would then overlap, which the requirement forbids. C is wrong: deferral happens only with queueing on. D is wrong: retries repeat a failed run, not a skipped one.\nGuide objective: Create and automate ETL workloads using Lakeflow Jobs via the UI, API, and CLI.",
+  "sources": [
+    "https://docs.databricks.com/aws/jobs/advanced"
+  ]
+}

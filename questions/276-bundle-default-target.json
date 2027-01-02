@@ -1,0 +1,25 @@
+{
+  "id": "276-bundle-default-target",
+  "topic": "Раздел 8 · Debugging & Deploying",
+  "question": "В `databricks.yml` два target: `dev` с `default: true` и `prod`. Релизный CI-шаг выполняет `databricks bundle deploy` без флага `-t`, а в prod ничего не меняется. Что происходит и как исправить?",
+  "options": [
+    "Без `-t` бандл разворачивается во все targets по очереди, prod просто последний — нужно подождать",
+    "Без `-t` деплой идёт в `prod`, потому что он указан последним; проблема в правах",
+    "Нужно добавить `default: true` и для `prod`, чтобы деплоить в оба target",
+    "Без `-t` используется target `dev` (он `default: true`); в релизном шаге нужно явно указать `databricks bundle deploy -t prod`"
+  ],
+  "correct": "D",
+  "explanation": "Bundle configuration: «One and only one of these targets can be set to \"default: true\"». Пример в доке: раз dev — default, «you do not need to specify \"-t dev\"», а для prod «You must specify \"-t prod\"» (D). Соблазнительный C неверен: default: true может быть только у одного target. A и B не соответствуют документации: без -t выбирается target по умолчанию, а не все и не последний.\nЦель гайда: Deploy Databricks resources using Declarative Automation Bundles (formerly Databricks Asset Bundles).",
+  "topic_en": "Section 8 · Debugging & Deploying",
+  "question_en": "`databricks.yml` has two targets: `dev` with `default: true`, and `prod`. The release CI step runs `databricks bundle deploy` without `-t`, and nothing changes in prod. What is happening, and how do you fix it?",
+  "options_en": [
+    "Without `-t` the bundle deploys to all targets in turn, prod is just last — wait",
+    "Without `-t` the deployment goes to `prod` because it is listed last; the problem is permissions",
+    "Add `default: true` to `prod` as well, so both targets get deployed",
+    "Without `-t` the `dev` target is used (it is `default: true`); the release step must say `databricks bundle deploy -t prod` explicitly"
+  ],
+  "explanation_en": "Bundle configuration: «One and only one of these targets can be set to \"default: true\"». The doc's example: since dev is the default, «you do not need to specify \"-t dev\"», and for prod «You must specify \"-t prod\"» (D). Tempting C is wrong: only one target can have default: true. A and B don't match the docs: without -t the default target is chosen, not all targets and not the last one.\nGuide objective: Deploy Databricks resources using Declarative Automation Bundles (formerly Databricks Asset Bundles).",
+  "sources": [
+    "https://docs.databricks.com/aws/dev-tools/bundles/settings"
+  ]
+}

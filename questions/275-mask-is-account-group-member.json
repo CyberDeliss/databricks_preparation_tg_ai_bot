@@ -1,0 +1,26 @@
+{
+  "id": "275-mask-is-account-group-member",
+  "topic": "Раздел 6 · Security & Compliance",
+  "question": "Функция column mask псевдонимизирует email: `CASE WHEN is_member('pii_readers') THEN email ELSE sha2(email, 256) END`. Группа `pii_readers` — группа уровня аккаунта. Таблицу читают из нескольких workspace, и в одном из них участники группы видят хэши. Как исправить по рекомендации документации?",
+  "options": [
+    "Создать в проблемном workspace workspace-local группу `pii_readers` с теми же участниками",
+    "Заменить маску на `GRANT SELECT` группе `pii_readers` — маска перестанет применяться",
+    "Заменить `is_member` на `is_account_group_member('pii_readers')`, который проверяет членство на уровне аккаунта",
+    "Заменить `is_member` на `current_user() = 'pii_readers'`"
+  ],
+  "correct": "C",
+  "explanation": "is_member проверяет членство, если группа — «a workspace local group or an account level group assigned to the workspace», т.е. результат зависит от workspace. Документация: «In most cases you should use is_account_group_member function», который проверяет членство «at the account level» (C). Соблазнительный A неверен: workspace-local группа — отдельный субъект, её придётся поддерживать в каждом workspace, и это противоречит рекомендации. B неверен: SELECT не отменяет маску. D сравнивает имя пользователя с именем группы и всегда ложно для групп.\nЦель гайда: Apply anonymization and pseudonymization methods — such as hashing, tokenization, suppression, and generalization — to confidential data (e.g., using column masks and related Unity Catalog features).",
+  "topic_en": "Section 6 · Security & Compliance",
+  "question_en": "A column mask function pseudonymizes email: `CASE WHEN is_member('pii_readers') THEN email ELSE sha2(email, 256) END`. `pii_readers` is an account-level group. The table is read from several workspaces, and in one of them group members see hashes. How do you fix it as the documentation recommends?",
+  "options_en": [
+    "Create a workspace-local group `pii_readers` with the same members in the problem workspace",
+    "Replace the mask with `GRANT SELECT` to `pii_readers` — the mask will stop applying",
+    "Replace `is_member` with `is_account_group_member('pii_readers')`, which checks membership at the account level",
+    "Replace `is_member` with `current_user() = 'pii_readers'`"
+  ],
+  "explanation_en": "is_member checks membership when the group is «a workspace local group or an account level group assigned to the workspace», so the result depends on the workspace. The documentation: «In most cases you should use is_account_group_member function», which checks membership «at the account level» (C). Tempting A is wrong: a workspace-local group is a separate principal you would have to maintain in every workspace, contrary to the recommendation. B is wrong: SELECT doesn't lift a mask. D compares a user name with a group name and is always false for groups.\nGuide objective: Apply anonymization and pseudonymization methods — such as hashing, tokenization, suppression, and generalization — to confidential data (e.g., using column masks and related Unity Catalog features).",
+  "sources": [
+    "https://docs.databricks.com/aws/en/sql/language-manual/functions/is_member",
+    "https://docs.databricks.com/aws/en/sql/language-manual/functions/is_account_group_member"
+  ]
+}

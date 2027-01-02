@@ -1,0 +1,25 @@
+{
+  "id": "270-autoloader-allow-overwrites",
+  "topic": "Раздел 2 · Data Ingestion (Auto Loader)",
+  "question": "Поставщик каждый вечер перезаписывает файл `prices.csv` в том же пути исправленной версией. Auto Loader работает с настройками по умолчанию, и исправления иногда не попадают в bronze. Что верно?",
+  "options": [
+    "По умолчанию (`cloudFiles.allowOverwrites` = false) файл обрабатывается ровно один раз, и какая версия будет обработана, не гарантируется; `allowOverwrites = true` гарантирует последнюю версию, но файл перечитывается целиком — дубликаты нужно обрабатывать самим",
+    "Auto Loader по умолчанию отслеживает изменения файлов и дозагружает только изменённые строки",
+    "Нужно включить `cloudFiles.allowOverwrites = true`: тогда Auto Loader загрузит только разницу между версиями, без дубликатов",
+    "Достаточно сбросить checkpoint каждый вечер — это рекомендуемый способ для изменяемых файлов"
+  ],
+  "correct": "A",
+  "explanation": "Auto Loader FAQ: по умолчанию «files are processed exactly once», а при перезаписи Auto Loader «cannot guarantee which file version will be processed». С `allowOverwrites = true` «Auto Loader is guaranteed to process the latest version of the file», но он «will reprocess the entire file», так что дубликаты — ваша забота (A). Соблазнительный C неверен: разница не вычисляется, файл перечитывается целиком. B неверен: изменённые строки не отслеживаются. D не описан как подход; рекомендация — загружать через Auto Loader только неизменяемые файлы.\nЦель гайда: Develop data ingestion pipelines to ingest a variety of data formats, including Delta Lake, Parquet, JSON, Iceberg, CSV, and Binary from diverse sources such as message buses (Kafka, Kinesis, Pub/Sub) and cloud storage.",
+  "topic_en": "Section 2 · Data Ingestion (Auto Loader)",
+  "question_en": "A vendor overwrites `prices.csv` at the same path with a corrected version every evening. Auto Loader runs with default settings, and the corrections sometimes don't reach bronze. What is true?",
+  "options_en": [
+    "By default (`cloudFiles.allowOverwrites` = false) a file is processed exactly once, and which version gets processed is not guaranteed; `allowOverwrites = true` guarantees the latest version, but the whole file is re-read — you must handle duplicates yourself",
+    "By default Auto Loader tracks file changes and loads only the changed rows",
+    "Set `cloudFiles.allowOverwrites = true`: Auto Loader will then load only the diff between versions, with no duplicates",
+    "Just reset the checkpoint every evening — this is the recommended approach for mutable files"
+  ],
+  "explanation_en": "Auto Loader FAQ: by default «files are processed exactly once», and on overwrite Auto Loader «cannot guarantee which file version will be processed». With `allowOverwrites = true` «Auto Loader is guaranteed to process the latest version of the file», but it «will reprocess the entire file», so duplicates are your responsibility (A). Tempting C is wrong: no diff is computed; the whole file is re-read. B is wrong: changed rows are not tracked. D is not a documented approach; the recommendation is to ingest only immutable files with Auto Loader.\nGuide objective: Develop data ingestion pipelines to ingest a variety of data formats, including Delta Lake, Parquet, JSON, Iceberg, CSV, and Binary from diverse sources such as message buses (Kafka, Kinesis, Pub/Sub) and cloud storage.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/faq"
+  ]
+}

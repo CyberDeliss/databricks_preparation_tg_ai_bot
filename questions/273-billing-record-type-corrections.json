@@ -1,0 +1,25 @@
+{
+  "id": "273-billing-record-type-corrections",
+  "topic": "Раздел 4 · Monitoring (system tables)",
+  "question": "Дашборд затрат считает `SUM(usage_quantity)` из `system.billing.usage` с фильтром `WHERE record_type = 'ORIGINAL'`. После исправлений биллинга итоги перестали сходиться со счётом. Как правильно?",
+  "options": [
+    "Брать только строки `RESTATEMENT`: в них хранится итоговое потребление за весь период",
+    "Исключать строки `RETRACTION`: это дубликаты исходных записей",
+    "Фильтровать по `billing_origin_product`, а не по `record_type`: исправления хранятся в отдельном продукте",
+    "Убрать фильтр и суммировать все типы записей: `RETRACTION` с отрицательным `usage_quantity` гасит ошибочный `ORIGINAL`, а `RESTATEMENT` добавляет верное значение"
+  ],
+  "correct": "D",
+  "explanation": "Billing reference: RETRACTION «Used to negate the original incorrect usage» (usage_quantity отрицательный), RESTATEMENT — «The record that includes the correct fields and usage quantity». Поэтому сумма по всем строкам даёт исправленный итог (D); пример в доке суммирует usage_quantity и отбрасывает нули через HAVING. Соблазнительный A неверен: RESTATEMENT есть только для исправленных записей, а обычное потребление остаётся в ORIGINAL; к тому же исправление может состоять из одной RETRACTION. B неверен: без отрицательных RETRACTION ошибочные ORIGINAL остаются в сумме. C неверен: billing_origin_product показывает продукт, связанный с записью, а не исправления.\nЦель гайда: Use Databricks system tables (billing, compute, access, lakeflow) for cost analysis, auditing, and workload monitoring.",
+  "topic_en": "Section 4 · Monitoring (system tables)",
+  "question_en": "A cost dashboard computes `SUM(usage_quantity)` from `system.billing.usage` with `WHERE record_type = 'ORIGINAL'`. After billing corrections the totals no longer match the invoice. What is right?",
+  "options_en": [
+    "Use only `RESTATEMENT` rows: they hold the final usage for the whole period",
+    "Exclude `RETRACTION` rows: they are duplicates of the original records",
+    "Filter by `billing_origin_product` instead of `record_type`: corrections are stored under a separate product",
+    "Remove the filter and sum all record types: a `RETRACTION` with negative `usage_quantity` cancels the incorrect `ORIGINAL`, and the `RESTATEMENT` adds the correct value"
+  ],
+  "explanation_en": "Billing reference: RETRACTION is «Used to negate the original incorrect usage» (usage_quantity is negative), RESTATEMENT is «The record that includes the correct fields and usage quantity». So summing all rows gives the corrected total (D); the doc's example sums usage_quantity and drops zeros with HAVING. Tempting A is wrong: RESTATEMENT exists only for corrected records, while ordinary usage stays ORIGINAL; a correction can also be a RETRACTION alone. B is wrong: without the negative RETRACTION rows, the incorrect ORIGINAL rows stay in the sum. C is wrong: billing_origin_product shows the product tied to the record, not corrections.\nGuide objective: Use Databricks system tables (billing, compute, access, lakeflow) for cost analysis, auditing, and workload monitoring.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/admin/system-tables/billing"
+  ]
+}

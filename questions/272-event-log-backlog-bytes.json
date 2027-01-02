@@ -1,0 +1,25 @@
+{
+  "id": "272-event-log-backlog-bytes",
+  "topic": "Раздел 4 · Monitoring (event log)",
+  "question": "Streaming table в пайплайне Lakeflow Spark Declarative Pipelines читает Kafka. On-call хочет построить график того, сколько данных накапливается в источнике и ещё не обработано, по данным event log. Какие события и поле запрашивать?",
+  "options": [
+    "События `cluster_resources`, поле `avg_num_queued_tasks`",
+    "События `flow_progress`, поле `details:flow_progress.metrics.backlog_bytes`",
+    "События `operation_progress`, поле `auto_loader_details`",
+    "События `update_progress`, поле `details:update_progress.state`"
+  ],
+  "correct": "B",
+  "explanation": "Страница event log: «Each pipeline tracks how much data is present in the backlog» в объекте `details:flow_progress.metrics.backlog_bytes` (B). Учтите, что метрики backlog доступны не для всех типов источников и версий Runtime. Соблазнительный A неверен: `avg_num_queued_tasks` в `cluster_resources` — это очередь задач на кластере (утилизация вычислений), а не непрочитанные данные источника. C относится к листингу/backfill Auto Loader, D — к состоянию update (COMPLETED, FAILED и т.п.).\nЦель гайда: Use Apache Spark Declarative Pipelines event logs to monitor pipeline health and data quality.",
+  "topic_en": "Section 4 · Monitoring (event log)",
+  "question_en": "A streaming table in a Lakeflow Spark Declarative Pipelines pipeline reads from Kafka. On-call wants to chart how much data has piled up in the source and is not yet processed, using the event log. Which events and field should be queried?",
+  "options_en": [
+    "`cluster_resources` events, field `avg_num_queued_tasks`",
+    "`flow_progress` events, field `details:flow_progress.metrics.backlog_bytes`",
+    "`operation_progress` events, field `auto_loader_details`",
+    "`update_progress` events, field `details:update_progress.state`"
+  ],
+  "explanation_en": "Event log page: «Each pipeline tracks how much data is present in the backlog» in the `details:flow_progress.metrics.backlog_bytes` object (B). Note that backlog metrics are not available for every source type and Runtime version. Tempting A is wrong: `avg_num_queued_tasks` in `cluster_resources` is the cluster's task queue (compute utilization), not unread source data. C is about Auto Loader listing/backfill, D is the update state (COMPLETED, FAILED, etc.).\nGuide objective: Use Apache Spark Declarative Pipelines event logs to monitor pipeline health and data quality.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/ldp/monitor-event-logs"
+  ]
+}

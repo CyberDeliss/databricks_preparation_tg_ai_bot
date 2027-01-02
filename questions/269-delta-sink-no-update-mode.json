@@ -1,0 +1,26 @@
+{
+  "id": "269-delta-sink-no-update-mode",
+  "topic": "Раздел 1 · Structured Streaming",
+  "question": "Stream считает агрегаты по `customer_id` (groupBy + count) и должен в каждом micro-batch обновлять в Delta-таблице только изменившиеся строки агрегатов, без перезаписи всего результата. Как это сделать?",
+  "options": [
+    "Записать stream напрямую в Delta с `outputMode(\"update\")`",
+    "Использовать `outputMode(\"complete\")`: Delta сама применит только изменения",
+    "Оставить append mode без watermark: агрегаты будут выдаваться на каждом батче",
+    "Использовать `foreachBatch` и в нём выполнять `MERGE INTO` в Delta-таблицу по `customer_id`"
+  ],
+  "correct": "D",
+  "explanation": "Страница Output modes: Delta Lake «supports append and complete modes but not update mode» и указывает на merge в стриминге как альтернативу. Страница foreachBatch описывает запись агрегатов стрима в Delta через `foreachBatch()` и `MERGE INTO` — это D. Соблазнительный A не работает: Delta-sink не поддерживает update mode. B неверен: в complete mode «all resulting rows ever produced by the operator are emitted downstream», т.е. результат перезаписывается целиком. C неверен: append mode для агрегатов выдаёт строку только после финализации по watermark. Помните, что foreachBatch даёт только at-least-once — MERGE по ключу делает повтор батча безопасным.\nЦель гайда: Apply Structured Streaming stateful-processing semantics, including watermarks, output modes, foreachBatch, and checkpoints for fault-tolerant exactly-once state recovery.",
+  "topic_en": "Section 1 · Structured Streaming",
+  "question_en": "A stream computes aggregates by `customer_id` (groupBy + count) and, in every micro-batch, must update only the changed aggregate rows in a Delta table, without rewriting the whole result. How do you do this?",
+  "options_en": [
+    "Write the stream directly to Delta with `outputMode(\"update\")`",
+    "Use `outputMode(\"complete\")`: Delta will apply only the changes itself",
+    "Keep append mode without a watermark: aggregates will be emitted every batch",
+    "Use `foreachBatch` and run `MERGE INTO` into the Delta table on `customer_id` inside it"
+  ],
+  "explanation_en": "Output modes page: Delta Lake «supports append and complete modes but not update mode» and points to merge in streaming as the alternative. The foreachBatch page describes writing streaming aggregates to Delta with `foreachBatch()` and `MERGE INTO` — that is D. Tempting A doesn't work: the Delta sink doesn't support update mode. B is wrong: in complete mode «all resulting rows ever produced by the operator are emitted downstream», i.e. the whole result is rewritten. C is wrong: append mode emits an aggregate row only after it is finalized by the watermark. Remember that foreachBatch is at-least-once only — a keyed MERGE makes a replayed batch safe.\nGuide objective: Apply Structured Streaming stateful-processing semantics, including watermarks, output modes, foreachBatch, and checkpoints for fault-tolerant exactly-once state recovery.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/structured-streaming/output-mode",
+    "https://docs.databricks.com/aws/en/structured-streaming/foreach"
+  ]
+}

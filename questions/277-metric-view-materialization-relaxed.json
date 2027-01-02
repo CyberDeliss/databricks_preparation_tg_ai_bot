@@ -1,0 +1,25 @@
+{
+  "id": "277-metric-view-materialization-relaxed",
+  "topic": "Раздел 9 · Data Modeling",
+  "question": "Для metric view `sales_metrics` настроена materialization (mode `relaxed`) с aggregated-материализацией по `region` и `month`, без `schedule`. Днём в источник загрузили новые данные. Запрос по `region` возвращает старые цифры, а запрос по `product` — свежие. Что верно?",
+  "options": [
+    "Это ошибка: оптимизатор всегда проверяет свежесть материализации и при устаревании читает источник",
+    "В relaxed mode свежесть не проверяется: совпавший запрос читает последний refresh, несовпавший уходит в источник; нужно задать `schedule`",
+    "Запрос по `product` должен был упасть, так как такого измерения нет в материализации",
+    "Нужно очистить result cache: старые цифры приходят из него, а не из материализации"
+  ],
+  "correct": "B",
+  "explanation": "Materialization for metric views: оптимизатор маршрутизирует запросы к подходящему materialized view; в relaxed mode «Queries that match a materialization use the last refresh», а остальные «fall back to source and return live data». Поэтому «Databricks recommends always defining a schedule» (B). Соблазнительный A неверен: в relaxed mode проверки свежести нет. C неверен: несовпавшие запросы читают источник. D неверен: запросы, переписанные на материализацию, не обслуживаются из result cache.\nЦель гайда: Design dimensional models for analytical workloads, leveraging Materialized Views for pre-computed aggregation and Unity Catalog Metric Views for governed, reusable metric definitions, to ensure efficient querying and aggregation.",
+  "topic_en": "Section 9 · Data Modeling",
+  "question_en": "Metric view `sales_metrics` has materialization configured (mode `relaxed`) with an aggregated materialization on `region` and `month`, and no `schedule`. New data was loaded into the source during the day. A query by `region` returns old numbers, while a query by `product` returns fresh ones. What is true?",
+  "options_en": [
+    "It's a bug: the optimizer always checks materialization freshness and reads the source when it is stale",
+    "In relaxed mode freshness isn't checked: a matching query reads the last refresh, a non-matching one goes to the source; define a `schedule`",
+    "The query by `product` should have failed because that dimension is not in the materialization",
+    "Clear the result cache: the old numbers come from it, not from the materialization"
+  ],
+  "explanation_en": "Materialization for metric views: the optimizer routes queries to a matching materialized view; in relaxed mode «Queries that match a materialization use the last refresh», while the rest «fall back to source and return live data». Hence «Databricks recommends always defining a schedule» (B). Tempting A is wrong: relaxed mode has no freshness check. C is wrong: non-matching queries read the source. D is wrong: queries rewritten to a materialization are not served from the result cache.\nGuide objective: Design dimensional models for analytical workloads, leveraging Materialized Views for pre-computed aggregation and Unity Catalog Metric Views for governed, reusable metric definitions, to ensure efficient querying and aggregation.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/uc-semantics/metric-views/materialization"
+  ]
+}

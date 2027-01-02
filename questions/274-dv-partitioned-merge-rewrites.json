@@ -1,0 +1,25 @@
+{
+  "id": "274-dv-partitioned-merge-rewrites",
+  "topic": "Раздел 5 · Cost & Performance",
+  "question": "На секционированной Delta-таблице включены deletion vectors, клиент на Photon их поддерживает. Тем не менее ежедневный MERGE (upsert) переписывает почти всю таблицу. В `DESCRIBE HISTORY` у MERGE `numTargetDeletionVectorsAdded` = 0, а `numTargetRowsCopied` огромный. Что рекомендует документация?",
+  "options": [
+    "Перевести таблицу на liquid clustering: MERGE на несекционированных таблицах (в т.ч. с liquid clustering) пишет deletion vectors вместо перезаписи файлов",
+    "Повторно выполнить `ALTER TABLE ... SET TBLPROPERTIES ('delta.enableDeletionVectors' = true)`: свойство не применилось",
+    "Запустить `REORG TABLE ... APPLY (PURGE)` перед каждым MERGE",
+    "Добавить ещё один уровень секционирования по ключу MERGE"
+  ],
+  "correct": "A",
+  "explanation": "Deletion vectors: на секционированных таблицах MERGE «can rewrite the data files it touches instead of writing deletion vectors». Deletion vectors пишут, в частности, «MERGE statements on unpartitioned tables, including tables that use liquid clustering», а рекомендация прямая: если MERGE переписывает слишком много, «convert the table to liquid clustering» (A). Метрики numTargetDeletionVectorsAdded и numTargetRowsCopied в DESCRIBE HISTORY как раз и показывают, что произошло. Соблазнительный B неверен: свойство включено, дело в секционировании. C физически применяет уже записанные удаления и не меняет способ записи MERGE. D усугубляет проблему.\nЦель гайда: Choose the appropriate Delta optimization technique (deletion vectors, Liquid Clustering, CLUSTER BY AUTO) for a given table access pattern.",
+  "topic_en": "Section 5 · Cost & Performance",
+  "question_en": "Deletion vectors are enabled on a partitioned Delta table, and the Photon client supports them. Still, the daily MERGE (upsert) rewrites almost the whole table. In `DESCRIBE HISTORY` the MERGE shows `numTargetDeletionVectorsAdded` = 0 and a huge `numTargetRowsCopied`. What does the documentation recommend?",
+  "options_en": [
+    "Convert the table to liquid clustering: MERGE on unpartitioned tables (including liquid-clustered ones) writes deletion vectors instead of rewriting files",
+    "Re-run `ALTER TABLE ... SET TBLPROPERTIES ('delta.enableDeletionVectors' = true)`: the property didn't apply",
+    "Run `REORG TABLE ... APPLY (PURGE)` before every MERGE",
+    "Add another partitioning level on the MERGE key"
+  ],
+  "explanation_en": "Deletion vectors: on partitioned tables MERGE «can rewrite the data files it touches instead of writing deletion vectors». Deletion vectors are written by, among others, «MERGE statements on unpartitioned tables, including tables that use liquid clustering», and the recommendation is direct: if MERGE rewrites too much, «convert the table to liquid clustering» (A). The numTargetDeletionVectorsAdded and numTargetRowsCopied metrics in DESCRIBE HISTORY show exactly what happened. Tempting B is wrong: the property is on; partitioning is the cause. C physically applies already-recorded deletes and doesn't change how MERGE writes. D makes it worse.\nGuide objective: Choose the appropriate Delta optimization technique (deletion vectors, Liquid Clustering, CLUSTER BY AUTO) for a given table access pattern.",
+  "sources": [
+    "https://docs.databricks.com/aws/en/tables/features/deletion-vectors"
+  ]
+}

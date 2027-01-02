@@ -1,0 +1,25 @@
+{
+  "id": "271-schema-of-variant-agg-merge",
+  "topic": "Раздел 3 · Data Manipulation (VARIANT)",
+  "question": "В таблице `raw_events` колонка `payload VARIANT`. Чтобы спроектировать типизированную silver-таблицу, нужна общая схема по всем строкам. Поле `ts` в одних строках — TIMESTAMP, в других — STRING; поле `qty` — то INT, то DOUBLE. Какой запрос и какой результат?",
+  "options": [
+    "`SELECT schema_of_variant(payload) FROM raw_events` — одна строка с объединённой схемой всех значений",
+    "`SELECT schema_of_variant_agg(payload) FROM raw_events` — `qty` получит ошибку несовместимости типов, запрос упадёт",
+    "`SELECT schema_of_variant_agg(payload) FROM raw_events` — одна схема в формате DDL, где `qty` станет DOUBLE, а `ts` — VARIANT",
+    "`SELECT variant_get(payload, '$', 'STRING') FROM raw_events` — строка с описанием схемы"
+  ],
+  "correct": "C",
+  "explanation": "schema_of_variant_agg «Returns the combined schema of all VARIANT values in a group in DDL format». При разных типах «Databricks uses the least common type», а без общего типа поле становится VARIANT: INT и DOUBLE → DOUBLE, TIMESTAMP и STRING → VARIANT (C). Соблазнительный A неверен: schema_of_variant описывает схему одного значения, т.е. вернёт по схеме на каждую строку. B неверен: конфликт типов не вызывает ошибку. D просто возвращает данные как строку, а не схему.\nЦель гайда: Develop a model and query semi-structured data using the VARIANT data type and related functions (e.g., parse_json, variant_get).",
+  "topic_en": "Section 3 · Data Manipulation (VARIANT)",
+  "question_en": "Table `raw_events` has a `payload VARIANT` column. To design a typed silver table you need a combined schema across all rows. Field `ts` is TIMESTAMP in some rows and STRING in others; field `qty` is sometimes INT, sometimes DOUBLE. Which query, and what result?",
+  "options_en": [
+    "`SELECT schema_of_variant(payload) FROM raw_events` — a single row with the combined schema of all values",
+    "`SELECT schema_of_variant_agg(payload) FROM raw_events` — `qty` hits a type-incompatibility error and the query fails",
+    "`SELECT schema_of_variant_agg(payload) FROM raw_events` — one DDL-format schema where `qty` becomes DOUBLE and `ts` becomes VARIANT",
+    "`SELECT variant_get(payload, '$', 'STRING') FROM raw_events` — a string describing the schema"
+  ],
+  "explanation_en": "schema_of_variant_agg «Returns the combined schema of all VARIANT values in a group in DDL format». When types differ, «Databricks uses the least common type», and with no common type the field becomes VARIANT: INT and DOUBLE → DOUBLE, TIMESTAMP and STRING → VARIANT (C). Tempting A is wrong: schema_of_variant describes the schema of a single value, so it returns one schema per row. B is wrong: a type conflict does not raise an error. D just returns the data as a string, not a schema.\nGuide objective: Develop a model and query semi-structured data using the VARIANT data type and related functions (e.g., parse_json, variant_get).",
+  "sources": [
+    "https://docs.databricks.com/aws/en/sql/language-manual/functions/schema_of_variant_agg"
+  ]
+}
